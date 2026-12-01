@@ -142,14 +142,17 @@ let particleTarget = 0;
 let portraitParticles = [];
 let particleStart = 0;
 let avatarPointer = { x: 96, y: 48 };
+// Particles copy their colour straight from a tiny sample of the portrait with drawImage.
+// Reading pixels back (getImageData) is blocked when the site is opened from file://,
+// which silently killed this effect, so the sample is never read, only drawn from.
+let portraitSample = null;
 
 function makePortraitParticles() {
   if (!portrait.complete || !portrait.naturalWidth) return false;
   const sample = document.createElement('canvas');
   sample.width = sample.height = 44;
-  const sampleContext = sample.getContext('2d', { willReadFrequently: true });
-  sampleContext.drawImage(portrait, 0, 0, 44, 44);
-  const pixels = sampleContext.getImageData(0, 0, 44, 44).data;
+  sample.getContext('2d').drawImage(portrait, 0, 0, 44, 44);
+  portraitSample = sample;
   const gaussian = () => (Math.random() + Math.random() + Math.random() + Math.random() - 2);
   portraitParticles = [];
   // The source photo supplies the color of every fine particle.
@@ -158,7 +161,6 @@ function makePortraitParticles() {
     const radius = Math.sqrt(Math.random()) * 21;
     const x = 22 + Math.cos(angle) * radius;
     const y = 22 + Math.sin(angle) * radius;
-    const i = (Math.floor(y) * 44 + Math.floor(x)) * 4;
     const spreadX = gaussian() * 18;
     const spreadY = gaussian() * 8;
     portraitParticles.push({
@@ -167,7 +169,8 @@ function makePortraitParticles() {
       dy: spreadY + (y - 22) * .12,
       size: .32 + Math.random() * .55,
       phase: Math.random() * Math.PI * 2,
-      color: `rgb(${pixels[i]},${pixels[i + 1]},${pixels[i + 2]})`
+      sx: Math.min(43, Math.floor(x)),
+      sy: Math.min(43, Math.floor(y))
     });
   }
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -187,16 +190,14 @@ function drawPortraitParticles(time) {
   for (const p of portraitParticles) {
     const shimmerX = Math.sin(drift * 1.2 + p.phase) * 1.1 * particleProgress;
     const shimmerY = Math.cos(drift * 1.4 + p.phase) * .8 * particleProgress;
-    context.fillStyle = p.color;
     context.globalAlpha = Math.min(1, particleProgress * 2.5) * .86;
     const x = p.x + p.dx * particleProgress + shimmerX;
     const y = p.y + p.dy * particleProgress + shimmerY;
     const vx = x - avatarPointer.x, vy = y - avatarPointer.y;
     const distance = Math.max(1, Math.hypot(vx, vy));
     const push = Math.max(0, 1 - distance / 36) * 11 * particleProgress;
-    context.beginPath();
-    context.arc(x + vx / distance * push, y + vy / distance * push, p.size, 0, Math.PI * 2);
-    context.fill();
+    const d = p.size * 2;
+    context.drawImage(portraitSample, p.sx, p.sy, 1, 1, x + vx / distance * push - p.size, y + vy / distance * push - p.size, d, d);
   }
   context.globalAlpha = 1;
   if (particleTarget || particleProgress > 0) particleFrame = requestAnimationFrame(drawPortraitParticles);
