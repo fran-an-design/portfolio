@@ -798,15 +798,17 @@
   function navHTML() {
     const groups = [...new Set(sections.map((s) => s.group))];
     return `<aside class="case-sidebar" aria-label="案例目录">
-      <div class="case-sidebar-inner">
-        ${groups.map((g) => `
-          <div class="case-nav-group">
-            <p lang="en">${g}</p>
-            ${sections.filter((s) => s.group === g).map((s) =>
-              `<button type="button" data-case-target="${s.id}">${s.navTitle}</button>`
-            ).join('')}
-          </div>
-        `).join('')}
+      <div class="case-sidebar-scroll">
+        <div class="case-sidebar-inner">
+          ${groups.map((g) => `
+            <div class="case-nav-group">
+              <p lang="en">${g}</p>
+              ${sections.filter((s) => s.group === g).map((s) =>
+                `<button type="button" data-case-target="${s.id}">${s.navTitle}</button>`
+              ).join('')}
+            </div>
+          `).join('')}
+        </div>
       </div>
     </aside>`;
   }

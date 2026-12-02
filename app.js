@@ -58,19 +58,64 @@ const detail=(p)=>{
     ?`<div class="case-cover case-cover-photo"><img src="${p.image}" alt="${p.client} project cover"></div>`
     :`<div class="case-cover line-art" data-art="${p.slug}"><img src="${p.image}" alt="${p.client} project line illustration"><canvas class="art-canvas" aria-hidden="true"></canvas></div>`;
   const summary=p.summary||{eyebrow:'THE SHORT VERSION',title:'A little context before we begin.',items:[{label:'THE CHALLENGE',text:'Turning a complex journey into a clear, useful experience.'},{label:'THE APPROACH',text:'Listening first, designing a connected system, and testing it with people.'},{label:'THE OUTCOME',text:'A thoughtful demo concept and a foundation for future work.'}]};
-  return `<div class="page inner-page case-page"><a class="back-link" href="#/work">← &nbsp; All work</a><div class="case-top"><div><h1>${p.title}</h1><p>${p.description}</p></div><div class="case-details"><div><span>PROJECT</span>${p.client}</div><div><span>ROLE</span>${p.role}</div><div><span>YEAR</span>${p.year}</div><div><span>READ</span>${readLabel}</div></div></div>${cover}<div class="case-summary"><div><p class="eyebrow">${summary.eyebrow}</p><h2>${summary.title}</h2></div><div>${summary.items.map(item=>`<p><strong>${item.label}</strong> ${item.text}</p>`).join('')}</div></div><div class="case-layout"><aside class="case-sidebar" aria-label="Case study contents"><div class="case-sidebar-inner">${groups.map(group=>`<div class="case-nav-group"><p>${group}</p>${pageChapters.filter(c=>c.group===group).map(c=>`<button type="button" data-case-target="${c.id}">${c.title}</button>`).join('')}</div>`).join('')}</div></aside><article class="case-article">${pageChapters.map((c,i)=>sectionHTML(c,i,p)).join('')}<a class="text-link case-back" href="#/work">← &nbsp; Back to all work</a></article></div></div>`;
+  return `<div class="page inner-page case-page"><a class="back-link" href="#/work">← &nbsp; All work</a><div class="case-top"><div><h1>${p.title}</h1><p>${p.description}</p></div><div class="case-details"><div><span>PROJECT</span>${p.client}</div><div><span>ROLE</span>${p.role}</div><div><span>YEAR</span>${p.year}</div><div><span>READ</span>${readLabel}</div></div></div>${cover}<div class="case-summary"><div><p class="eyebrow">${summary.eyebrow}</p><h2>${summary.title}</h2></div><div>${summary.items.map(item=>`<p><strong>${item.label}</strong> ${item.text}</p>`).join('')}</div></div><div class="case-layout"><aside class="case-sidebar" aria-label="Case study contents"><div class="case-sidebar-scroll"><div class="case-sidebar-inner">${groups.map(group=>`<div class="case-nav-group"><p>${group}</p>${pageChapters.filter(c=>c.group===group).map(c=>`<button type="button" data-case-target="${c.id}">${c.title}</button>`).join('')}</div>`).join('')}</div></div></aside><article class="case-article">${pageChapters.map((c,i)=>sectionHTML(c,i,p)).join('')}<a class="text-link case-back" href="#/work">← &nbsp; Back to all work</a></article></div></div>`;
 };
-function render(){let path=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);let page=path[0]||'home';let project=projects.find(p=>p.slug===path[1]);main.innerHTML=page==='work'?(project?detail(project):work()):page==='about'?about():page==='contact'?contact():home();document.querySelectorAll('[data-route]').forEach(a=>{const on=a.dataset.route===page;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.title=(project?project.title.replace(/<[^>]+>/g,''):page==='home'?'Fran — Selected Works':`${page[0].toUpperCase()+page.slice(1)} — Fran`);document.body.classList.toggle('is-case',Boolean(project));window.scrollTo({top:0,behavior:'instant'});document.querySelector('#header').classList.remove('compact');updateNavIndicator({routeChange:true});openingArtwork = main.querySelector('.hero-art');queueBirdParallax();wire();updateReading();}
-function wire(){initArtwork();document.querySelectorAll('[data-case-target]').forEach(button=>button.addEventListener('click',()=>document.getElementById('case-'+button.dataset.caseTarget)?.scrollIntoView({block:'start'})));document.querySelectorAll('.line-art').forEach(card=>{card.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=card.getBoundingClientRect();card.style.setProperty('--move-x',((e.clientX-r.left)/r.width-.5)*12+'px');card.style.setProperty('--move-y',((e.clientY-r.top)/r.height-.5)*10+'px')});card.addEventListener('pointerleave',()=>{card.style.setProperty('--move-x','0px');card.style.setProperty('--move-y','0px')})});let scrollWork=document.querySelector('[data-scroll-work]');if(scrollWork)scrollWork.addEventListener('click',e=>{e.preventDefault();document.querySelector('#selected-work').scrollIntoView({behavior:'smooth'})});let copy=document.querySelector('#copy-email');if(copy)copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('hello@example.com');copy.innerHTML='Copied ✓';setTimeout(()=>copy.innerHTML='Copy <span>▢</span>',2000)}catch{copy.textContent='hello@example.com'}});let form=document.querySelector('#contact-form');if(form)form.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form);const subject=encodeURIComponent(`Portfolio inquiry from ${d.get('name')}`);const body=encodeURIComponent(`${d.get('message')}\n\nFrom: ${d.get('name')} (${d.get('email')})`);location.href=`mailto:hello@example.com?subject=${subject}&body=${body}`;form.querySelector('.form-status').textContent='Your email app will open with your message ready to send.'})}
-const toggle=document.querySelector('.theme-toggle');function setTheme(dark){document.body.classList.toggle('dark',dark);toggle.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');localStorage.setItem('fran-theme',dark?'dark':'light');window.dispatchEvent(new Event('portfolio-theme-change'))}setTheme(localStorage.getItem('fran-theme')==='dark');toggle.addEventListener('click',()=>setTheme(!document.body.classList.contains('dark')));window.addEventListener('scroll',()=>{document.querySelector('#header').classList.toggle('compact',scrollY>150);updateReading()},{passive:true});window.addEventListener('hashchange',render);document.querySelector('#back-top').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+const mobileCaseQuery = matchMedia('(max-width: 1120px)');
+let lastScrollY = 0;
+let scrollAccum = 0;
+let scrollDir = 0;
+let suppressNavToggleUntil = 0;
+function resetCaseHeader() {
+  document.body.classList.remove('nav-hidden');
+  lastScrollY = Math.max(0, window.scrollY || 0);
+  scrollAccum = 0;
+  scrollDir = 0;
+}
+function syncCaseHeaderOnScroll() {
+  const y = Math.max(0, window.scrollY || 0);
+  if (!document.body.classList.contains('is-case') || !mobileCaseQuery.matches) {
+    if (document.body.classList.contains('nav-hidden')) document.body.classList.remove('nav-hidden');
+    lastScrollY = y;
+    scrollAccum = 0;
+    scrollDir = 0;
+    return;
+  }
+  const delta = y - lastScrollY;
+  lastScrollY = y;
+  if (y <= 60) {
+    document.body.classList.remove('nav-hidden');
+    scrollAccum = 0;
+    scrollDir = 0;
+    return;
+  }
+  if (performance.now() < suppressNavToggleUntil || Math.abs(delta) < 1) return;
+  const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  const nearBottom = maxY > 0 && y >= maxY - 24;
+  const dir = delta > 0 ? 1 : -1;
+  if (dir !== scrollDir) {
+    scrollDir = dir;
+    scrollAccum = 0;
+  }
+  scrollAccum += Math.abs(delta);
+  if (dir > 0 && y > 100 && scrollAccum >= 18) {
+    document.body.classList.add('nav-hidden');
+    scrollAccum = 0;
+  } else if (dir < 0 && !nearBottom && scrollAccum >= 14) {
+    document.body.classList.remove('nav-hidden');
+    scrollAccum = 0;
+  }
+}
+function render(){let path=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);let page=path[0]||'home';let project=projects.find(p=>p.slug===path[1]);main.innerHTML=page==='work'?(project?detail(project):work()):page==='about'?about():page==='contact'?contact():home();document.querySelectorAll('[data-route]').forEach(a=>{const on=a.dataset.route===page;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.title=(project?project.title.replace(/<[^>]+>/g,''):page==='home'?'Fran — Selected Works':`${page[0].toUpperCase()+page.slice(1)} — Fran`);document.body.classList.toggle('is-case',Boolean(project));window.scrollTo({top:0,behavior:'instant'});document.querySelector('#header').classList.remove('compact');resetCaseHeader();updateNavIndicator({routeChange:true});openingArtwork = main.querySelector('.hero-art');queueBirdParallax();wire();updateReading();}
+function wire(){initArtwork();document.querySelectorAll('[data-case-target]').forEach(button=>button.addEventListener('click',()=>{suppressNavToggleUntil=performance.now()+700;document.getElementById('case-'+button.dataset.caseTarget)?.scrollIntoView({block:'start'})}));document.querySelectorAll('.line-art').forEach(card=>{card.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=card.getBoundingClientRect();card.style.setProperty('--move-x',((e.clientX-r.left)/r.width-.5)*12+'px');card.style.setProperty('--move-y',((e.clientY-r.top)/r.height-.5)*10+'px')});card.addEventListener('pointerleave',()=>{card.style.setProperty('--move-x','0px');card.style.setProperty('--move-y','0px')})});let scrollWork=document.querySelector('[data-scroll-work]');if(scrollWork)scrollWork.addEventListener('click',e=>{e.preventDefault();document.querySelector('#selected-work').scrollIntoView({behavior:'smooth'})});let copy=document.querySelector('#copy-email');if(copy)copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('hello@example.com');copy.innerHTML='Copied ✓';setTimeout(()=>copy.innerHTML='Copy <span>▢</span>',2000)}catch{copy.textContent='hello@example.com'}});let form=document.querySelector('#contact-form');if(form)form.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form);const subject=encodeURIComponent(`Portfolio inquiry from ${d.get('name')}`);const body=encodeURIComponent(`${d.get('message')}\n\nFrom: ${d.get('name')} (${d.get('email')})`);location.href=`mailto:hello@example.com?subject=${subject}&body=${body}`;form.querySelector('.form-status').textContent='Your email app will open with your message ready to send.'})}
+const toggle=document.querySelector('.theme-toggle');function setTheme(dark){document.body.classList.toggle('dark',dark);toggle.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');localStorage.setItem('fran-theme',dark?'dark':'light');window.dispatchEvent(new Event('portfolio-theme-change'))}setTheme(localStorage.getItem('fran-theme')==='dark');toggle.addEventListener('click',()=>setTheme(!document.body.classList.contains('dark')));window.addEventListener('scroll',()=>{document.querySelector('#header').classList.toggle('compact',scrollY>150);syncCaseHeaderOnScroll();updateReading()},{passive:true});window.addEventListener('hashchange',render);document.querySelector('#back-top').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 
 function keepChapterTabVisible(button) {
-  const rail = button.closest('.case-sidebar');
-  if (rail.scrollWidth <= rail.clientWidth) return;
+  const rail = button.closest('.case-sidebar-scroll') || button.closest('.case-sidebar');
+  if (!rail || rail.scrollWidth <= rail.clientWidth) return;
 
   const railBounds = rail.getBoundingClientRect();
   const tabBounds = button.getBoundingClientRect();
-  const padding = parseFloat(getComputedStyle(rail).paddingInlineStart);
+  const padding = parseFloat(getComputedStyle(rail).paddingInlineStart) || 0;
   if (tabBounds.left < railBounds.left + padding || tabBounds.right > railBounds.right - padding) {
     // Move just the horizontal rail, keeping the page at its current reading position.
     rail.scrollLeft += (tabBounds.left + tabBounds.width / 2) - (railBounds.left + rail.clientWidth / 2);
@@ -95,6 +140,11 @@ function updateReading() {
 
   const previous = main.querySelector('[data-case-target].active');
   const active = main.querySelector(`[data-case-target="${current.dataset.caseSection}"]`);
+  const genericSidebar = main.querySelector('.case-page:not(.case-orbit) .case-sidebar');
+  if (genericSidebar) {
+    const stuckTop = parseFloat(getComputedStyle(genericSidebar).top) || 0;
+    genericSidebar.classList.toggle('is-stuck', genericSidebar.getBoundingClientRect().top <= stuckTop + 2);
+  }
   if (typeof updateTiffanyCaseChrome === 'function') updateTiffanyCaseChrome();
   if (active === previous) return;
 
@@ -106,6 +156,7 @@ function updateReading() {
 }
 
 window.addEventListener('resize', () => {
+  syncCaseHeaderOnScroll();
   updateReading();
   const active = main.querySelector('[data-case-target].active');
   if (active) keepChapterTabVisible(active);
