@@ -2099,3 +2099,43 @@ body.dark .case-orbit img {
     transition: none !important;
   }
 }
+
+/* ===== Language toggle, homepage clients, résumé (2026-12-02) ===== */
+.lang-toggle{display:grid;place-items:center;flex:none;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--text);font-family:var(--font-sans);font-size:13px;font-weight:500;line-height:1;letter-spacing:.02em}
+.lang-toggle:lang(zh-CN){font-size:15px;font-weight:400}
+.lang-toggle:hover{background:var(--surface)}
+.lang-toggle:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.lang-toggle + .theme-toggle{margin-left:-8px}
+@media(max-width:700px){.lang-toggle{width:34px;height:34px;font-size:12px}.lang-toggle:lang(zh-CN){font-size:14px}.lang-toggle + .theme-toggle{margin-left:0}}
+
+/* Home intro: one left-aligned column, a fixed rhythm of 24 / 36px, clients set as a line of text. */
+.intro{padding-top:156px;padding-bottom:96px}
+.intro h1{font-size:clamp(30px,3.15vw,44px);line-height:1.24;margin-bottom:24px}
+.intro p:not(.eyebrow){margin:0;max-width:720px}
+.intro .client-list{margin-top:36px;max-width:720px}
+.intro .client-list .eyebrow{margin:0 0 10px}
+.intro p.client-line{font-size:15px;line-height:1.85;color:var(--muted)}
+.intro p.client-line span,.intro .keep-together{white-space:nowrap}
+.intro .text-link{margin-top:32px}
+
+.about-layout h2 .about-alt-name{display:block;margin-top:12px;font-size:.4em;font-weight:400;letter-spacing:0;color:var(--muted)}
+.about-layout .about-role{margin:22px 0 0;font-size:15px;line-height:1.6;color:var(--text)}
+
+.resume{margin:120px 0 0;padding-top:24px;border-top:1px solid var(--line)}
+.resume + .resume{margin-top:80px}
+.resume:last-child{margin-bottom:150px}
+.resume-heading{margin:0;font-size:13px;font-weight:400;letter-spacing:.04em;color:var(--muted)}
+.resume-list{margin:0;padding:0;list-style:none}
+.resume-item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:30px;padding:36px 0;border-top:1px solid var(--line)}
+.resume-item:first-child{border-top:0;padding-top:28px}
+.resume-dates{margin:3px 0 0;font-size:14px;line-height:1.6;color:var(--muted);font-variant-numeric:tabular-nums}
+.resume-body h3{margin:0;font-size:20px;font-weight:500;line-height:1.45;letter-spacing:-.005em}
+.resume-role{margin:4px 0 0;font-size:15px;line-height:1.6;color:var(--muted)}
+.resume-body ul{margin:18px 0 0;padding:0;list-style:none;max-width:720px}
+.resume-body li{position:relative;margin-top:10px;padding-left:18px;font-size:16px;line-height:1.8;color:var(--muted)}
+.resume-body li::before{content:"";position:absolute;left:0;top:.95em;width:8px;height:1px;background:currentColor;opacity:.5}
+.resume-body li b{font-weight:500;color:var(--text)}
+@media(max-width:700px){.resume{margin-top:80px}.resume-item{grid-template-columns:minmax(0,1fr);gap:6px;padding:28px 0}.resume-body li{font-size:15px}.intro .client-list{margin-top:28px}.intro p.client-line{font-size:14px}.intro{padding-top:132px;padding-bottom:84px}}
+
+/* English needs a wider label column in the Tiffany needs table. */
+html[lang^="en"] .case-orbit .orbit-needs dl div{grid-template-columns:7.2em minmax(0,1fr)}

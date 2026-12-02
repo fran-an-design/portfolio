@@ -7,6 +7,9 @@
   // Long screens scroll inside their frame; everything else shows at full height.
   const SCROLLING = new Set([23, 27, 28, 32, 33, 39, 40, 41, 42]);
 
+  // Every visible string is written as L(Chinese, British English). The page language comes from <html lang>.
+  const L = (zh, en) => (String(document.documentElement.lang || '').toLowerCase().startsWith('en') ? en : zh);
+
   const pad2 = (n) => String(n).padStart(2, '0');
   const src = (name) => `${ASSET_BASE}/${name}.webp`;
 
@@ -38,7 +41,7 @@
     const zoom = opts.zoom !== false;
     const media = themed(base, alt, opts.eager);
     const frame = zoom
-      ? `<button type="button" class="orbit-media-frame is-zoomable" data-zoom="${base}" aria-label="放大查看：${escAttr(alt)}">${media}<span class="orbit-zoom-hint">${ZOOM_ICON}</span></button>`
+      ? `<button type="button" class="orbit-media-frame is-zoomable" data-zoom="${base}" aria-label="${L(`放大查看：${escAttr(alt)}`, `View larger: ${escAttr(alt)}`)}">${media}<span class="orbit-zoom-hint">${ZOOM_ICON}</span></button>`
       : `<div class="orbit-media-frame">${media}</div>`;
     const cap = opts.caption ? `<figcaption class="orbit-caption">${opts.caption}</figcaption>` : '';
     return `<figure class="${cls.join(' ')}" data-img="${pad2(n)}">${frame}${cap}</figure>`;
@@ -49,10 +52,10 @@
     const isScroll = SCROLLING.has(n);
     const screen = img(name, alt, 'orbit-screen-img');
     const inner = isScroll
-      ? `<div class="orbit-screen-scroll" tabindex="0" role="region" aria-label="${escAttr(alt)}，框内可上下滑动浏览">${screen}</div>`
+      ? `<div class="orbit-screen-scroll" tabindex="0" role="region" aria-label="${L(`${escAttr(alt)}，框内可上下滑动浏览`, `${escAttr(alt)}, scroll inside the frame to see more`)}">${screen}</div>`
       : screen;
     const rail = isScroll ? '<div class="orbit-scroll-rail" aria-hidden="true"><span class="orbit-scroll-thumb"></span></div>' : '';
-    const scrollNote = isScroll ? '<span class="orbit-scroll-note" aria-hidden="true">框内可上下滚动</span>' : '';
+    const scrollNote = isScroll ? `<span class="orbit-scroll-note" aria-hidden="true">${L('框内可上下滚动', 'Scroll inside the frame')}</span>` : '';
     const cap = caption || isScroll
       ? `<figcaption class="orbit-caption">${caption || ''}${scrollNote}</figcaption>`
       : '';
@@ -104,9 +107,9 @@
 
   // Was img-06
   function directionStatement() {
-    return `<figure class="orbit-statement orbit-reveal" aria-label="第一条方向：在他拿不定主意时，帮上忙">
-      <p class="orbit-statement-label"><span lang="en">Our first direction</span>第一条方向</p>
-      <p class="orbit-statement-text">在他拿不定主意时，帮上忙</p>
+    return `<figure class="orbit-statement orbit-reveal" aria-label="${L('第一条方向：在他拿不定主意时，帮上忙', 'Our first direction: help him when he can’t make up his mind')}">
+      <p class="orbit-statement-label">${L('<span lang="en">Our first direction</span>第一条方向', '<span>Our first direction</span>')}</p>
+      <p class="orbit-statement-text">${L('在他拿不定主意时，帮上忙', 'Help him when he can’t make up his mind')}</p>
     </figure>`;
   }
 
@@ -117,15 +120,24 @@
       <div class="orbit-persona-copy">
         <p class="orbit-persona-name" lang="en">${name}</p>
         <p class="orbit-persona-line">${line}</p>
-        <p class="orbit-persona-label">现状与诉求</p>
+        <p class="orbit-persona-label">${L('现状与诉求', 'Current situation and needs')}</p>
         <ul class="orbit-persona-needs">${needs.map((t) => `<li>${t}</li>`).join('')}</ul>
       </div>
     </div>`;
-    return `<figure class="orbit-diagram orbit-personas orbit-reveal" aria-label="两位人物：Leo 与 Lisa 的现状与诉求">
+    return `<figure class="orbit-diagram orbit-personas orbit-reveal" aria-label="${L('两位人物：Leo 与 Lisa 的现状与诉求', 'Two personas: the situations and needs of Leo and Lisa')}">
       <p class="orbit-diagram-title" lang="en">User Persona</p>
       <div class="orbit-persona-grid">
-        ${persona('leo', 'Leo', '准备求婚的 88 后男士 · 来自初步调研', ['想办一场特别、合她心意的求婚', '挑戒与想方案同步，多找朋友商量', '不懂钻戒，也不知如何策划求婚', '外向想请朋友见证，内向怕尴尬'])}
-        ${persona('lisa', 'Lisa', 'The Young Trend Setter · 现状', ['常和朋友聊 Tiffany，关注心仪作品', '把喜欢的存进心愿单，却缺进店理由', '买下之后只剩单据，难留住那一天'])}
+        ${persona('leo', 'Leo', L('准备求婚的 88 后男士 · 来自初步调研', 'A man born in 1988 or later, preparing to propose · from the initial research'), [
+          L('想办一场特别、合她心意的求婚', 'Wants a special proposal that suits her'),
+          L('挑戒与想方案同步，多找朋友商量', 'Chooses the ring and plans at the same time, often asking friends'),
+          L('不懂钻戒，也不知如何策划求婚', 'Knows little about diamonds or how to plan a proposal'),
+          L('外向想请朋友见证，内向怕尴尬', 'Extroverts want friends as witnesses; introverts fear awkwardness')
+        ])}
+        ${persona('lisa', 'Lisa', L('The Young Trend Setter · 现状', 'The Young Trend Setter · today'), [
+          L('常和朋友聊 Tiffany，关注心仪作品', 'Often talks about Tiffany with friends and follows pieces she loves'),
+          L('把喜欢的存进心愿单，却缺进店理由', 'Saves favourites to her wishlist, but lacks a reason to visit'),
+          L('买下之后只剩单据，难留住那一天', 'After buying, only a receipt is left and the day is hard to keep')
+        ])}
       </div>
     </figure>`;
   }
@@ -133,18 +145,18 @@
   // Was img-08
   function journeyTable() {
     const rows = [
-      ['01', '心动', '准备求婚的他', '想求婚，先上网搜攻略', '攻略多教先买戒指<br>10:9331', ''],
-      ['02', '询问意见', '', '和朋友商量', '10:9327', ''],
-      ['03', '确认品牌', '', '直接问她喜欢哪个品牌', '10:9330 / 10:9352', ''],
-      ['04', '线上选戒', '', '上品牌官网、小程序，<br>按 4C 和款式挑一枚', '10:9430<br>7 个品牌公开资料', '线上都在帮他“挑一枚”，<br>没人帮他想怎么求婚'],
-      ['05', '到店', 'Lisa', '和朋友聊 Tiffany，<br>存进心愿单', '10:1285', ''],
-      ['06', '停在收藏', '', '心愿单停在收藏', '推测', ''],
-      ['07', '预约到店', '', '线上预约：选门店、<br>目的、时间', '抽查 Cartier 官网预约说明', ''],
-      ['08', '顾问接待', '', '到店时，顾问不知道<br>她想看哪一件', '推测', '从“喜欢”到<br>“出门去店里”，<br>缺一个具体的理由'],
-      ['09', '买下之后', '两个人都会走到这里', '在精品店买下', '成交只在精品店', ''],
-      ['10', '收取凭证', '', '拿到销售单、证书和保卡', '抽查周大福售后说明', ''],
-      ['11', '查看账户', '', '线上账户里，是订单和物流', '抽查周大福售后说明', ''],
-      ['12', '迎来纪念日', '', '纪念日到了，品牌不在场', '纪念日是重要的购买时刻<br>世界黄金协会 2025', '买下之后，她和品牌之间<br>只剩一张单据']
+      ['01', L('心动', 'Spark'), L('准备求婚的他', 'Him, preparing to propose'), L('想求婚，先上网搜攻略', 'Wants to propose; searches online for guides first'), L('攻略多教先买戒指<br>10:9331', 'Most guides say buy the ring first<br>10:9331'), ''],
+      ['02', L('询问意见', 'Asks for advice'), '', L('和朋友商量', 'Talks it over with friends'), '10:9327', ''],
+      ['03', L('确认品牌', 'Settles on a brand'), '', L('直接问她喜欢哪个品牌', 'Asks her outright which brand she likes'), '10:9330 / 10:9352', ''],
+      ['04', L('线上选戒', 'Chooses a ring online'), '', L('上品牌官网、小程序，<br>按 4C 和款式挑一枚', 'Uses brand websites and Mini Programs,<br>choosing by the 4Cs and style'), L('10:9430<br>7 个品牌公开资料', '10:9430<br>Public information from 7 brands'), L('线上都在帮他“挑一枚”，<br>没人帮他想怎么求婚', 'Everything online helps him ‘pick a ring’;<br>no one helps him plan the proposal')],
+      ['05', L('到店', 'Visit'), 'Lisa', L('和朋友聊 Tiffany，<br>存进心愿单', 'Talks about Tiffany with friends,<br>saves pieces to her wishlist'), '10:1285', ''],
+      ['06', L('停在收藏', 'Stays a favourite'), '', L('心愿单停在收藏', 'The wishlist remains a list of favourites'), L('推测', 'Inference'), ''],
+      ['07', L('预约到店', 'Books a visit'), '', L('线上预约：选门店、<br>目的、时间', 'Books online: boutique,<br>purpose and time'), L('抽查 Cartier 官网预约说明', 'Spot check: Cartier website booking flow'), ''],
+      ['08', L('顾问接待', 'Advisor greets her'), '', L('到店时，顾问不知道<br>她想看哪一件', 'On arrival, the advisor doesn’t know<br>which piece she wants to see'), L('推测', 'Inference'), L('从“喜欢”到<br>“出门去店里”，<br>缺一个具体的理由', 'Between ‘liking it’<br>and ‘going to the boutique’<br>there is no concrete reason')],
+      ['09', L('买下之后', 'After the purchase'), L('两个人都会走到这里', 'Both of them reach this point'), L('在精品店买下', 'Buys in the boutique'), L('成交只在精品店', 'Purchases happen only in boutiques'), ''],
+      ['10', L('收取凭证', 'Receives the paperwork'), '', L('拿到销售单、证书和保卡', 'Receives the receipt, certificate and warranty card'), L('抽查周大福售后说明', 'Spot check: Chow Tai Fook after-sales terms'), ''],
+      ['11', L('查看账户', 'Checks the account'), '', L('线上账户里，是订单和物流', 'The online account shows orders and delivery'), L('抽查周大福售后说明', 'Spot check: Chow Tai Fook after-sales terms'), ''],
+      ['12', L('迎来纪念日', 'An anniversary arrives'), '', L('纪念日到了，品牌不在场', 'The anniversary comes; the brand isn’t there'), L('纪念日是重要的购买时刻<br>世界黄金协会 2025', 'Anniversaries are key buying moments<br>World Gold Council 2025'), L('买下之后，她和品牌之间<br>只剩一张单据', 'After the purchase, a receipt is all<br>that links her to the brand')]
     ];
     const body = rows.map(([no, stage, sub, action, evidence, pain]) => `<tr class="${sub ? 'is-phase-start' : ''}${pain ? ' has-pain' : ''}">
         <th scope="row"><span class="orbit-journey-no">${no}</span><span class="orbit-journey-stage">${stage}${sub ? `<small>${sub}</small>` : ''}</span></th>
@@ -152,7 +164,7 @@
         <td data-label="Evidence" class="orbit-journey-evidence">${evidence}</td>
         <td data-label="Pain Points" class="orbit-journey-pain">${pain}</td>
       </tr>`).join('');
-    return `<figure class="orbit-diagram orbit-journey orbit-reveal" aria-label="现状用户旅程图（USER JOURNEY）">
+    return `<figure class="orbit-diagram orbit-journey orbit-reveal" aria-label="${L('现状用户旅程图（USER JOURNEY）', 'Current user journey map')}">
       <p class="orbit-diagram-title" lang="en">User Journey</p>
       <table>
         <thead><tr><th scope="col">Stage</th><th scope="col">Actions</th><th scope="col">Evidence</th><th scope="col">Pain Points</th></tr></thead>
@@ -163,54 +175,54 @@
 
   // Was img-09
   function onlineStats() {
-    const brands = ['Tiffany', 'Cartier', 'Bvlgari', 'De Beers', '周大福', '周生生', 'DR'];
-    const row = (on) => `<ul class="orbit-brand-row">${brands.map((b, i) => `<li class="${on[i] ? 'is-on' : ''}"><span class="orbit-brand-dot" aria-hidden="true"></span><span class="orbit-brand-name">${b}</span><span class="visually-hidden">${on[i] ? '：能' : '：不能'}</span></li>`).join('')}</ul>`;
-    return `<figure class="orbit-diagram orbit-stats orbit-reveal" aria-label="7 个珠宝品牌线上服务调研数据对比：6/7 能在线上挑戒指，0/7 能在线上帮他想求婚">
+    const brands = ['Tiffany', 'Cartier', 'Bvlgari', 'De Beers', L('周大福', 'Chow Tai Fook'), L('周生生', 'Chow Sang Sang'), 'DR'];
+    const row = (on) => `<ul class="orbit-brand-row">${brands.map((b, i) => `<li class="${on[i] ? 'is-on' : ''}"><span class="orbit-brand-dot" aria-hidden="true"></span><span class="orbit-brand-name">${b}</span><span class="visually-hidden">${on[i] ? L('：能', ': yes') : L('：不能', ': no')}</span></li>`).join('')}</ul>`;
+    return `<figure class="orbit-diagram orbit-stats orbit-reveal" aria-label="${L('7 个珠宝品牌线上服务调研数据对比：6/7 能在线上挑戒指，0/7 能在线上帮他想求婚', 'Online services of 7 jewellery brands: 6 of 7 help you choose a ring online; 0 of 7 help plan a proposal online')}">
       <div class="orbit-stats-col">
         <p class="orbit-stats-kicker" lang="en">Research online first</p>
-        <p class="orbit-stats-title">从网络论坛或社交媒体获取首饰信息</p>
+        <p class="orbit-stats-title">${L('从网络论坛或社交媒体获取首饰信息', 'Get jewellery information from online forums or social media')}</p>
         <p class="orbit-stats-big">58<span>%</span></p>
         <div class="orbit-stats-bar" aria-hidden="true"><span style="width:58%"></span></div>
         <div class="orbit-stats-scale" aria-hidden="true"><span>0</span><span>100%</span></div>
-        <p class="orbit-stats-note">受访者为中国女性，品类为金饰<br>来源：世界黄金协会</p>
+        <p class="orbit-stats-note">${L('受访者为中国女性，品类为金饰<br>来源：世界黄金协会', 'Respondents: women in China; category: gold jewellery<br>Source: World Gold Council')}</p>
       </div>
       <div class="orbit-stats-col">
         <p class="orbit-stats-kicker" lang="en">What 7 jewellers offer online</p>
-        <p class="orbit-stats-title">7 个珠宝品牌的线上服务</p>
+        <p class="orbit-stats-title">${L('7 个珠宝品牌的线上服务', 'Online services of 7 jewellery brands')}</p>
         <div class="orbit-stats-row">
-          <p class="orbit-stats-ratio"><span class="orbit-stats-num">6</span><span class="orbit-stats-of">/ 7</span><span class="orbit-stats-what">能在线上挑戒指</span></p>
+          <p class="orbit-stats-ratio"><span class="orbit-stats-num">6</span><span class="orbit-stats-of">/ 7</span><span class="orbit-stats-what">${L('能在线上挑戒指', 'help you choose a ring online')}</span></p>
           ${row([1, 1, 0, 1, 1, 1, 1])}
         </div>
         <div class="orbit-stats-row">
-          <p class="orbit-stats-ratio"><span class="orbit-stats-num">0</span><span class="orbit-stats-of">/ 7</span><span class="orbit-stats-what">能在线上帮他想求婚</span></p>
+          <p class="orbit-stats-ratio"><span class="orbit-stats-num">0</span><span class="orbit-stats-of">/ 7</span><span class="orbit-stats-what">${L('能在线上帮他想求婚', 'help him plan a proposal online')}</span></p>
           ${row([0, 0, 0, 0, 0, 0, 0])}
         </div>
-        <p class="orbit-stats-note">挑戒指：按 4C 选钻、定制戒托、预约到店或在线顾问。Cartier 的求婚策划在门店，DR 的求婚仪式由人工策划<br>整理作品集时查阅各品牌公开资料</p>
+        <p class="orbit-stats-note">${L('挑戒指：按 4C 选钻、定制戒托、预约到店或在线顾问。Cartier 的求婚策划在门店，DR 的求婚仪式由人工策划<br>整理作品集时查阅各品牌公开资料', 'Choosing a ring means selecting a diamond by the 4Cs, customising the setting, or booking a boutique visit or online advisor. Cartier’s proposal planning happens in store; DR’s proposal ceremonies are planned by staff<br>From each brand’s public information, reviewed while preparing this portfolio')}</p>
       </div>
     </figure>`;
   }
 
   // Was img-12
   function challengePlate() {
-    return `<figure class="orbit-diagram orbit-challenge-plate orbit-reveal" aria-label="核心挑战与需求汇合：From proposal to lasting trust">
+    return `<figure class="orbit-diagram orbit-challenge-plate orbit-reveal" aria-label="${L('核心挑战与需求汇合：From proposal to lasting trust', 'Core challenge and needs: from proposal to lasting trust')}">
       <p class="orbit-diagram-title" lang="en">From proposal to lasting trust</p>
       <div class="orbit-question">
-        <p class="orbit-question-label">挑战</p>
-        <blockquote class="orbit-question-text">我们怎样才能在他拿不定主意时<em>先帮上忙</em>，<br>让这份信任把他带进精品店，<br>再把这段关系延续到之后的每个纪念日？</blockquote>
+        <p class="orbit-question-label">${L('挑战', 'Challenge')}</p>
+        <blockquote class="orbit-question-text">${L('我们怎样才能在他拿不定主意时<em>先帮上忙</em>，<br>让这份信任把他带进精品店，<br>再把这段关系延续到之后的每个纪念日？', 'How might we <em>help first</em>, while he can’t make up his mind,<br>let that trust bring him into the boutique,<br>and carry the relationship on to every anniversary that follows?')}</blockquote>
       </div>
       <div class="orbit-needs">
         <div class="orbit-needs-col">
-          <p class="orbit-needs-label">用户需求</p>
+          <p class="orbit-needs-label">${L('用户需求', 'User needs')}</p>
           <dl>
-            <div><dt>他</dt><dd>想办好一场求婚，挑对一枚戒指；可两件事他都拿不准</dd></div>
-            <div><dt lang="en">Lisa</dt><dd>心愿单里有喜欢的那件，缺一个走进店里的理由；买下之后，那一天没留下什么</dd></div>
+            <div><dt>${L('他', 'Him')}</dt><dd>${L('想办好一场求婚，挑对一枚戒指；可两件事他都拿不准', 'Wants to get the proposal right and choose the right ring, but is unsure about both')}</dd></div>
+            <div><dt lang="en">Lisa</dt><dd>${L('心愿单里有喜欢的那件，缺一个走进店里的理由；买下之后，那一天没留下什么', 'Has a piece she loves on her wishlist but no reason to walk into the boutique; after buying, nothing of that day remains')}</dd></div>
           </dl>
         </div>
         <div class="orbit-needs-col">
-          <p class="orbit-needs-label">业务需求</p>
+          <p class="orbit-needs-label">${L('业务需求', 'Business needs')}</p>
           <dl>
-            <div><dt>关系</dt><dd>开启爱情之旅，离自己的顾问更近</dd></div>
-            <div><dt>运营</dt><dd>更多人注册、预约到店、常回来；会员数据能分人群运营</dd></div>
+            <div><dt>${L('关系', 'Relationship')}</dt><dd>${L('开启爱情之旅，离自己的顾问更近', 'Begin a love story and feel closer to one’s own advisor')}</dd></div>
+            <div><dt>${L('运营', 'Operations')}</dt><dd>${L('更多人注册、预约到店、常回来；会员数据能分人群运营', 'More registrations, boutique bookings and return visits; member data that supports segmented engagement')}</dd></div>
           </dl>
         </div>
       </div>
@@ -224,13 +236,13 @@
       <p class="orbit-reverse-from"><s>${from}</s></p>
       <span class="orbit-reverse-line" aria-hidden="true"></span>
       <p class="orbit-reverse-to">${toA}<em>${toB}</em>${toC}</p>
-      <p class="orbit-reverse-now">现状：${now}</p>
+      <p class="orbit-reverse-now">${L('现状：', 'Today: ')}${now}</p>
     </li>`;
-    return `<figure class="orbit-diagram orbit-reverse orbit-reveal" aria-label="三处现状与目标转化对照图">
+    return `<figure class="orbit-diagram orbit-reverse orbit-reveal" aria-label="${L('三处现状与目标转化对照图', 'Three current states reversed into goals')}">
       <ol>
-        ${col('心动', '只帮他挑一枚', '陪他', '一起想清楚', '', '线上服务都在帮他挑礼物')}
-        ${col('到店', '心愿单只是收藏', '给她', '一个出门的理由', '', '预约约的是门店和时间')}
-        ${col('纪念', '只剩一张单据', '把', '那一天', '留下来', '售后凭销售单去门店')}
+        ${col(L('心动', 'Spark'), L('只帮他挑一枚', 'Only helps him pick a ring'), L('陪他', ''), L('一起想清楚', 'Think it through'), L('', ' with him'), L('线上服务都在帮他挑礼物', 'online services only help him pick a gift'))}
+        ${col(L('到店', 'Visit'), L('心愿单只是收藏', 'The wishlist is just a list'), L('给她', 'Give her '), L('一个出门的理由', 'a reason to go'), '', L('预约约的是门店和时间', 'bookings are for a boutique and a time'))}
+        ${col(L('纪念', 'Remember'), L('只剩一张单据', 'Only a receipt remains'), L('把', 'Keep '), L('那一天', 'that day'), L('留下来', ''), L('售后凭销售单去门店', 'after-sales care needs a receipt in store'))}
       </ol>
     </figure>`;
   }
@@ -238,16 +250,16 @@
   // Was img-43
   function loopPlate() {
     const steps = [
-      ['00', '心愿单 · 我的Tiffany', [['还没有第一件 Tiffany'], ['和朋友聊，存进心愿单']]],
-      ['01', '', [['决定买第一件']]],
-      ['02', '到店 · 线下体验', [['线上预约，去店里看那一件', 1], ['在店里买下']]],
-      ['03', '纪念 · 我的Tiffany', [['顾问准备的小惊喜'], ['和第一件 Tiffany 合影']]],
-      ['04', '', [['顾问上传照片', 1], ['存进“我的第一件 Tiffany”', 1]]],
-      ['05', '', [['回家重温'], ['打开纪念照', 1]]],
-      ['06', '', [['发到小红书']]]
+      ['00', L('心愿单 · 我的Tiffany', 'Wishlist · My Tiffany'), [[L('还没有第一件 Tiffany', 'Doesn’t own a Tiffany piece yet')], [L('和朋友聊，存进心愿单', 'Talks with friends, saves to her wishlist')]]],
+      ['01', '', [[L('决定买第一件', 'Decides to buy her first piece')]]],
+      ['02', L('到店 · 线下体验', 'Visit · Boutique Experiences'), [[L('线上预约，去店里看那一件', 'Books online to see that piece in the boutique'), 1], [L('在店里买下', 'Buys it in the boutique')]]],
+      ['03', L('纪念 · 我的Tiffany', 'Remember · My Tiffany'), [[L('顾问准备的小惊喜', 'A small surprise from the advisor')], [L('和第一件 Tiffany 合影', 'A photo with her first Tiffany')]]],
+      ['04', '', [[L('顾问上传照片', 'The advisor uploads the photo'), 1], [L('存进“我的第一件 Tiffany”', 'Saved to ‘My first Tiffany’'), 1]]],
+      ['05', '', [[L('回家重温', 'Looks back at home')], [L('打开纪念照', 'Opens the photo'), 1]]],
+      ['06', '', [[L('发到小红书', 'Posts it on Xiaohongshu')]]]
     ];
-    return `<figure class="orbit-diagram orbit-loop orbit-reveal" aria-label="Lisa 视角“她的第一件 Tiffany”体验闭环流程图">
-      <p class="orbit-diagram-title">她的第一件 Tiffany</p>
+    return `<figure class="orbit-diagram orbit-loop orbit-reveal" aria-label="${L('Lisa 视角“她的第一件 Tiffany”体验闭环流程图', 'The experience loop from Lisa’s point of view: her first Tiffany')}">
+      <p class="orbit-diagram-title">${L('她的第一件 Tiffany', 'Her first Tiffany')}</p>
       <ol class="orbit-loop-steps">
         ${steps.map(([no, stage, items]) => `<li class="${no === '05' ? 'is-later' : ''}">
           <span class="orbit-loop-no">${no}</span>
@@ -268,12 +280,12 @@
       <p class="orbit-converge-entry">${entry}</p>
       <p class="orbit-converge-note">${note}</p>
     </li>`;
-    return `<figure class="orbit-diagram orbit-converge orbit-reveal" aria-label="五类会员汇聚到三个入口的极简结构推导图">
-      <p class="orbit-diagram-title">五类会员</p>
+    return `<figure class="orbit-diagram orbit-converge orbit-reveal" aria-label="${L('五类会员汇聚到三个入口的极简结构推导图', 'Five member types converging on three entry points')}">
+      <p class="orbit-diagram-title">${L('五类会员', 'Five member types')}</p>
       <ol>
-        ${group([['1', '注册未购买'], ['2', '<span lang="en">Love &amp; Engagement</span>']], '探索 · 心动', '还没买、正在准备求婚的人')}
-        ${group([['3', '精品店预约的客人'], ['4', 'Blue Box Cafe 预约的客人']], '线下体验 · 到店', '要去精品店、Café、看展的人')}
-        ${group([['5', '高珠活动邀约']], '我的Tiffany · 纪念', '不对应某一类：每一类会员买下之后，都会回到这里')}
+        ${group([['1', L('注册未购买', 'Registered, not yet purchased')], ['2', '<span lang="en">Love &amp; Engagement</span>']], L('探索 · 心动', 'Explore · Spark'), L('还没买、正在准备求婚的人', 'People who haven’t bought yet and are preparing to propose'))}
+        ${group([['3', L('精品店预约的客人', 'Boutique appointment clients')], ['4', L('Blue Box Cafe 预约的客人', 'Blue Box Cafe guests')]], L('线下体验 · 到店', 'Boutique Experiences · Visit'), L('要去精品店、Café、看展的人', 'People heading to a boutique, the Café or an exhibition'))}
+        ${group([['5', L('高珠活动邀约', 'High jewellery event invitees')]], L('我的Tiffany · 纪念', 'My Tiffany · Remember'), L('不对应某一类：每一类会员买下之后，都会回到这里', 'Not tied to one type: every member comes back here after buying'))}
       </ol>
     </figure>`;
   }
@@ -281,515 +293,515 @@
   const sections = [
     {
       id: 'opener',
-      navTitle: '一枚戒指之后',
+      navTitle: ['一枚戒指之后', 'After the Ring'],
       group: 'Prologue',
       cls: 'is-opener',
       render: () => `
-        <a class="orbit-back" href="#/work">← 全部作品</a>
+        <a class="orbit-back" href="#/work">${L('← 全部作品', '← All work')}</a>
         <header class="orbit-opener">
-          <h1 class="orbit-display">一枚戒指之后</h1>
-          <p class="orbit-lead">如何与用户建立一段很长的关系？</p>
+          <h1 class="orbit-display">${L('一枚戒指之后', 'After the Ring')}</h1>
+          <p class="orbit-lead">${L('如何与用户建立一段很长的关系？', 'How do you build a relationship with a customer that lasts?')}</p>
         </header>
         <div class="orbit-opener-body">
           <div class="orbit-opener-prose">
-            <p class="orbit-body">会员体系值得做，是因为它能让顾客一次次回来。对 Tiffany 来说，<b>这段关系可以从求婚开始</b>：那是人生大事，他却往往既不懂钻戒，也没办过求婚。能不能从这一天开始，一直走下去？</p>
-            <p class="orbit-body">我参与设计了 Tiffany 中国全新的 CRM 会员小程序。</p>
+            <p class="orbit-body">${L('会员体系值得做，是因为它能让顾客一次次回来。对 Tiffany 来说，<b>这段关系可以从求婚开始</b>：那是人生大事，他却往往既不懂钻戒，也没办过求婚。能不能从这一天开始，一直走下去？', 'A membership programme is worth building because it brings customers back again and again. For Tiffany, <b>that relationship can begin with a proposal</b>: a major life event, yet he usually knows little about diamonds and has never planned a proposal. Could the relationship start on that day and carry on from there?')}</p>
+            <p class="orbit-body">${L('我参与设计了 Tiffany 中国全新的 CRM 会员小程序。', 'I helped design Tiffany China’s new CRM membership Mini Program.')}</p>
           </div>
           <dl class="orbit-meta">
-            <div><dt>项目</dt><dd>Tiffany 中国 · CRM 会员小程序</dd></div>
-            <div><dt>状态</dt><dd>正式交付的提案，已上线</dd></div>
-            <div><dt>年份</dt><dd>2024.08.29 – 2024.09.21</dd></div>
+            <div><dt>${L('项目', 'Project')}</dt><dd>${L('Tiffany 中国 · CRM 会员小程序', 'Tiffany China · CRM membership Mini Program')}</dd></div>
+            <div><dt>${L('状态', 'Status')}</dt><dd>${L('正式交付的提案，已上线', 'Proposal formally delivered; now live')}</dd></div>
+            <div><dt>${L('年份', 'Dates')}</dt><dd>2024.08.29 – 2024.09.21</dd></div>
           </dl>
         </div>
-        ${plate(1, 'Tiffany 中国 CRM 会员小程序封面视觉', { kind: 'cover', eager: true, zoom: false })}
+        ${plate(1, L('Tiffany 中国 CRM 会员小程序封面视觉', 'Cover visual for the Tiffany China CRM membership Mini Program'), { kind: 'cover', eager: true, zoom: false })}
       `
     },
     {
       id: 'background',
-      navTitle: '项目背景',
+      navTitle: ['项目背景', 'Background'],
       group: 'Context',
       cls: 'has-rule',
       render: () => `
-        ${chapterHead('', '项目背景')}
+        ${chapterHead('', L('项目背景', 'Background'))}
         <div class="orbit-prose">
-          <p class="orbit-body">订婚戒指往往只买一次。Tiffany 想从这一天开始，<b>和客人建立一段长期关系</b>。</p>
-          <p class="orbit-body">2024 年，Tiffany 中国要推出一个全新的 CRM 会员小程序。它不负责成交，成交仍在精品店完成。<b>它负责把客人和品牌、和自己的顾问连在一起</b>，并让会员数据以后能分人群运营。</p>
-          <p class="orbit-body">品牌为它定了四个目标：</p>
+          <p class="orbit-body">${L('订婚戒指往往只买一次。Tiffany 想从这一天开始，<b>和客人建立一段长期关系</b>。', 'An engagement ring is usually bought only once. Tiffany wanted to start from that day and <b>build a long-term relationship with its clients</b>.')}</p>
+          <p class="orbit-body">${L('2024 年，Tiffany 中国要推出一个全新的 CRM 会员小程序。它不负责成交，成交仍在精品店完成。<b>它负责把客人和品牌、和自己的顾问连在一起</b>，并让会员数据以后能分人群运营。', 'In 2024, Tiffany China planned to launch a new CRM membership Mini Program. It would not handle sales; purchases would still be made in the boutiques. <b>Its job was to connect clients with the brand and with their own advisors</b>, and to let member data be used later to engage different client segments.')}</p>
+          <p class="orbit-body">${L('品牌为它定了四个目标：', 'The brand set it four goals:')}</p>
           <ol class="orbit-olist">
-            <li>让客人在这里开启自己和 Tiffany 的爱情之旅。</li>
-            <li>读到品牌的爱情故事，获得作品的灵感和知识。</li>
-            <li>每一次互动，都感受到与 Tiffany 工艺同样用心的服务。</li>
-            <li>离自己的客户顾问更近一点。</li>
+            <li>${L('让客人在这里开启自己和 Tiffany 的爱情之旅。', 'Let clients begin their own love story with Tiffany here.')}</li>
+            <li>${L('读到品牌的爱情故事，获得作品的灵感和知识。', 'Let them read the brand’s love stories and gain inspiration and knowledge about its pieces.')}</li>
+            <li>${L('每一次互动，都感受到与 Tiffany 工艺同样用心的服务。', 'Make every interaction feel as carefully crafted as Tiffany’s jewellery.')}</li>
+            <li>${L('离自己的客户顾问更近一点。', 'Bring them a little closer to their own client advisor.')}</li>
           </ol>
         </div>
       `
     },
     {
       id: 'role',
-      navTitle: '我的角色',
+      navTitle: ['我的角色', 'My role'],
       group: 'Context',
       cls: 'is-compact-top',
       render: () => `
-        ${chapterHead('', '我的角色')}
+        ${chapterHead('', L('我的角色', 'My role'))}
         <div class="orbit-prose">
-          <p class="orbit-body">2024 年 8 月底到 9 月下旬，我们三人团队为 Tiffany 中国完成了这份提案：两位 UX 设计师，一位视觉设计师。<b>我参与了调研、信息架构和交互原型，并负责高保真原型的视觉设计。</b></p>
-          <p class="orbit-body">我们交付了三段核心体验的全部高保真页面和交互演示。</p>
-          <p class="orbit-body">提案正式交付后，小程序上线了。</p>
+          <p class="orbit-body">${L('2024 年 8 月底到 9 月下旬，我们三人团队为 Tiffany 中国完成了这份提案：两位 UX 设计师，一位视觉设计师。<b>我参与了调研、信息架构和交互原型，并负责高保真原型的视觉设计。</b>', 'From late August to late September 2024, our team of three completed this proposal for Tiffany China: two UX designers and one visual designer. <b>I took part in the research, information architecture and interaction prototypes, and was responsible for the visual design of the high-fidelity prototypes.</b>')}</p>
+          <p class="orbit-body">${L('我们交付了三段核心体验的全部高保真页面和交互演示。', 'We delivered every high-fidelity screen and an interactive demo for three core experiences.')}</p>
+          <p class="orbit-body">${L('提案正式交付后，小程序上线了。', 'After the proposal was formally delivered, the Mini Program went live.')}</p>
         </div>
       `
     },
     {
       id: 'research-early',
-      navTitle: '初步调研',
+      navTitle: ['初步调研', 'Initial research'],
       group: 'Research',
       render: () => `
-        ${chapterHead('初步调研', '准备求婚的 88 后男士不知道从哪里开始')}
+        ${chapterHead(L('初步调研', 'Initial research'), L('准备求婚的 88 后男士不知道从哪里开始', 'Men born in 1988 or later who plan to propose don’t know where to start'))}
         <div class="orbit-prose">
-          <p class="orbit-body">项目开始时，我们手里只有品牌的四个目标，还没有具体的设计方向。最初我们认为Tiffany虽然也服务自己来选产品的年轻女性，但一段会员关系最可能从订婚戒指开始，所以我们先去了解准备求婚的男士。</p>
-          <p class="orbit-body">我们对准备求婚的男士做了问卷和访谈，想知道他们求婚时遇到哪些难处、又是怎么应对的。</p>
-          <p class="orbit-body">两个先出来的结果定下了范围：88 年前出生的受访者大多顺其自然地结婚，没有求婚环节，所以后面<b>只看 88 后</b>；在受访男士买珠宝的各种场合里，<b>求婚排在最前面</b>，印证了从求婚开始的判断。</p>
+          <p class="orbit-body">${L('项目开始时，我们手里只有品牌的四个目标，还没有具体的设计方向。最初我们认为Tiffany虽然也服务自己来选产品的年轻女性，但一段会员关系最可能从订婚戒指开始，所以我们先去了解准备求婚的男士。', 'When the project began, all we had were the brand’s four goals and no concrete design direction. Tiffany also serves young women who choose pieces for themselves, but we first believed a membership relationship was most likely to begin with an engagement ring, so we started with men preparing to propose.')}</p>
+          <p class="orbit-body">${L('我们对准备求婚的男士做了问卷和访谈，想知道他们求婚时遇到哪些难处、又是怎么应对的。', 'We ran a survey and interviews with men preparing to propose, to learn what difficulties they faced and how they dealt with them.')}</p>
+          <p class="orbit-body">${L('两个先出来的结果定下了范围：88 年前出生的受访者大多顺其自然地结婚，没有求婚环节，所以后面<b>只看 88 后</b>；在受访男士买珠宝的各种场合里，<b>求婚排在最前面</b>，印证了从求婚开始的判断。', 'Two early results set the scope. Most respondents born before 1988 had simply got married without a proposal, so from then on we <b>looked only at those born in 1988 or later</b>. And of all the occasions on which the men we surveyed bought jewellery, <b>proposals ranked first</b>, which confirmed our decision to start there.')}</p>
         </div>
         <div class="orbit-findings">
-          ${findingCard(2, '很看重，却不会策划', '想办一场特别、有心意、她又喜欢的求婚，却不知从何下手，多是找朋友商量。')}
-          ${findingCard(3, '不懂钻戒，也不懂品牌', '对净度、颜色几乎没有概念，知道克拉却对不上大小；选品牌多靠猜她的心意，或者直接问她。')}
-          ${findingCard(4, '戒指和方案一起想', '攻略大多教人先买戒指再计划求婚，可受访者里 40% 先买戒指、30% 先定方案。金额大，他会先问她的意见。')}
-          ${findingCard(5, '外向要见证，内向怕尴尬', '外向的人想请朋友一起见证，内向的人只希望别太尴尬。')}
+          ${findingCard(2, L('很看重，却不会策划', 'It matters to him, but he can’t plan it'), L('想办一场特别、有心意、她又喜欢的求婚，却不知从何下手，多是找朋友商量。', 'He wants a proposal that is special, heartfelt and one she will love, but doesn’t know where to begin, and mostly turns to friends for advice.'))}
+          ${findingCard(3, L('不懂钻戒，也不懂品牌', 'He doesn’t know diamonds or brands'), L('对净度、颜色几乎没有概念，知道克拉却对不上大小；选品牌多靠猜她的心意，或者直接问她。', 'He has almost no sense of clarity or colour, and knows the word carat but can’t picture the size. He picks a brand by guessing what she would like, or simply asks her.'))}
+          ${findingCard(4, L('戒指和方案一起想', 'Ring and plan are decided together'), L('攻略大多教人先买戒指再计划求婚，可受访者里 40% 先买戒指、30% 先定方案。金额大，他会先问她的意见。', 'Most guides say to buy the ring first and plan the proposal later, yet 40% of respondents bought the ring first and 30% settled the plan first. With so much money at stake, he asks her opinion first.'))}
+          ${findingCard(5, L('外向要见证，内向怕尴尬', 'Extroverts want witnesses; introverts fear awkwardness'), L('外向的人想请朋友一起见证，内向的人只希望别太尴尬。', 'Extroverts want friends there to witness it; introverts just hope it won’t be too awkward.'))}
         </div>
       `
     },
     {
       id: 'insight',
-      navTitle: '发现',
+      navTitle: ['发现', 'Insight'],
       group: 'Research',
       render: () => `
-        ${chapterHead('发现', '两个分不开的决定他都拿不准')}
+        ${chapterHead(L('发现', 'Insight'), L('两个分不开的决定他都拿不准', 'He is unsure about two decisions that can’t be separated'))}
         <div class="orbit-prose">
-          <p class="orbit-body">把这几条放在一起看，用户面对的是两个分不开、又都拿不准的决定：<b>怎么求婚，送哪一枚</b>。一份更准的钻戒推荐解决不了这件事；</p>
-          <p class="orbit-body">他需要的是在拿不定主意时，有人帮他把两件事一起想清楚，而且照顾到他是什么样的人。<b>谁在这时帮上忙，谁就更可能得到他的信任。</b></p>
+          <p class="orbit-body">${L('把这几条放在一起看，用户面对的是两个分不开、又都拿不准的决定：<b>怎么求婚，送哪一枚</b>。一份更准的钻戒推荐解决不了这件事；', 'Taken together, these findings show a user facing two decisions that are inseparable and that he is unsure about: <b>how to propose, and which ring to give</b>. A more accurate ring recommendation would not solve this;')}</p>
+          <p class="orbit-body">${L('他需要的是在拿不定主意时，有人帮他把两件事一起想清楚，而且照顾到他是什么样的人。<b>谁在这时帮上忙，谁就更可能得到他的信任。</b>', 'while he can’t make up his mind, he needs someone to help him think both through together, in a way that suits the kind of person he is. <b>Whoever helps at that moment is more likely to earn his trust.</b>')}</p>
         </div>
         ${directionStatement()}
       `
     },
     {
       id: 'research-deep',
-      navTitle: '深入调研',
+      navTitle: ['深入调研', 'Deeper research'],
       group: 'Research',
       render: () => `
-        ${chapterHead('深入调研', '会员关系在心动、到店、纪念三处断开')}
+        ${chapterHead(L('深入调研', 'Deeper research'), L('会员关系在心动、到店、纪念三处断开', 'The membership relationship breaks at three points: Spark, Visit and Remember'))}
         <div class="orbit-prose">
-          <p class="orbit-body"><b>求婚只是这段关系的第一天。</b>品牌要的是从这一天开始的长期关系；如果在最重要的这一次，他都只能靠猜、靠问，那走进店里、买下之后，又有谁陪着他们？</p>
-          <p class="orbit-body">所以我们把视线从“他怎么求婚”，放宽到<b>一位会员和 Tiffany 的整段关系</b>。</p>
+          <p class="orbit-body">${L('<b>求婚只是这段关系的第一天。</b>品牌要的是从这一天开始的长期关系；如果在最重要的这一次，他都只能靠猜、靠问，那走进店里、买下之后，又有谁陪着他们？', '<b>The proposal is only the first day of this relationship.</b> The brand wants a long-term relationship that starts on that day. If, at the most important moment of all, he can only guess and ask around, who will be with them when they walk into the boutique, or after the purchase?')}</p>
+          <p class="orbit-body">${L('所以我们把视线从“他怎么求婚”，放宽到<b>一位会员和 Tiffany 的整段关系</b>。', 'So we widened our view from ‘how he proposes’ to <b>a member’s whole relationship with Tiffany</b>.')}</p>
         </div>
         <div class="orbit-subblock">
-          <h3 class="orbit-h3">两个人物</h3>
-          <p class="orbit-body">我们用两个人物，把一位会员和 Tiffany 的关系从头走到尾。</p>
+          <h3 class="orbit-h3">${L('两个人物', 'Two personas')}</h3>
+          <p class="orbit-body">${L('我们用两个人物，把一位会员和 Tiffany 的关系从头走到尾。', 'We used two personas to follow a member’s relationship with Tiffany from beginning to end.')}</p>
           <ul class="orbit-ulist">
-            <li>准备求婚的他（Leo），是把初步调研的问卷和访谈归纳成的一个人，他的故事从求婚开始。</li>
-            <li>Lisa 是我们为“The Young Trend Setter”这类会员写的人物：常和朋友聊 Tiffany，喜欢的作品先存进心愿单；到店和买下之后，用她来讲。</li>
+            <li>${L('准备求婚的他（Leo），是把初步调研的问卷和访谈归纳成的一个人，他的故事从求婚开始。', 'Leo, the man preparing to propose, is a composite drawn from the survey and interviews in our initial research. His story begins with the proposal.')}</li>
+            <li>${L('Lisa 是我们为“The Young Trend Setter”这类会员写的人物：常和朋友聊 Tiffany，喜欢的作品先存进心愿单；到店和买下之后，用她来讲。', 'Lisa is the persona we wrote for members in the ‘The Young Trend Setter’ segment: she often talks about Tiffany with friends and saves the pieces she likes to her wishlist. We follow her for the boutique visit and life after the purchase.')}</li>
           </ul>
         </div>
         ${personaPlate()}
         <div class="orbit-subblock">
-          <h3 class="orbit-h3">沿着现状走一遍</h3>
-          <p class="orbit-body">两个人的路在“到店”汇合：挑求婚钻戒也好，挑第一件 Tiffany 也好，最后都要走进精品店、见到顾问。我们把调研便签、补查的公开资料和两次品牌抽查放在一起，画出他们现在的路。走一遍，<b>有三处会断开</b>。</p>
+          <h3 class="orbit-h3">${L('沿着现状走一遍', 'Walking through the current journey')}</h3>
+          <p class="orbit-body">${L('两个人的路在“到店”汇合：挑求婚钻戒也好，挑第一件 Tiffany 也好，最后都要走进精品店、见到顾问。我们把调研便签、补查的公开资料和两次品牌抽查放在一起，画出他们现在的路。走一遍，<b>有三处会断开</b>。', 'Their paths meet at the boutique visit: whether choosing an engagement ring or a first Tiffany piece, both end up walking into a boutique and meeting an advisor. We combined our research notes, additional public sources and two brand spot checks to map the journey as it is today. Walking through it, <b>it breaks at three points</b>.')}</p>
         </div>
         ${journeyTable()}
 
         <div class="orbit-subblock">
-          <p class="orbit-tag">断开 ① · 心动</p>
-          <h3 class="orbit-h3">线上没人帮他想求婚</h3>
-          <p class="orbit-body">沿着他的现状往前走，第一步是在线上做功课：奢侈品客人习惯先在线上研究、再去店里买，买首饰的信息也越来越多来自网上。</p>
-          <p class="orbit-body">可走到这一步我们发现，线上能得到的帮助几乎都在“挑一枚”。提案时团队就观察到这一点；整理作品集时我们又查了 7 个珠宝品牌：<b>6 个能在线上挑戒指，没有一个能在线上帮他想求婚</b>。</p>
+          <p class="orbit-tag">${L('断开 ① · 心动', 'Break ① · Spark')}</p>
+          <h3 class="orbit-h3">${L('线上没人帮他想求婚', 'No one online helps him plan the proposal')}</h3>
+          <p class="orbit-body">${L('沿着他的现状往前走，第一步是在线上做功课：奢侈品客人习惯先在线上研究、再去店里买，买首饰的信息也越来越多来自网上。', 'Following his current journey, the first step is doing his homework online: luxury clients tend to research online before buying in store, and more and more jewellery information comes from the internet.')}</p>
+          <p class="orbit-body">${L('可走到这一步我们发现，线上能得到的帮助几乎都在“挑一枚”。提案时团队就观察到这一点；整理作品集时我们又查了 7 个珠宝品牌：<b>6 个能在线上挑戒指，没有一个能在线上帮他想求婚</b>。', 'But at this step we found that almost all the help available online is about ‘picking a ring’. The team noticed this during the proposal, and while preparing this portfolio we checked 7 jewellery brands: <b>6 let him choose a ring online, and none helps him plan a proposal online</b>.')}</p>
         </div>
         ${onlineStats()}
 
         <div class="orbit-subblock">
-          <p class="orbit-tag">断开 ② · 到店</p>
-          <h3 class="orbit-h3">心愿单不会把人带进店</h3>
-          <p class="orbit-body">走到“到店”，换成 Lisa：她把喜欢的作品存进心愿单，可成交只在精品店，心愿单只是收藏。</p>
-          <p class="orbit-body">我们抽查了 Cartier 官网的到店预约，要填的是门店、来访目的、时间和联系方式，没有一步能写想看哪一件。<b>她缺一个具体的到店理由</b>；到了店里，顾问也不知道她为什么来。</p>
+          <p class="orbit-tag">${L('断开 ② · 到店', 'Break ② · Visit')}</p>
+          <h3 class="orbit-h3">${L('心愿单不会把人带进店', 'A wishlist doesn’t bring people into the boutique')}</h3>
+          <p class="orbit-body">${L('走到“到店”，换成 Lisa：她把喜欢的作品存进心愿单，可成交只在精品店，心愿单只是收藏。', 'At the visit stage, the story switches to Lisa. She saves the pieces she likes to her wishlist, but purchases happen only in boutiques, so the wishlist is just a list of favourites.')}</p>
+          <p class="orbit-body">${L('我们抽查了 Cartier 官网的到店预约，要填的是门店、来访目的、时间和联系方式，没有一步能写想看哪一件。<b>她缺一个具体的到店理由</b>；到了店里，顾问也不知道她为什么来。', 'We spot-checked the boutique booking on Cartier’s website. It asks for the boutique, the purpose of the visit, a time and contact details, but there is no step to say which piece you want to see. <b>She lacks a concrete reason to visit</b>, and once she arrives, the advisor doesn’t know why she has come.')}</p>
         </div>
-        ${plate(10, 'Cartier 官网到店预约页面抽查截图', { kind: 'shot' })}
+        ${plate(10, L('Cartier 官网到店预约页面抽查截图', 'Spot-check screenshot of the boutique booking page on Cartier’s website'), { kind: 'shot' })}
 
         <div class="orbit-subblock">
-          <p class="orbit-tag">断开 ③ · 纪念</p>
-          <h3 class="orbit-h3">买下之后只剩一张单据</h3>
-          <p class="orbit-body">再往后走到买下之后。我们抽查了周大福的会员账户和售后：线上能看订单和物流，清洗、改圈要凭销售单去门店，<b>没有一处留住买下的那一天</b>。</p>
-          <p class="orbit-body">可买下之后的时刻还很多，世界黄金协会的调研里，结婚纪念日仍是中国女性给自己买金饰的重要时刻。</p>
+          <p class="orbit-tag">${L('断开 ③ · 纪念', 'Break ③ · Remember')}</p>
+          <h3 class="orbit-h3">${L('买下之后只剩一张单据', 'After the purchase, only a receipt remains')}</h3>
+          <p class="orbit-body">${L('再往后走到买下之后。我们抽查了周大福的会员账户和售后：线上能看订单和物流，清洗、改圈要凭销售单去门店，<b>没有一处留住买下的那一天</b>。', 'Further along comes life after the purchase. We spot-checked Chow Tai Fook’s member account and after-sales service: online you can see orders and delivery, while cleaning and resizing require taking the receipt to a store. <b>Nothing keeps the day of the purchase</b>.')}</p>
+          <p class="orbit-body">${L('可买下之后的时刻还很多，世界黄金协会的调研里，结婚纪念日仍是中国女性给自己买金饰的重要时刻。', 'Yet there are many moments after the purchase. In World Gold Council research, wedding anniversaries remain an important occasion for women in China to buy gold jewellery for themselves.')}</p>
         </div>
-        ${plate(11, '周大福官网售后服务说明抽查截图', { kind: 'shot' })}
+        ${plate(11, L('周大福官网售后服务说明抽查截图', 'Spot-check screenshot of the after-sales terms on Chow Tai Fook’s website'), { kind: 'shot' })}
 
         <div class="orbit-subblock">
-          <h3 class="orbit-h3">品牌想要的，也落在这三段上</h3>
-          <p class="orbit-body">品牌希望更多客人注册、预约到店、买下之后愿意再打开小程序，正好对着这三段。</p>
-          <p class="orbit-body">设计也要<b>守住几条边界</b>：钻戒价格只由顾问当面讲，成交在精品店，每次预约都有店长和顾问跟进，订阅提醒只能在用户点击时申请。</p>
+          <h3 class="orbit-h3">${L('品牌想要的，也落在这三段上', 'What the brand wants maps onto the same three stages')}</h3>
+          <p class="orbit-body">${L('品牌希望更多客人注册、预约到店、买下之后愿意再打开小程序，正好对着这三段。', 'The brand wanted more clients to register, book boutique visits and keep opening the Mini Program after buying, which matches these three stages exactly.')}</p>
+          <p class="orbit-body">${L('设计也要<b>守住几条边界</b>：钻戒价格只由顾问当面讲，成交在精品店，每次预约都有店长和顾问跟进，订阅提醒只能在用户点击时申请。', 'The design also had to <b>respect a few boundaries</b>: diamond prices are discussed only by an advisor in person, purchases take place in boutiques, every booking is followed up by a boutique manager and an advisor, and notification permission can only be requested when the user taps.')}</p>
         </div>
       `
     },
     {
       id: 'reframe',
-      navTitle: '重新定义问题',
+      navTitle: ['重新定义问题', 'Reframing the problem'],
       group: 'Reframe',
       render: () => `
-        ${chapterHead('重新定义问题', '品牌只在他“买”的那一刻出现吗？')}
+        ${chapterHead(L('重新定义问题', 'Reframing the problem'), L('品牌只在他“买”的那一刻出现吗？', 'Does the brand only appear at the moment he ‘buys’?'))}
         <div class="orbit-prose">
-          <p class="orbit-body">把三处断开和品牌想要的放在一起看，线上的服务都把他当成来挑货的买家，可<b>他其实是在做一个重要的人生决定</b>。大多品牌只在他“买”的那一刻出现，但<b>他拿不定主意的时候，和买下之后，品牌都不在</b>。</p>
-          <p class="orbit-body">所以我们要回答的是：</p>
+          <p class="orbit-body">${L('把三处断开和品牌想要的放在一起看，线上的服务都把他当成来挑货的买家，可<b>他其实是在做一个重要的人生决定</b>。大多品牌只在他“买”的那一刻出现，但<b>他拿不定主意的时候，和买下之后，品牌都不在</b>。', 'Putting the three breaks next to what the brand wanted, online services all treat him as a shopper choosing a product, but <b>he is actually making an important life decision</b>. Most brands appear only at the moment he ‘buys’; <b>when he can’t make up his mind, and after the purchase, the brand isn’t there</b>.')}</p>
+          <p class="orbit-body">${L('所以我们要回答的是：', 'So the question we had to answer was:')}</p>
         </div>
         ${challengePlate()}
       `
     },
     {
       id: 'overview',
-      navTitle: '方案总览',
+      navTitle: ['方案总览', 'Solution overview'],
       group: 'Solution',
       cls: 'has-rule',
       render: () => `
-        ${chapterHead('方案总览', '三个入口各对应一段旅程')}
+        ${chapterHead(L('方案总览', 'Solution overview'), L('三个入口各对应一段旅程', 'Three entry points, one for each stage of the journey'))}
         <div class="orbit-stage orbit-entries orbit-reveal">
           ${overviewEntry(
-            '探索 · AI 求婚定制',
-            '想清楚怎么求婚',
-            '回答几道关于你们俩的二选一，拿到一份求婚方案、一段誓词和一枚钻戒建议。每一块都能换；想问价格和细节，直接约顾问。',
+            L('探索 · AI 求婚定制', 'Explore · AI proposal planner'),
+            L('想清楚怎么求婚', 'Work out how to propose'),
+            L('回答几道关于你们俩的二选一，拿到一份求婚方案、一段誓词和一枚钻戒建议。每一块都能换；想问价格和细节，直接约顾问。', 'Answer a few either-or questions about the two of you and get a proposal plan, a set of vows and a ring suggestion. Each part can be swapped; for prices and details, book an advisor directly.'),
             13,
-            '探索入口：Tiffany 求婚定制首屏界面'
+            L('探索入口：Tiffany 求婚定制首屏界面', 'Explore: opening screen of the Tiffany proposal planner')
           )}
           ${overviewEntry(
-            '线下体验 · 预约鉴赏',
-            '约一件作品去店里',
-            '心愿单里看中哪件，就约哪件。顾问提前知道你想看什么；最近的预约，出现在“我的Tiffany”最上面。',
+            L('线下体验 · 预约鉴赏', 'Boutique Experiences · Viewing appointments'),
+            L('约一件作品去店里', 'Book a piece to see in the boutique'),
+            L('心愿单里看中哪件，就约哪件。顾问提前知道你想看什么；最近的预约，出现在“我的Tiffany”最上面。', 'Book whichever piece you like on your wishlist. Your advisor knows in advance what you want to see, and your next appointment appears at the top of ‘My Tiffany’.'),
             14,
-            '线下体验与我的Tiffany 首页界面'
+            L('线下体验与我的Tiffany 首页界面', 'Boutique Experiences and the My Tiffany home screen')
           )}
           ${overviewEntry(
-            '我的Tiffany · 我的 Tiffany 回忆',
-            '把买下那天留下来',
-            '顾问在店里为你拍下与作品的合影，照片、证书和养护都存在这件作品下面。纪念日那天，回忆会提起它。',
+            L('我的Tiffany · 我的 Tiffany 回忆', 'My Tiffany · My Tiffany Memories'),
+            L('把买下那天留下来', 'Keep the day of the purchase'),
+            L('顾问在店里为你拍下与作品的合影，照片、证书和养护都存在这件作品下面。纪念日那天，回忆会提起它。', 'Your advisor photographs you with the piece in the boutique, and the photo, certificate and care information are all stored with that piece. On your anniversary, Memories brings it back.'),
             15,
-            '我的 Tiffany 回忆纪念照分享界面'
+            L('我的 Tiffany 回忆纪念照分享界面', 'Sharing a commemorative photo in My Tiffany Memories')
           )}
         </div>
       `
     },
     {
       id: 'strategy',
-      navTitle: '策略',
+      navTitle: ['策略', 'Strategy'],
       group: 'Solution',
       render: () => `
-        ${chapterHead('怎么做到 · 策略', '我们是如何做出满足客户与用户需求的方案？')}
+        ${chapterHead(L('怎么做到 · 策略', 'How · Strategy'), L('我们是如何做出满足客户与用户需求的方案？', 'How did we reach a solution that met both client and user needs?'))}
         <div class="orbit-prose">
-          <p class="orbit-body">在开始挑战之前，我先提出了三个问题：</p>
+          <p class="orbit-body">${L('在开始挑战之前，我先提出了三个问题：', 'Before taking on the challenges, I first posed three questions:')}</p>
           <ul class="orbit-ulist">
-            <li>一段会员关系里，会遇到哪些人、哪些情况？</li>
-            <li>哪些事该由小程序帮他做，哪些该交给顾问和门店？</li>
-            <li>对他来说，什么才算“帮上忙”？</li>
+            <li>${L('一段会员关系里，会遇到哪些人、哪些情况？', 'Which people and situations come up in a membership relationship?')}</li>
+            <li>${L('哪些事该由小程序帮他做，哪些该交给顾问和门店？', 'What should the Mini Program do for him, and what should be left to advisors and boutiques?')}</li>
+            <li>${L('对他来说，什么才算“帮上忙”？', 'What counts as ‘helping’ from his point of view?')}</li>
           </ul>
         </div>
         <div class="orbit-subblock">
-          <h3 class="orbit-h3">梳理各种“情景”变量</h3>
-          <p class="orbit-body">三处断开说明了问题在哪，却没说清哪些该由小程序来做。所以我们把调研里出现过的人、场景和边界全部摊开，分成他、她、场景、品牌与门店、平台五组。</p>
-          <p class="orbit-body">摊开后有两点清楚了：<b>小程序要补上三处空白</b>；价格和成交留给顾问和精品店，小程序负责把人带到顾问面前。每个人的性格、预算也不同，<b>设计不能只照顾一种人</b>。</p>
+          <h3 class="orbit-h3">${L('梳理各种“情景”变量', 'Mapping the situational variables')}</h3>
+          <p class="orbit-body">${L('三处断开说明了问题在哪，却没说清哪些该由小程序来做。所以我们把调研里出现过的人、场景和边界全部摊开，分成他、她、场景、品牌与门店、平台五组。', 'The three breaks showed where the problems were, but not which of them the Mini Program should take on. So we laid out every person, scenario and boundary that came up in the research, in five groups: him, her, scenarios, brand and boutiques, and platform.')}</p>
+          <p class="orbit-body">${L('摊开后有两点清楚了：<b>小程序要补上三处空白</b>；价格和成交留给顾问和精品店，小程序负责把人带到顾问面前。每个人的性格、预算也不同，<b>设计不能只照顾一种人</b>。', 'Two things became clear. <b>The Mini Program had to fill the three gaps</b>, while prices and purchases stay with advisors and boutiques, and the Mini Program’s role is to bring people to an advisor. People’s personalities and budgets also differ, so <b>the design couldn’t cater to just one type of person</b>.')}</p>
         </div>
-        ${plate(16, '情景变量结构图（context map）')}
+        ${plate(16, L('情景变量结构图（context map）', 'Context map of situational variables'))}
         <div class="orbit-subblock">
-          <h3 class="orbit-h3">把现状反过来，就是要去的地方</h3>
+          <h3 class="orbit-h3">${L('把现状反过来，就是要去的地方', 'Reverse the current state to find the destination')}</h3>
         </div>
         ${reversePlate()}
         <div class="orbit-prose">
-          <p class="orbit-body">由此得到三个设计挑战：</p>
+          <p class="orbit-body">${L('由此得到三个设计挑战：', 'This gave us three design challenges:')}</p>
           <ol class="orbit-olist">
-            <li><b>心动</b>：怎样帮一个没办过求婚的人，把“怎么求婚”和“送哪一枚”一起想清楚？</li>
-            <li><b>到店</b>：怎样让心愿单里的喜欢，变成一个具体的到店理由？</li>
-            <li><b>纪念</b>：怎样把那一天留下来，让她还有理由再打开小程序？</li>
+            <li>${L('<b>心动</b>：怎样帮一个没办过求婚的人，把“怎么求婚”和“送哪一枚”一起想清楚？', '<b>Spark</b>: how might we help someone who has never planned a proposal think through ‘how to propose’ and ‘which ring to give’ together?')}</li>
+            <li>${L('<b>到店</b>：怎样让心愿单里的喜欢，变成一个具体的到店理由？', '<b>Visit</b>: how might we turn a favourite on a wishlist into a concrete reason to visit?')}</li>
+            <li>${L('<b>纪念</b>：怎样把那一天留下来，让她还有理由再打开小程序？', '<b>Remember</b>: how might we keep that day, so she has a reason to open the Mini Program again?')}</li>
           </ol>
         </div>
       `
     },
     {
       id: 'spark',
-      navTitle: '心动 · AI 求婚',
+      navTitle: ['心动 · AI 求婚', 'Spark · AI proposal'],
       group: 'Solution',
       render: () => `
-        ${chapterHead('怎么做到 · 心动', '用已有信息开场，把求婚和钻戒一起想清楚', '挑战 ①：帮没办过求婚的他，把“怎么求婚”和“送哪一枚”一起想清楚')}
+        ${chapterHead(L('怎么做到 · 心动', 'How · Spark'), L('用已有信息开场，把求婚和钻戒一起想清楚', 'Open with what we already know, and think through the proposal and the ring together'), L('挑战 ①：帮没办过求婚的他，把“怎么求婚”和“送哪一枚”一起想清楚', 'Challenge ①: help him, a first-time proposer, think through ‘how to propose’ and ‘which ring to give’ together'))}
         <div class="orbit-subblock">
-          <h3 class="orbit-h3">先发散：找 AI 能做的事</h3>
-          <p class="orbit-body">多数珠宝品牌只在线上帮客人挑礼物，我们想<b>用 AI 帮他把“怎么求婚”一起想清楚</b>。</p>
-          <p class="orbit-body">脑暴时，我们围绕四个环节展开——问他什么、生成什么、之后怎么办、怎么买，光提问维度就列了九类。</p>
+          <h3 class="orbit-h3">${L('先发散：找 AI 能做的事', 'Diverge first: what could AI do?')}</h3>
+          <p class="orbit-body">${L('多数珠宝品牌只在线上帮客人挑礼物，我们想<b>用 AI 帮他把“怎么求婚”一起想清楚</b>。', 'Most jewellery brands only help clients choose a gift online. We wanted to <b>use AI to help him think through ‘how to propose’ as well</b>.')}</p>
+          <p class="orbit-body">${L('脑暴时，我们围绕四个环节展开——问他什么、生成什么、之后怎么办、怎么买，光提问维度就列了九类。', 'In our brainstorm we worked through four steps: what to ask him, what to generate, what happens next and how to buy. For the questions alone we listed nine categories.')}</p>
         </div>
-        ${plate(18, 'AI 求婚脑暴发散图（BRAIN STORMING）')}
+        ${plate(18, L('AI 求婚脑暴发散图（BRAIN STORMING）', 'AI proposal brainstorm map'))}
         <div class="orbit-subblock">
-          <h3 class="orbit-h3">再收敛：只留他真正需要的</h3>
-          <p class="orbit-body">每个人想要的求婚不一样，他对钻石又几乎没有概念。我们把场景收窄到求婚（先放下婚礼和纪念日），只留下三样，串成一条代替顾问的 AI 问答：</p>
+          <h3 class="orbit-h3">${L('再收敛：只留他真正需要的', 'Then converge: keep only what he really needs')}</h3>
+          <p class="orbit-body">${L('每个人想要的求婚不一样，他对钻石又几乎没有概念。我们把场景收窄到求婚（先放下婚礼和纪念日），只留下三样，串成一条代替顾问的 AI 问答：', 'Everyone wants a different proposal, and he knows almost nothing about diamonds. We narrowed the scope to proposals (setting weddings and anniversaries aside for now) and kept just three things, linked into one AI question flow that stands in for an advisor:')}</p>
           <ul class="orbit-ulist">
-            <li><b>求婚方案、誓词与一枚钻戒建议</b>：按他的回答一次生成。</li>
-            <li><b>可保存的计划书</b>：方便留下来慢慢改。</li>
-            <li><b>顾问咨询</b>：替代干巴巴的“购买指南”，有疑问能直接问人。</li>
+            <li>${L('<b>求婚方案、誓词与一枚钻戒建议</b>：按他的回答一次生成。', '<b>A proposal plan, vows and a ring suggestion</b>: generated in one go from his answers.')}</li>
+            <li>${L('<b>可保存的计划书</b>：方便留下来慢慢改。', '<b>A plan he can save</b>: so he can keep it and refine it over time.')}</li>
+            <li>${L('<b>顾问咨询</b>：替代干巴巴的“购买指南”，有疑问能直接问人。', '<b>Advisor consultation</b>: in place of a dry ‘buying guide’, he can ask a person directly.')}</li>
           </ul>
         </div>
 
         <div class="orbit-decision">
-          <h3 class="orbit-decision-title"><span class="orbit-num">01</span>开场不提问，先确认“你们的历程”</h3>
-          <p class="orbit-body">原先第一版上来就提问，可<b>他最大的难处正是不知道从哪开始</b>。</p>
-          <p class="orbit-body">小程序手里本来就有他的购买记录，最后改为先开口：“这是蒂芙尼陪伴你的 1204 天”——<b>他只需确认或编辑</b>，起步门槛和要答的题都变少了。</p>
+          <h3 class="orbit-decision-title"><span class="orbit-num">01</span>${L('开场不提问，先确认“你们的历程”', 'Don’t open with questions; confirm ‘your story so far’ first')}</h3>
+          <p class="orbit-body">${L('原先第一版上来就提问，可<b>他最大的难处正是不知道从哪开始</b>。', 'Our first version opened with questions, yet <b>his biggest difficulty was not knowing where to start</b>.')}</p>
+          <p class="orbit-body">${L('小程序手里本来就有他的购买记录，最后改为先开口：“这是蒂芙尼陪伴你的 1204 天”——<b>他只需确认或编辑</b>，起步门槛和要答的题都变少了。', 'The Mini Program already had his purchase history, so in the end it speaks first: ‘Tiffany has been with you for 1,204 days’. <b>He only needs to confirm or edit</b>, which lowers the barrier to starting and cuts the number of questions.')}</p>
           ${phoneGroup([
-            { n: 19, alt: 'Tiffany 求婚定制开场界面' },
-            { n: 20, alt: '终版开场：这是蒂芙尼陪伴你的 1204 天' }
+            { n: 19, alt: L('Tiffany 求婚定制开场界面', 'Opening screen of the Tiffany proposal planner') },
+            { n: 20, alt: L('终版开场：这是蒂芙尼陪伴你的 1204 天', 'Final opening: Tiffany has been with you for 1,204 days') }
           ])}
         </div>
 
         <div class="orbit-decision">
-          <h3 class="orbit-decision-title"><span class="orbit-num">02</span>从“描述她”改成“回忆你们”</h3>
-          <p class="orbit-body">让他看四张图选“她平常喜欢穿什么服饰”。但调研里他连她偏爱哪个品牌都要去问，这类题他也许答不准；<b>两人一起做过的事，他反倒记得很清楚</b>。</p>
-          <p class="orbit-body">所以我们后来又补充了更多轻量的“二选一“（如“周末更喜欢看展还是购物”），并加上 02/08 进度提示，降低作答压力。</p>
+          <h3 class="orbit-decision-title"><span class="orbit-num">02</span>${L('从“描述她”改成“回忆你们”', 'From ‘describe her’ to ‘remember the two of you’')}</h3>
+          <p class="orbit-body">${L('让他看四张图选“她平常喜欢穿什么服饰”。但调研里他连她偏爱哪个品牌都要去问，这类题他也许答不准；<b>两人一起做过的事，他反倒记得很清楚</b>。', 'He was shown four images and asked to choose ‘what she usually likes to wear’. But in the research he even had to ask which brands she preferred, so he might not answer this kind of question well; <b>what he remembers clearly is what the two of them have done together</b>.')}</p>
+          <p class="orbit-body">${L('所以我们后来又补充了更多轻量的“二选一“（如“周末更喜欢看展还是购物”），并加上 02/08 进度提示，降低作答压力。', 'So we added more lightweight either-or questions (such as ‘at the weekend, would you rather see an exhibition or go shopping?’) and a 02/08 progress indicator to ease the pressure of answering.')}</p>
           ${phoneGroup([
-            { n: 21, alt: '早期四选一提问：她的日常服饰类型' },
-            { n: 22, alt: '终版二选一提问：02/08 周末更喜欢购物还是看展' }
+            { n: 21, alt: L('早期四选一提问：她的日常服饰类型', 'Early four-option question: her everyday style') },
+            { n: 22, alt: L('终版二选一提问：02/08 周末更喜欢购物还是看展', 'Final either-or question: 02/08 shopping or an exhibition at the weekend') }
           ])}
         </div>
 
         <div class="orbit-decision is-split">
           <div class="orbit-split-copy">
-            <h3 class="orbit-decision-title"><span class="orbit-num">03</span>结果可追溯、可单块重来</h3>
-            <p class="orbit-body">AI 很难一次给对。<b>看得清结果从哪来，他才信；能单独改，他才敢用。</b>选了“看展”，方案就会对应生成“一场为她策划的艺术展”；方案、誓词、钻戒三块也各自支持换一换、编辑和手动修改。</p>
+            <h3 class="orbit-decision-title"><span class="orbit-num">03</span>${L('结果可追溯、可单块重来', 'Traceable results that can be redone one part at a time')}</h3>
+            <p class="orbit-body">${L('AI 很难一次给对。<b>看得清结果从哪来，他才信；能单独改，他才敢用。</b>选了“看展”，方案就会对应生成“一场为她策划的艺术展”；方案、誓词、钻戒三块也各自支持换一换、编辑和手动修改。', 'AI rarely gets it right first time. <b>He trusts a result only if he can see where it came from, and uses it only if he can change parts of it.</b> Choose ‘exhibition’ and the plan becomes ‘an art exhibition curated for her’; the plan, vows and ring can each be regenerated, edited or changed by hand.')}</p>
           </div>
           <div class="orbit-stage orbit-split-media orbit-reveal">
-            <div class="orbit-phone-group is-one">${phoneFigure(23, 'AI 求婚定制完整结果页：艺术展方案、钻戒与誓词')}</div>
+            <div class="orbit-phone-group is-one">${phoneFigure(23, L('AI 求婚定制完整结果页：艺术展方案、钻戒与誓词', 'Full AI proposal planner results: exhibition plan, ring and vows'))}</div>
           </div>
         </div>
 
         <div class="orbit-decision">
-          <h3 class="orbit-decision-title"><span class="orbit-num">04</span>引导页删掉“技术卖点”，只讲他的难处</h3>
-          <p class="orbit-body">早期引导页强调由“Ai”算法和婚礼策划专家呈现，但<b>他在意的不是工具多厉害，而是自己的求婚</b>。</p>
-          <p class="orbit-body">最后我们直接删掉技术背书，只点出他的三个卡点：没灵感策划惊喜、怕挑的钻戒打动不了她、誓言难定。</p>
+          <h3 class="orbit-decision-title"><span class="orbit-num">04</span>${L('引导页删掉“技术卖点”，只讲他的难处', 'Drop the ‘tech selling points’ from the intro and speak only to his difficulties')}</h3>
+          <p class="orbit-body">${L('早期引导页强调由“Ai”算法和婚礼策划专家呈现，但<b>他在意的不是工具多厉害，而是自己的求婚</b>。', 'The early intro screen stressed that results came from ‘AI’ algorithms and wedding-planning experts, but <b>he cares about his own proposal, not how clever the tool is</b>.')}</p>
+          <p class="orbit-body">${L('最后我们直接删掉技术背书，只点出他的三个卡点：没灵感策划惊喜、怕挑的钻戒打动不了她、誓言难定。', 'In the end we removed the technology claims and named only his three sticking points: no ideas for a surprise, worry that the ring won’t move her, and not knowing what to say in his vows.')}</p>
           ${phoneGroup([
-            { n: 24, alt: '早期引导页线框：强调 AI 算法与专家背书' },
-            { n: 25, alt: '终版高保真引导页：直面他的三个求婚卡点' }
+            { n: 24, alt: L('早期引导页线框：强调 AI 算法与专家背书', 'Early intro wireframe: emphasising AI algorithms and expert endorsement') },
+            { n: 25, alt: L('终版高保真引导页：直面他的三个求婚卡点', 'Final high-fidelity intro: addressing his three proposal sticking points') }
           ])}
         </div>
 
         <div class="orbit-decision">
-          <h3 class="orbit-decision-title">钻戒页：从“导购”改成“咨询”</h3>
-          <p class="orbit-body">点进 AI 推荐的钻戒详情页，是他离成交最近、也最难的一步。</p>
-          <p class="orbit-body">他对钻石几乎没概念，预算又牵动方案，但客户要求是“提案约定价格只由顾问当面讲”。</p>
-          <p class="orbit-body">最初我们走过一段弯路：脑暴时想给全套“安心购买”保障（净度指南、切工对比、7 天退换），第一版也顺着做了“ 7 天退换”和“视频导购”。</p>
-          <p class="orbit-body">可做完回头看，整页都在推他下单，<b>可用户此时要的不是被说服，而是看得懂、问得到人</b>。</p>
-          ${plate(26, '钻戒页「安心购买」脑暴与终版收敛图')}
-          <p class="orbit-body">终版做了三处调整：</p>
+          <h3 class="orbit-decision-title">${L('钻戒页：从“导购”改成“咨询”', 'Ring page: from ‘sales guide’ to ‘consultation’')}</h3>
+          <p class="orbit-body">${L('点进 AI 推荐的钻戒详情页，是他离成交最近、也最难的一步。', 'Opening the details page for the ring the AI recommends is his step closest to a purchase, and the hardest.')}</p>
+          <p class="orbit-body">${L('他对钻石几乎没概念，预算又牵动方案，但客户要求是“提案约定价格只由顾问当面讲”。', 'He knows almost nothing about diamonds and his budget shapes the plan, but the client’s requirement was that, as agreed for the proposal, prices are discussed only by an advisor in person.')}</p>
+          <p class="orbit-body">${L('最初我们走过一段弯路：脑暴时想给全套“安心购买”保障（净度指南、切工对比、7 天退换），第一版也顺着做了“ 7 天退换”和“视频导购”。', 'At first we took a wrong turn. In the brainstorm we wanted to offer a full set of ‘buy with confidence’ assurances (a clarity guide, cut comparisons, 7-day returns), and the first version followed suit with ‘7-day returns’ and a ‘video shopping guide’.')}</p>
+          <p class="orbit-body">${L('可做完回头看，整页都在推他下单，<b>可用户此时要的不是被说服，而是看得懂、问得到人</b>。', 'Looking back once it was done, the whole page was pushing him to buy, <b>yet at this point he doesn’t want to be persuaded; he wants to understand, and to be able to ask someone</b>.')}</p>
+          ${plate(26, L('钻戒页「安心购买」脑暴与终版收敛图', 'Ring page: ‘buy with confidence’ brainstorm and final convergence'))}
+          <p class="orbit-body">${L('终版做了三处调整：', 'The final version made three changes:')}</p>
           <ul class="orbit-ulist">
-            <li><b>导购改咨询</b>：“视频导购”改为“视频咨询 · 一对一作品仔细讲解”，咨询预定一步提交；</li>
-            <li><b>只留直观判断</b>：保留可选克拉重量和虚拟试戴，让信息足够直观，不堆参数；</li>
-            <li><b>退换后移</b>：7 天退换从钻戒页移至买下后的“数字馆藏”（见“纪念”一节）——买前出现像催单，买后出现才是照护已拥有的作品。</li>
+            <li>${L('<b>导购改咨询</b>：“视频导购”改为“视频咨询 · 一对一作品仔细讲解”，咨询预定一步提交；', '<b>Consultation instead of sales guidance</b>: ‘video shopping guide’ became ‘video consultation · a one-to-one walkthrough of the piece’, booked in a single step;')}</li>
+            <li>${L('<b>只留直观判断</b>：保留可选克拉重量和虚拟试戴，让信息足够直观，不堆参数；', '<b>Only what he can judge at a glance</b>: we kept the carat selector and virtual try-on so the information stays intuitive, without piling on specifications;')}</li>
+            <li>${L('<b>退换后移</b>：7 天退换从钻戒页移至买下后的“数字馆藏”（见“纪念”一节）——买前出现像催单，买后出现才是照护已拥有的作品。', '<b>Returns moved later</b>: 7-day returns moved from the ring page to the post-purchase ‘digital collection’ (see the Remember section). Shown before buying, it reads like pressure to order; shown afterwards, it is care for a piece she already owns.')}</li>
           </ul>
           ${phoneGroup([
-            { n: 27, alt: '早期钻戒详情页线框长图' },
-            { n: 28, alt: '终版高保真钻戒详情页长图' }
+            { n: 27, alt: L('早期钻戒详情页线框长图', 'Early ring details wireframe (long screen)') },
+            { n: 28, alt: L('终版高保真钻戒详情页长图', 'Final high-fidelity ring details page (long screen)') }
           ])}
         </div>
 
         <aside class="orbit-tradeoff">
-          <p class="orbit-tradeoff-quote">“但想先知道价格的人，确实要多走一步。”</p>
-          <p class="orbit-body-s">所以视频咨询不用到店，约好的日程也会直接回到“我的Tiffany”首屏。</p>
+          <p class="orbit-tradeoff-quote">${L('“但想先知道价格的人，确实要多走一步。”', '‘But people who want to know the price first do have to take an extra step.’')}</p>
+          <p class="orbit-body-s">${L('所以视频咨询不用到店，约好的日程也会直接回到“我的Tiffany”首屏。', 'So video consultations don’t require a boutique visit, and a booked appointment goes straight to the top of the My Tiffany home screen.')}</p>
         </aside>
       `
     },
     {
       id: 'visit',
-      navTitle: '到店 · 预约鉴赏',
+      navTitle: ['到店 · 预约鉴赏', 'Visit · Viewing appointments'],
       group: 'Solution',
       render: () => `
-        ${chapterHead('怎么做到 · 到店', '预约从一件作品开始', '挑战 ②：帮收藏了心愿单的她，把“喜欢”变成一个具体的到店理由')}
+        ${chapterHead(L('怎么做到 · 到店', 'How · Visit'), L('预约从一件作品开始', 'Appointments start with a piece'), L('挑战 ②：帮收藏了心愿单的她，把“喜欢”变成一个具体的到店理由', 'Challenge ②: help her, with pieces saved to her wishlist, turn ‘liking’ into a concrete reason to visit'))}
         <div class="orbit-subblock">
-          <h3 class="orbit-h3">我们调研发现了 “把她带进店” 的三种做法</h3>
-          <p class="orbit-body">这些做法的差别，在于“到店的理由”由谁来给：</p>
+          <h3 class="orbit-h3">${L('我们调研发现了 “把她带进店” 的三种做法', 'Our research found three ways to ‘bring her into the boutique’')}</h3>
+          <p class="orbit-body">${L('这些做法的差别，在于“到店的理由”由谁来给：', 'The difference between them is who provides the ‘reason to visit’:')}</p>
           <ul class="orbit-ulist">
-            <li><b>只约门店和时间（现状）</b>：流程最轻、门店好排班，但理由要她自己想，顾问也不知道她想看什么。</li>
-            <li><b>先加顾问再私下约</b>：主动权全在顾问那边。</li>
-            <li><b>直接约一件作品（我们的选择）</b>：对 Lisa 来说，<b>“去看那件手镯”比“周六下午两点去店里”更像一个出门的理由</b>。</li>
+            <li>${L('<b>只约门店和时间（现状）</b>：流程最轻、门店好排班，但理由要她自己想，顾问也不知道她想看什么。', '<b>Book only a boutique and a time (today)</b>: the lightest flow and easy for boutique scheduling, but she has to come up with the reason herself, and the advisor doesn’t know what she wants to see.')}</li>
+            <li>${L('<b>先加顾问再私下约</b>：主动权全在顾问那边。', '<b>Add an advisor first, then arrange privately</b>: the advisor holds all the initiative.')}</li>
+            <li>${L('<b>直接约一件作品（我们的选择）</b>：对 Lisa 来说，<b>“去看那件手镯”比“周六下午两点去店里”更像一个出门的理由</b>。', '<b>Book a specific piece (our choice)</b>: for Lisa, <b>‘going to see that bracelet’ is more of a reason to go out than ‘visiting the boutique at 2 pm on Saturday’</b>.')}</li>
           </ul>
         </div>
 
         <div class="orbit-decision">
-          <h3 class="orbit-decision-title"><span class="orbit-num">01</span>从心愿单发起，让”作品“当预约的主角</h3>
-          <p class="orbit-body">我们把预约入口直接放在心愿单每件作品下方，一次可以约好几件。</p>
-          <p class="orbit-body">预约成功页也把“鉴赏 1 件作品”写在地址和时间前面——<b>她清楚自己为什么出门</b>，顾问也能提前知道她想看什么。</p>
+          <h3 class="orbit-decision-title"><span class="orbit-num">01</span>${L('从心愿单发起，让”作品“当预约的主角', 'Start from the wishlist, and make the piece the focus of the appointment')}</h3>
+          <p class="orbit-body">${L('我们把预约入口直接放在心愿单每件作品下方，一次可以约好几件。', 'We put the booking entry directly under each piece on the wishlist, and several pieces can be booked at once.')}</p>
+          <p class="orbit-body">${L('预约成功页也把“鉴赏 1 件作品”写在地址和时间前面——<b>她清楚自己为什么出门</b>，顾问也能提前知道她想看什么。', 'The confirmation page also puts ‘viewing 1 piece’ before the address and time, so <b>she knows why she is going</b>, and the advisor knows in advance what she wants to see.')}</p>
           ${phoneGroup([
-            { n: 29, alt: '心愿单每件作品下方的预约鉴赏入口' },
-            { n: 30, alt: '预约成功页：鉴赏 1 件作品置于地址和时间之前' },
-            { n: 31, alt: '预约成功页：支持一次预约鉴赏 4 件作品' }
+            { n: 29, alt: L('心愿单每件作品下方的预约鉴赏入口', 'Viewing appointment entry under each wishlist piece') },
+            { n: 30, alt: L('预约成功页：鉴赏 1 件作品置于地址和时间之前', 'Confirmation page: ‘viewing 1 piece’ placed before the address and time') },
+            { n: 31, alt: L('预约成功页：支持一次预约鉴赏 4 件作品', 'Confirmation page: a viewing of 4 pieces booked at once') }
           ])}
         </div>
 
         <aside class="orbit-tradeoff">
-          <p class="orbit-tradeoff-quote">“但约具体作品会让流程变重，那件作品也未必正好在那家店有货。”</p>
-          <p class="orbit-body-s">所以预约通知会先发到店长和顾问，成功页留出专属钻石顾问联系入口，随时能修改或取消。</p>
-          <p class="orbit-body-s">还没想好看什么的人，也可以在门店详情里先“添加门店顾问”。</p>
+          <p class="orbit-tradeoff-quote">${L('“但约具体作品会让流程变重，那件作品也未必正好在那家店有货。”', '‘But booking a specific piece makes the flow heavier, and that piece may not be in stock at that boutique.’')}</p>
+          <p class="orbit-body-s">${L('所以预约通知会先发到店长和顾问，成功页留出专属钻石顾问联系入口，随时能修改或取消。', 'So the booking notification goes first to the boutique manager and advisor, and the confirmation page offers a way to contact a dedicated diamond advisor, with changes or cancellations possible at any time.')}</p>
+          <p class="orbit-body-s">${L('还没想好看什么的人，也可以在门店详情里先“添加门店顾问”。', 'People who haven’t decided what to see can first ‘add a boutique advisor’ from the boutique details page.')}</p>
         </aside>
 
         <div class="orbit-decision">
-          <h3 class="orbit-decision-title"><span class="orbit-num">02</span>约好之后，把最近的日程推回首屏</h3>
-          <p class="orbit-body">从约好到出门往往隔着好几天。早期的会员中心是一排平铺的服务入口，约过的事得自己翻找。</p>
-          <p class="orbit-body">终版在“我的Tiffany”最上方做了动态切换：<b>有预约时，直接展示哪天、哪家店、怎么去；</b>没有预约时，则是一句欢迎。</p>
+          <h3 class="orbit-decision-title"><span class="orbit-num">02</span>${L('约好之后，把最近的日程推回首屏', 'Once booked, bring the next appointment back to the home screen')}</h3>
+          <p class="orbit-body">${L('从约好到出门往往隔着好几天。早期的会员中心是一排平铺的服务入口，约过的事得自己翻找。', 'There are often several days between booking and going. The early member centre was a flat row of service entries, so she had to dig for what she had booked.')}</p>
+          <p class="orbit-body">${L('终版在“我的Tiffany”最上方做了动态切换：<b>有预约时，直接展示哪天、哪家店、怎么去；</b>没有预约时，则是一句欢迎。', 'The final version adds a dynamic slot at the top of ‘My Tiffany’: <b>when there is an appointment, it shows the date, the boutique and how to get there;</b> when there isn’t, it shows a welcome.')}</p>
           ${phoneGroup([
-            { n: 32, alt: '我的Tiffany 首页无预约态长图' },
-            { n: 33, alt: '我的Tiffany 首页有预约态长图：首屏顶置日程卡片' }
+            { n: 32, alt: L('我的Tiffany 首页无预约态长图', 'My Tiffany home screen with no appointment (long screen)') },
+            { n: 33, alt: L('我的Tiffany 首页有预约态长图：首屏顶置日程卡片', 'My Tiffany home screen with an appointment: schedule card pinned to the top (long screen)') }
           ])}
         </div>
 
         <div class="orbit-decision">
-          <h3 class="orbit-decision-title"><span class="orbit-num">03</span>精品店和 Cafe，放在一起互相找得到</h3>
-          <p class="orbit-body">Tiffany Blue Box Cafe 是用户另一个自然的到店理由，预约功能原本也在小程序里。</p>
-          <p class="orbit-body">我们把 Cafe 和精品店放进同一张门店卡片和详情页里：<b>来喝下午茶的人，顺路就能看看作品；来看作品的人，下午闲暇之余也能顺带预约Cafe</b>。后期也去掉了弹层选店，直接把门店列在页面上。</p>
+          <h3 class="orbit-decision-title"><span class="orbit-num">03</span>${L('精品店和 Cafe，放在一起互相找得到', 'Boutique and Cafe side by side, each leading to the other')}</h3>
+          <p class="orbit-body">${L('Tiffany Blue Box Cafe 是用户另一个自然的到店理由，预约功能原本也在小程序里。', 'The Tiffany Blue Box Cafe is another natural reason to visit, and Cafe booking was already part of the Mini Program.')}</p>
+          <p class="orbit-body">${L('我们把 Cafe 和精品店放进同一张门店卡片和详情页里：<b>来喝下午茶的人，顺路就能看看作品；来看作品的人，下午闲暇之余也能顺带预约Cafe</b>。后期也去掉了弹层选店，直接把门店列在页面上。', 'We put the Cafe and the boutique on the same store card and details page: <b>people coming for afternoon tea can look at pieces on the way, and people coming to see pieces can also book the Cafe for a relaxed afternoon</b>. Later we removed the pop-up store picker and listed the boutiques directly on the page.')}</p>
           ${phoneGroup([
-            { n: 34, alt: '门店列表界面：标注 Blue Box Cafe', caption: '门店列表：有 Cafe 的店直接标出' },
-            { n: 35, alt: '门店详情界面：精品店服务、Cafe 与顾问并排', caption: '门店详情：精品店服务、Cafe、门店顾问并排' }
+            { n: 34, alt: L('门店列表界面：标注 Blue Box Cafe', 'Boutique list with the Blue Box Cafe marked'), caption: L('门店列表：有 Cafe 的店直接标出', 'Boutique list: locations with a Cafe are marked') },
+            { n: 35, alt: L('门店详情界面：精品店服务、Cafe 与顾问并排', 'Boutique details: boutique services, Cafe and advisors side by side'), caption: L('门店详情：精品店服务、Cafe、门店顾问并排', 'Boutique details: services, Cafe and advisors side by side') }
           ])}
         </div>
       `
     },
     {
       id: 'memory',
-      navTitle: '纪念 · Tiffany 回忆',
+      navTitle: ['纪念 · Tiffany 回忆', 'Remember · Tiffany Memories'],
       group: 'Solution',
       render: () => `
-        ${chapterHead('怎么做到 · 纪念', '让买下之后，不止剩下一张单据', '挑战 ③：怎样把那一天留下来，让她还有理由再打开小程序？')}
+        ${chapterHead(L('怎么做到 · 纪念', 'How · Remember'), L('让买下之后，不止剩下一张单据', 'Leave more than a receipt after the purchase'), L('挑战 ③：怎样把那一天留下来，让她还有理由再打开小程序？', 'Challenge ③: how might we keep that day, so she has a reason to open the Mini Program again?'))}
         <div class="orbit-prose">
-          <p class="orbit-body">现实里，买下之后她和品牌之间只剩一张单据？</p>
+          <p class="orbit-body">${L('现实里，买下之后她和品牌之间只剩一张单据？', 'In reality, is a receipt all that’s left between her and the brand after the purchase?')}</p>
         </div>
         <div class="orbit-subblock">
-          <h3 class="orbit-h3">可我们发现人们原本就习惯纪念和分享：</h3>
+          <h3 class="orbit-h3">${L('可我们发现人们原本就习惯纪念和分享：', 'But we found that people already like to commemorate and share:')}</h3>
           <ol class="orbit-olist is-rich">
             <li>
-              <b>买下那一刻值得被记住</b>
-              <p class="orbit-body-s">美国婚恋平台 The Knot 2019 年调研了 2 万多对新人，九成以上会在社交媒体宣布订婚，十对里有一对会请摄影师拍下求婚。</p>
+              <b>${L('买下那一刻值得被记住', 'The moment of purchase is worth remembering')}</b>
+              <p class="orbit-body-s">${L('美国婚恋平台 The Knot 2019 年调研了 2 万多对新人，九成以上会在社交媒体宣布订婚，十对里有一对会请摄影师拍下求婚。', 'In 2019 the US wedding platform The Knot surveyed more than 20,000 couples: over 90% announced their engagement on social media, and one in ten hired a photographer to capture the proposal.')}</p>
             </li>
             <li>
-              <b>之后还有很多日子也值得纪念</b>
-              <p class="orbit-body-s">世界黄金协会的调研里，结婚纪念日也是中国女性给自己买金饰的重要时刻；Lisa 平时也常和朋友聊 Tiffany。</p>
+              <b>${L('之后还有很多日子也值得纪念', 'Many later days are worth celebrating too')}</b>
+              <p class="orbit-body-s">${L('世界黄金协会的调研里，结婚纪念日也是中国女性给自己买金饰的重要时刻；Lisa 平时也常和朋友聊 Tiffany。', 'In World Gold Council research, wedding anniversaries are also an important occasion for women in China to buy gold jewellery for themselves; Lisa, too, often talks about Tiffany with friends.')}</p>
             </li>
           </ol>
-          <p class="orbit-body">因此我们提出了三个问题：<b>谁来拍、放在哪里、之后的日子怎么照顾它？</b></p>
+          <p class="orbit-body">${L('因此我们提出了三个问题：<b>谁来拍、放在哪里、之后的日子怎么照顾它？</b>', 'So we asked three questions: <b>who takes the photo, where is it kept, and how is the piece cared for in the years that follow?</b>')}</p>
         </div>
 
         <div class="orbit-decision">
-          <h3 class="orbit-decision-title"><span class="orbit-num">01</span>谁来拍：让顾问在店里拍下那一刻</h3>
-          <p class="orbit-body">最值得留下的就是买下的瞬间，可用户很难自己拍好。</p>
-          <p class="orbit-body">让她事后自己上传，门店零成本，但那只是一个普通相册，和作品、品牌都没有关系。</p>
-          <p class="orbit-body">所以我们选择<b>由顾问在店里拍下并上传</b>，她回到线上打开、选相框、并分享。</p>
+          <h3 class="orbit-decision-title"><span class="orbit-num">01</span>${L('谁来拍：让顾问在店里拍下那一刻', 'Who takes the photo: the advisor captures the moment in the boutique')}</h3>
+          <p class="orbit-body">${L('最值得留下的就是买下的瞬间，可用户很难自己拍好。', 'The moment of purchase is the one most worth keeping, but it is hard for clients to photograph it well themselves.')}</p>
+          <p class="orbit-body">${L('让她事后自己上传，门店零成本，但那只是一个普通相册，和作品、品牌都没有关系。', 'Letting her upload photos herself afterwards would cost the boutique nothing, but it would be just an ordinary album, unconnected to the piece or the brand.')}</p>
+          <p class="orbit-body">${L('所以我们选择<b>由顾问在店里拍下并上传</b>，她回到线上打开、选相框、并分享。', 'So we chose to have <b>the advisor take and upload the photo in the boutique</b>; she then opens it online, chooses a frame and shares it.')}</p>
           ${phoneGroup([
-            { n: 36, alt: '打开顾问上传的专属纪念照界面', caption: '打开顾问上传的专属纪念照' },
-            { n: 37, alt: '选择纪念照相框界面', caption: '选相框：流光匠心、美妙奇遇、趣味蓝盒、AI 相框……也可以“不展示作品”' },
-            { n: 38, alt: '编辑纪念照界面：更换照片与下载原图', caption: '她可以“更换照片”“下载原图”' }
+            { n: 36, alt: L('打开顾问上传的专属纪念照界面', 'Opening the commemorative photo uploaded by the advisor'), caption: L('打开顾问上传的专属纪念照', 'Opening the photo the advisor uploaded') },
+            { n: 37, alt: L('选择纪念照相框界面', 'Choosing a frame for the photo'), caption: L('选相框：流光匠心、美妙奇遇、趣味蓝盒、AI 相框……也可以“不展示作品”', 'Choosing a frame: Craftsmanship, Wonder, Playful Blue Box, an AI frame… or ‘don’t show the piece’') },
+            { n: 38, alt: L('编辑纪念照界面：更换照片与下载原图', 'Editing the photo: replace it or download the original'), caption: L('她可以“更换照片”“下载原图”', 'She can ‘replace photo’ or ‘download original’') }
           ])}
         </div>
 
         <aside class="orbit-tradeoff">
-          <p class="orbit-tradeoff-quote">“但顾问要多做一步，门店忙的时候不一定顾得上。”</p>
-          <p class="orbit-body-s">所以她也能随时“更换照片”和“下载原图” —— 就算顾问没拍好，这份回忆也能由用户自己补充。</p>
+          <p class="orbit-tradeoff-quote">${L('“但顾问要多做一步，门店忙的时候不一定顾得上。”', '‘But it’s an extra step for advisors, and when the boutique is busy they may not get to it.’')}</p>
+          <p class="orbit-body-s">${L('所以她也能随时“更换照片”和“下载原图” —— 就算顾问没拍好，这份回忆也能由用户自己补充。', 'So she can ‘replace photo’ or ‘download original’ at any time. Even if the advisor’s photo isn’t right, she can add to the memory herself.')}</p>
         </aside>
 
         <div class="orbit-decision">
-          <h3 class="orbit-decision-title"><span class="orbit-num">02</span>放在哪里：照片和作品，沿着时间轴安放</h3>
-          <p class="orbit-body">第一版的回忆页只放了购买记录，<b>信息完整，但没有感情</b>。为了把照片和作品连在一起，团队比较过四种组织方式：</p>
+          <h3 class="orbit-decision-title"><span class="orbit-num">02</span>${L('放在哪里：照片和作品，沿着时间轴安放', 'Where it’s kept: photos and pieces placed along a timeline')}</h3>
+          <p class="orbit-body">${L('第一版的回忆页只放了购买记录，<b>信息完整，但没有感情</b>。为了把照片和作品连在一起，团队比较过四种组织方式：', 'The first version of the Memories page showed only purchase records: <b>complete information, but no feeling</b>. To connect photos with pieces, the team compared four ways of organising them:')}</p>
           <ul class="orbit-ulist">
-            <li><b>只有照片</b>：像普通相册。</li>
-            <li><b>只有纪念日日记</b>：要她自己写。</li>
-            <li><b>只有时间轴</b>：有顺序，没内容。</li>
-            <li><b>照片 + 作品放进时间轴（我们的选择）</b>：纪念日那天主动提起它，“关于作品”把每张照片连到作品详情、区块链证书和订单。</li>
+            <li>${L('<b>只有照片</b>：像普通相册。', '<b>Photos only</b>: like an ordinary album.')}</li>
+            <li>${L('<b>只有纪念日日记</b>：要她自己写。', '<b>Anniversary diary only</b>: she has to write it herself.')}</li>
+            <li>${L('<b>只有时间轴</b>：有顺序，没内容。', '<b>Timeline only</b>: order, but no content.')}</li>
+            <li>${L('<b>照片 + 作品放进时间轴（我们的选择）</b>：纪念日那天主动提起它，“关于作品”把每张照片连到作品详情、区块链证书和订单。', '<b>Photos and pieces on a timeline (our choice)</b>: it brings the piece up on the anniversary, and ‘About this piece’ links each photo to the piece details, blockchain certificate and order.')}</li>
           </ul>
-          <p class="orbit-body">名字也从“Tiffany Memoirs”改成了更口语的“我的 Tiffany 回忆”。</p>
+          <p class="orbit-body">${L('名字也从“Tiffany Memoirs”改成了更口语的“我的 Tiffany 回忆”。', 'We also renamed it from ‘Tiffany Memoirs’ to a more conversational Chinese name, 我的 Tiffany 回忆 (‘My Tiffany Memories’).')}</p>
           ${phoneGroup([
-            { n: 39, alt: '第一版回忆页长图：仅有购买记录', caption: '第一版：“陪伴你的 1204 天”，只有购买记录' },
-            { n: 40, alt: '终版照片回忆与纪念日时间轴长图', caption: '照片回忆 + 纪念日：“今天是 09.07，是你的结婚纪念日”' }
+            { n: 39, alt: L('第一版回忆页长图：仅有购买记录', 'First version of the Memories page: purchase records only (long screen)'), caption: L('第一版：“陪伴你的 1204 天”，只有购买记录', 'First version: ‘1,204 days with you’, purchase records only') },
+            { n: 40, alt: L('终版照片回忆与纪念日时间轴长图', 'Final photo memories and anniversary timeline (long screen)'), caption: L('照片回忆 + 纪念日：“今天是 09.07，是你的结婚纪念日”', 'Photo memories and anniversaries: ‘Today is 09.07, your wedding anniversary’') }
           ])}
         </div>
 
         <div class="orbit-decision">
-          <h3 class="orbit-decision-title"><span class="orbit-num">03</span>之后的日子：用“数字馆藏”照顾每一年</h3>
-          <p class="orbit-body">照片留住了感情，但作品本身还需要被养护 —— 我们抽查的周大福，改圈、清洗都要凭销售单去门店。</p>
-          <p class="orbit-body">而我们选择让每件买下的作品都进入<b>数字馆藏</b>：</p>
+          <h3 class="orbit-decision-title"><span class="orbit-num">03</span>${L('之后的日子：用“数字馆藏”照顾每一年', 'The years after: a ‘digital collection’ that cares for every year')}</h3>
+          <p class="orbit-body">${L('照片留住了感情，但作品本身还需要被养护 —— 我们抽查的周大福，改圈、清洗都要凭销售单去门店。', 'The photo keeps the feeling, but the piece itself still needs care. At Chow Tai Fook, which we spot-checked, resizing and cleaning both require taking the receipt to a store.')}</p>
+          <p class="orbit-body">${L('而我们选择让每件买下的作品都进入<b>数字馆藏</b>：', 'We chose to add every purchased piece to a <b>digital collection</b>:')}</p>
           <ul class="orbit-ulist">
-            <li><b>可看可验</b>：支持 360° 查看，附区块链证书和钻石鉴定书。</li>
-            <li><b>长期服务</b>：下方直接接着养护、钻石改造和客服。</li>
-            <li><b>售后归位</b>：此前从钻戒页拿掉的退换说明也放在这里，照顾的是她已经拥有的作品。</li>
+            <li>${L('<b>可看可验</b>：支持 360° 查看，附区块链证书和钻石鉴定书。', '<b>View and verify</b>: 360° viewing, with a blockchain certificate and diamond grading report.')}</li>
+            <li>${L('<b>长期服务</b>：下方直接接着养护、钻石改造和客服。', '<b>Long-term service</b>: care, diamond redesign and customer service follow directly below.')}</li>
+            <li>${L('<b>售后归位</b>：此前从钻戒页拿掉的退换说明也放在这里，照顾的是她已经拥有的作品。', '<b>After-sales in its proper place</b>: the returns information removed from the ring page lives here, caring for a piece she already owns.')}</li>
           </ul>
           ${phoneGroup([
-            { n: 41, alt: '数字馆藏与证书早期线框草图', caption: '草图' },
-            { n: 42, alt: '终版 My Tiffany Collections 数字馆藏长图', caption: 'My Tiffany Collections：360° 查看、Tiffany Care 已保障天数、售后权益有效期' }
+            { n: 41, alt: L('数字馆藏与证书早期线框草图', 'Early sketch of the digital collection and certificate'), caption: L('草图', 'Sketch') },
+            { n: 42, alt: L('终版 My Tiffany Collections 数字馆藏长图', 'Final My Tiffany Collections digital collection (long screen)'), caption: L('My Tiffany Collections：360° 查看、Tiffany Care 已保障天数、售后权益有效期', 'My Tiffany Collections: 360° view, days covered by Tiffany Care, after-sales validity') }
           ])}
         </div>
 
         <div class="orbit-subblock">
-          <h3 class="orbit-h3">体验闭环</h3>
-          <p class="orbit-body">最后，我们站在Lisa 的视角，把“到店”和“纪念”连成一条完整的体验。</p>
+          <h3 class="orbit-h3">${L('体验闭环', 'The full loop')}</h3>
+          <p class="orbit-body">${L('最后，我们站在Lisa 的视角，把“到店”和“纪念”连成一条完整的体验。', 'Finally, from Lisa’s point of view, we joined Visit and Remember into one complete experience.')}</p>
         </div>
         ${loopPlate()}
       `
     },
     {
       id: 'structure',
-      navTitle: '结构 · 信息架构',
+      navTitle: ['结构 · 信息架构', 'Structure · Information architecture'],
       group: 'Solution',
       render: () => `
-        ${chapterHead('怎么做到 · 结构', '把“服务”并进“我的Tiffany”，三个入口包含整段关系')}
+        ${chapterHead(L('怎么做到 · 结构', 'How · Structure'), L('把“服务”并进“我的Tiffany”，三个入口包含整段关系', 'Fold ‘Services’ into ‘My Tiffany’, so three entry points cover the whole relationship'))}
         <div class="orbit-prose">
-          <p class="orbit-body">在满足三个挑战后，接下我们要思考如何融合进同一套结构中，避免变成三个各做各的功能。</p>
+          <p class="orbit-body">${L('在满足三个挑战后，接下我们要思考如何融合进同一套结构中，避免变成三个各做各的功能。', 'With the three challenges addressed, we next had to bring them into one structure, so they wouldn’t become three separate features.')}</p>
         </div>
         <div class="orbit-subblock">
-          <h3 class="orbit-h3">我们一共探索了三次</h3>
-          <p class="orbit-body"><b>第一版（R1）</b>按品牌想展示的内容分了“会员福利 / 品牌 / 探索”，预约到店和售后养护都收在会员中心里。</p>
-          <p class="orbit-body"><b>第二版（R2）</b>改按客人要做的事分，拆成四个入口：探索、Tiffany服务、线下体验、我的。</p>
-          <p class="orbit-body">但养护、钻石承诺、定制镌刻、专属顾问，<b>都要先有一件买下的作品才用得上</b>——单独占一个入口，反而让她多找一层。</p>
-          <p class="orbit-body"><b>第三版（我们的选择）</b>所以最终我们把服务并进“我的Tiffany”，剩下的三个入口正好接住三段旅程：在“探索”心动，在“线下体验”到店，在“我的Tiffany”纪念。</p>
+          <h3 class="orbit-h3">${L('我们一共探索了三次', 'We explored three versions')}</h3>
+          <p class="orbit-body">${L('<b>第一版（R1）</b>按品牌想展示的内容分了“会员福利 / 品牌 / 探索”，预约到店和售后养护都收在会员中心里。', '<b>Version 1 (R1)</b> was organised around what the brand wanted to show: ‘Member benefits / Brand / Explore’, with boutique booking and after-sales care tucked inside the member centre.')}</p>
+          <p class="orbit-body">${L('<b>第二版（R2）</b>改按客人要做的事分，拆成四个入口：探索、Tiffany服务、线下体验、我的。', '<b>Version 2 (R2)</b> was organised around what clients want to do, with four entry points: Explore, Tiffany Services, Boutique Experiences and Me.')}</p>
+          <p class="orbit-body">${L('但养护、钻石承诺、定制镌刻、专属顾问，<b>都要先有一件买下的作品才用得上</b>——单独占一个入口，反而让她多找一层。', 'But care, the diamond promise, custom engraving and a dedicated advisor <b>are only useful once you own a piece</b>. Giving them their own entry point just added another layer to search through.')}</p>
+          <p class="orbit-body">${L('<b>第三版（我们的选择）</b>所以最终我们把服务并进“我的Tiffany”，剩下的三个入口正好接住三段旅程：在“探索”心动，在“线下体验”到店，在“我的Tiffany”纪念。', '<b>Version 3 (our choice)</b>: in the end we folded services into ‘My Tiffany’, and the remaining three entry points map neatly onto the three stages: Spark in ‘Explore’, Visit in ‘Boutique Experiences’ and Remember in ‘My Tiffany’.')}</p>
         </div>
         ${phoneGroup([
-          { n: 44, alt: '终版底部导航入口一：探索' },
-          { n: 45, alt: '终版底部导航入口二：我的Tiffany' },
-          { n: 46, alt: '终版底部导航入口三：线下体验' }
+          { n: 44, alt: L('终版底部导航入口一：探索', 'Final tab bar, entry one: Explore') },
+          { n: 45, alt: L('终版底部导航入口二：我的Tiffany', 'Final tab bar, entry two: My Tiffany') },
+          { n: 46, alt: L('终版底部导航入口三：线下体验', 'Final tab bar, entry three: Boutique Experiences') }
         ])}
         <div class="orbit-prose">
-          <p class="orbit-body">我们还用最初定义的五类会员核对了一遍：从注册未购买到高珠活动邀约，<b>每一类都有落脚的入口，每个入口也只做一件事</b>。</p>
+          <p class="orbit-body">${L('我们还用最初定义的五类会员核对了一遍：从注册未购买到高珠活动邀约，<b>每一类都有落脚的入口，每个入口也只做一件事</b>。', 'We also checked the structure against the five member types defined at the start, from ‘registered, not yet purchased’ to ‘high jewellery event invitees’: <b>every type has an entry point, and each entry point does one job</b>.')}</p>
         </div>
         ${convergePlate()}
         <details class="orbit-toggle">
-          <summary>查看完整信息架构全景</summary>
+          <summary>${L('查看完整信息架构全景', 'View the full information architecture')}</summary>
           <div class="orbit-toggle-body">
-            ${plate(48, 'Tiffany 会员小程序完整信息架构全景图')}
+            ${plate(48, L('Tiffany 会员小程序完整信息架构全景图', 'Full information architecture of the Tiffany membership Mini Program'))}
           </div>
         </details>
       `
     },
     {
       id: 'impact',
-      navTitle: '影响',
+      navTitle: ['影响', 'Impact'],
       group: 'Impact',
       cls: 'has-rule',
       render: () => `
-        ${chapterHead('影响', '上线后我们取得了不错的成果')}
+        ${chapterHead(L('影响', 'Impact'), L('上线后我们取得了不错的成果', 'After launch, we saw encouraging results'))}
         <div class="orbit-prose">
-          <p class="orbit-body">由于提案阶段时间紧，所以并没有做可用性测试。因此只能回到真实用户身上验证。</p>
-          <p class="orbit-body">上线后，我认为这种行为变化需要更长时间才能显现。</p>
+          <p class="orbit-body">${L('由于提案阶段时间紧，所以并没有做可用性测试。因此只能回到真实用户身上验证。', 'The proposal timeline was tight, so we didn’t run usability testing; the only validation could come from real users.')}</p>
+          <p class="orbit-body">${L('上线后，我认为这种行为变化需要更长时间才能显现。', 'After launch, I expected these changes in behaviour to take longer to show.')}</p>
         </div>
         <div class="orbit-impact-grid orbit-reveal">
           <div class="orbit-impact-card">
             <span class="orbit-impact-value">42%</span>
-            <strong class="orbit-impact-label">新注册会员增长</strong>
+            <strong class="orbit-impact-label">${L('新注册会员增长', 'Growth in new member registrations')}</strong>
           </div>
           <div class="orbit-impact-card">
             <span class="orbit-impact-value">68%</span>
-            <strong class="orbit-impact-label">预约到店率</strong>
+            <strong class="orbit-impact-label">${L('预约到店率', 'Boutique appointment rate')}</strong>
           </div>
           <div class="orbit-impact-card">
             <span class="orbit-impact-value">56%</span>
-            <strong class="orbit-impact-label">顾问企业微信添加增长</strong>
+            <strong class="orbit-impact-label">${L('顾问企业微信添加增长', 'Growth in clients adding advisors on WeCom')}</strong>
           </div>
           <div class="orbit-impact-card">
             <span class="orbit-impact-value">29%</span>
-            <strong class="orbit-impact-label">买下后 90 天回访率</strong>
+            <strong class="orbit-impact-label">${L('买下后 90 天回访率', '90-day return rate after purchase')}</strong>
           </div>
         </div>
-        <p class="orbit-note">出于保密原因，我省略了这些指标的实际数值。</p>
+        <p class="orbit-note">${L('出于保密原因，我省略了这些指标的实际数值。', 'For confidentiality, I have left out the actual figures behind these metrics.')}</p>
         <div class="orbit-end-nav">
-          <a class="orbit-back" href="#/work">← 返回全部作品</a>
+          <a class="orbit-back" href="#/work">${L('← 返回全部作品', '← Back to all work')}</a>
         </div>
       `
     }
@@ -797,14 +809,14 @@
 
   function navHTML() {
     const groups = [...new Set(sections.map((s) => s.group))];
-    return `<aside class="case-sidebar" aria-label="案例目录">
+    return `<aside class="case-sidebar" aria-label="${L('案例目录', 'Case study contents')}">
       <div class="case-sidebar-scroll">
         <div class="case-sidebar-inner">
           ${groups.map((g) => `
             <div class="case-nav-group">
               <p lang="en">${g}</p>
               ${sections.filter((s) => s.group === g).map((s) =>
-                `<button type="button" data-case-target="${s.id}">${s.navTitle}</button>`
+                `<button type="button" data-case-target="${s.id}">${L(s.navTitle[0], s.navTitle[1])}</button>`
               ).join('')}
             </div>
           `).join('')}
@@ -814,8 +826,8 @@
   }
 
   function lightboxHTML() {
-    return `<div class="orbit-lightbox" role="dialog" aria-modal="true" aria-label="放大查看" hidden>
-      <button type="button" class="orbit-lightbox-close" aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    return `<div class="orbit-lightbox" role="dialog" aria-modal="true" aria-label="${L('放大查看', 'Enlarged view')}" hidden>
+      <button type="button" class="orbit-lightbox-close" aria-label="${L('关闭', 'Close')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       <div class="orbit-lightbox-scroll"><img alt=""></div>
     </div>`;
   }
