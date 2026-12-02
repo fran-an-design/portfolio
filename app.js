@@ -60,7 +60,7 @@ const detail=(p)=>{
   const summary=p.summary||{eyebrow:'THE SHORT VERSION',title:'A little context before we begin.',items:[{label:'THE CHALLENGE',text:'Turning a complex journey into a clear, useful experience.'},{label:'THE APPROACH',text:'Listening first, designing a connected system, and testing it with people.'},{label:'THE OUTCOME',text:'A thoughtful demo concept and a foundation for future work.'}]};
   return `<div class="page inner-page case-page"><a class="back-link" href="#/work">← &nbsp; All work</a><div class="case-top"><div><h1>${p.title}</h1><p>${p.description}</p></div><div class="case-details"><div><span>PROJECT</span>${p.client}</div><div><span>ROLE</span>${p.role}</div><div><span>YEAR</span>${p.year}</div><div><span>READ</span>${readLabel}</div></div></div>${cover}<div class="case-summary"><div><p class="eyebrow">${summary.eyebrow}</p><h2>${summary.title}</h2></div><div>${summary.items.map(item=>`<p><strong>${item.label}</strong> ${item.text}</p>`).join('')}</div></div><div class="case-layout"><aside class="case-sidebar" aria-label="Case study contents"><div class="case-sidebar-inner">${groups.map(group=>`<div class="case-nav-group"><p>${group}</p>${pageChapters.filter(c=>c.group===group).map(c=>`<button type="button" data-case-target="${c.id}">${c.title}</button>`).join('')}</div>`).join('')}</div></aside><article class="case-article">${pageChapters.map((c,i)=>sectionHTML(c,i,p)).join('')}<a class="text-link case-back" href="#/work">← &nbsp; Back to all work</a></article></div></div>`;
 };
-function render(){let path=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);let page=path[0]||'home';let project=projects.find(p=>p.slug===path[1]);main.innerHTML=page==='work'?(project?detail(project):work()):page==='about'?about():page==='contact'?contact():home();document.querySelectorAll('[data-route]').forEach(a=>a.classList.toggle('active',a.dataset.route===page));document.title=(project?project.title.replace(/<[^>]+>/g,''):page==='home'?'Fran — Selected Works':`${page[0].toUpperCase()+page.slice(1)} — Fran`);updateNavIndicator();document.body.classList.toggle('is-case',Boolean(project));window.scrollTo({top:0,behavior:'instant'});document.querySelector('#header').classList.remove('compact');openingArtwork = main.querySelector('.hero-art');queueBirdParallax();wire();updateReading();}
+function render(){let path=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);let page=path[0]||'home';let project=projects.find(p=>p.slug===path[1]);main.innerHTML=page==='work'?(project?detail(project):work()):page==='about'?about():page==='contact'?contact():home();document.querySelectorAll('[data-route]').forEach(a=>{const on=a.dataset.route===page;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.title=(project?project.title.replace(/<[^>]+>/g,''):page==='home'?'Fran — Selected Works':`${page[0].toUpperCase()+page.slice(1)} — Fran`);document.body.classList.toggle('is-case',Boolean(project));window.scrollTo({top:0,behavior:'instant'});document.querySelector('#header').classList.remove('compact');updateNavIndicator({routeChange:true});openingArtwork = main.querySelector('.hero-art');queueBirdParallax();wire();updateReading();}
 function wire(){initArtwork();document.querySelectorAll('[data-case-target]').forEach(button=>button.addEventListener('click',()=>document.getElementById('case-'+button.dataset.caseTarget)?.scrollIntoView({block:'start'})));document.querySelectorAll('.line-art').forEach(card=>{card.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=card.getBoundingClientRect();card.style.setProperty('--move-x',((e.clientX-r.left)/r.width-.5)*12+'px');card.style.setProperty('--move-y',((e.clientY-r.top)/r.height-.5)*10+'px')});card.addEventListener('pointerleave',()=>{card.style.setProperty('--move-x','0px');card.style.setProperty('--move-y','0px')})});let scrollWork=document.querySelector('[data-scroll-work]');if(scrollWork)scrollWork.addEventListener('click',e=>{e.preventDefault();document.querySelector('#selected-work').scrollIntoView({behavior:'smooth'})});let copy=document.querySelector('#copy-email');if(copy)copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('hello@example.com');copy.innerHTML='Copied ✓';setTimeout(()=>copy.innerHTML='Copy <span>▢</span>',2000)}catch{copy.textContent='hello@example.com'}});let form=document.querySelector('#contact-form');if(form)form.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form);const subject=encodeURIComponent(`Portfolio inquiry from ${d.get('name')}`);const body=encodeURIComponent(`${d.get('message')}\n\nFrom: ${d.get('name')} (${d.get('email')})`);location.href=`mailto:hello@example.com?subject=${subject}&body=${body}`;form.querySelector('.form-status').textContent='Your email app will open with your message ready to send.'})}
 const toggle=document.querySelector('.theme-toggle');function setTheme(dark){document.body.classList.toggle('dark',dark);toggle.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');localStorage.setItem('fran-theme',dark?'dark':'light');window.dispatchEvent(new Event('portfolio-theme-change'))}setTheme(localStorage.getItem('fran-theme')==='dark');toggle.addEventListener('click',()=>setTheme(!document.body.classList.contains('dark')));window.addEventListener('scroll',()=>{document.querySelector('#header').classList.toggle('compact',scrollY>150);updateReading()},{passive:true});window.addEventListener('hashchange',render);document.querySelector('#back-top').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 
@@ -231,19 +231,39 @@ avatar.addEventListener('click', () => {
 
 const navLinks = document.querySelector('.nav-links');
 const navIndicator = navLinks.querySelector('.nav-indicator');
-function updateNavIndicator() {
+let lastActiveRoute = null;
+function updateNavIndicator({ routeChange = false } = {}) {
   const active = navLinks.querySelector('[data-route].active');
   if (!active) {
     navIndicator.style.opacity = '0';
+    lastActiveRoute = null;
     return;
   }
-  navIndicator.style.width = `${active.offsetWidth}px`;
-  navIndicator.style.transform = `translateX(${active.offsetLeft}px) translateY(-50%)`;
-  navIndicator.style.opacity = '1';
+  const route = active.dataset.route;
+  const shouldSlide = routeChange && lastActiveRoute && lastActiveRoute !== route;
+  if (!shouldSlide) {
+    navIndicator.classList.add('is-syncing');
+    navIndicator.style.width = `${active.offsetWidth}px`;
+    navIndicator.style.transform = `translateX(${active.offsetLeft}px) translateY(-50%)`;
+    void navIndicator.offsetWidth;
+    navIndicator.style.opacity = '1';
+    if (routeChange) {
+      requestAnimationFrame(() => navIndicator.classList.remove('is-syncing'));
+    }
+  } else {
+    navIndicator.classList.remove('is-syncing');
+    navIndicator.style.width = `${active.offsetWidth}px`;
+    navIndicator.style.transform = `translateX(${active.offsetLeft}px) translateY(-50%)`;
+    navIndicator.style.opacity = '1';
+  }
+  lastActiveRoute = route;
 }
-const navResizeObserver = new ResizeObserver(updateNavIndicator);
+const navResizeObserver = new ResizeObserver(() => updateNavIndicator({ routeChange: false }));
 navResizeObserver.observe(navLinks);
 navLinks.querySelectorAll('[data-route]').forEach(link => navResizeObserver.observe(link));
+navLinks.addEventListener('transitionend', (e) => {
+  if (e.propertyName === 'width') updateNavIndicator({ routeChange: false });
+});
 
 let artCleanups=[];
 function initArtwork(){

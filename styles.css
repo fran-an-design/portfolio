@@ -2,7 +2,7 @@
 @media(max-width:700px){.header{top:12px;width:calc(100% - 24px)}.nav{justify-content:space-between;gap:3px;padding:6px}.brand{gap:7px;font-size:15px;padding-right:0}.avatar{height:36px;width:36px;font-size:21px}.nav-links{gap:0}.nav-links a{padding:11px 10px;font-size:12px}.theme-toggle{width:34px;height:34px;font-size:23px}.divider{height:22px}.compact .brand-name{display:none}.compact .nav-links a{padding:9px 12px}.page{width:calc(100% - 32px)}.hero{min-height:85svh;padding:120px 0 40px}.hero-topline{top:115px;left:0;right:0;font-size:9px}.hero h1{font-size:clamp(53px,13vw,90px);margin-top:55px;line-height:.85}.hero-art{width:72vw;height:60vw;margin:0 auto -20px}.hero-bottom{font-size:9px}.intro{grid-template-columns:1fr;padding:90px 0;gap:20px}.intro h2{font-size:34px}.intro p:not(.eyebrow){font-size:16px}.section{padding-bottom:90px}.section-heading{align-items:start}.section-heading h2,.page-title{font-size:42px}.section-heading p{font-size:12px}.featured-card{grid-template-columns:1fr;height:auto}.featured-card .project-image{aspect-ratio:1.4}.featured-copy{padding:28px}.featured-copy h3{font-size:29px;margin:20px 0 14px}.inner-page{padding-top:140px}.page-lead{font-size:16px;margin-bottom:40px}.work-list .featured-card:nth-child(even) .project-image,.work-list .featured-card:nth-child(even) .featured-copy{order:initial}.about-layout,.contact-grid,.case-top{grid-template-columns:1fr;gap:30px}.about-layout{margin-top:35px}.about-layout h2{font-size:35px}.about-layout p{font-size:16px}.timeline{grid-template-columns:1fr;margin:65px 0 90px}.contact-panel{padding:25px}.case-top{margin:30px 0}.case-top h1{font-size:42px}.case-body{margin:70px auto 100px}.case-body p{font-size:17px}.footer{padding:70px 20px 25px}.footer-main{display:block;padding-bottom:60px}.footer-links{margin-top:60px;gap:70px}.footer-bottom{font-size:9px;flex-wrap:wrap}.footer-bottom span:nth-child(2){display:none}}
 
 /* Icons are inline SVG (Lucide) so they render even when the page is opened from file://, where CSS masks are blocked. */
-.nav-icon,.moon,.sun{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}.compact .nav-icon{display:inline-block;vertical-align:middle}.moon{display:inline-block;vertical-align:middle}.sun{display:none;vertical-align:middle}body.dark .sun{display:inline-block}body.dark .moon{display:none}
+.nav-icon,.moon,.sun{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}.theme-toggle{display:grid;place-items:center;padding:0;flex:none}.moon{display:block}.sun{display:none}body.dark .sun{display:block}body.dark .moon{display:none}
 
 /* The opening artwork is deliberately layered through the headline. */
 .hero{height:100svh;min-height:700px;display:block;padding:0;overflow:hidden}
@@ -16,12 +16,12 @@
 .avatar{border:0;padding:0;position:relative;flex:none;background:transparent;overflow:visible;isolation:isolate}
 .avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;transition:opacity .12s ease}
 .avatar-particles{position:absolute;left:50%;top:50%;width:200px;height:200px;transform:translate(-50%,-50%);pointer-events:none;z-index:3}
-.nav-links a{display:grid;place-items:center;position:relative;width:69px;height:44px;padding:0;overflow:hidden}
-.nav-links a[data-route="contact"]{width:85px}.nav-label,.nav-icon{grid-area:1/1;display:block;white-space:nowrap}
-.nav-icon{opacity:0;transform:scale(.65)}.nav-label{opacity:1;transform:scale(1)}
-.compact .brand-name{display:block;max-width:0;opacity:0;transform:translateX(-5px)}
+.nav-links a{display:grid;place-items:center;position:relative;width:69px;height:44px;padding:0;overflow:hidden;color:var(--text)}
+.nav-links a[data-route="contact"]{width:85px}.nav-label,.nav-icon{grid-area:1/1;display:block;white-space:nowrap;line-height:1}
+.nav-icon{opacity:0;transform:scale(.65);pointer-events:none;visibility:hidden;transition:opacity .24s ease,transform .42s cubic-bezier(.22,1,.36,1),visibility 0s linear .24s}.nav-label{opacity:1;transform:scale(1);visibility:visible;transition:opacity .24s ease,transform .42s cubic-bezier(.22,1,.36,1),visibility 0s}
+.compact .brand-name{display:block;max-width:0;opacity:0;transform:translateX(-5px);pointer-events:none;visibility:hidden;transition:max-width .42s cubic-bezier(.22,1,.36,1),opacity .22s ease,transform .42s cubic-bezier(.22,1,.36,1),visibility 0s linear .22s}
 .compact .brand{gap:0}.compact .nav-links a,.compact .nav-links a[data-route="contact"]{width:46px;height:42px;padding:0}
-.compact .nav-label{display:block;opacity:0;transform:scale(.7)}.compact .nav-icon{display:block;opacity:1;transform:scale(1)}
+.compact .nav-label{display:block;opacity:0;transform:scale(.7);pointer-events:none;visibility:hidden;transition:opacity .22s ease,transform .42s cubic-bezier(.22,1,.36,1),visibility 0s linear .22s}.compact .nav-icon{display:block;opacity:1;transform:scale(1);visibility:visible;transition:opacity .24s ease,transform .42s cubic-bezier(.22,1,.36,1),visibility 0s}
 
 /* Original line-art covers respond to pointer movement without hiding the case link. */
 .project-image.line-art,.case-cover.line-art{background:var(--surface);overflow:hidden}
@@ -73,14 +73,20 @@ body.dark .project-image.line-art,body.dark .case-cover.line-art{background:var(
 .avatar.particle-active img{opacity:0;transition:opacity .16s ease-out}
 .avatar img{transition:opacity .24s ease-out}
 .nav-links{position:relative}
-.nav-indicator{position:absolute;left:0;top:50%;height:44px;width:0;opacity:0;transform:translateX(0) translateY(-50%);border-radius:50px;background:var(--button);pointer-events:none;transition:transform .48s cubic-bezier(.22,1,.36,1),width .48s cubic-bezier(.22,1,.36,1),opacity .18s ease,background-color .25s ease}
-.nav-links a{position:relative;z-index:1}
+.nav-indicator{position:absolute;left:0;top:50%;height:44px;width:0;opacity:0;transform:translateX(0) translateY(-50%);border-radius:50px;background:var(--button);pointer-events:none;transition:transform .34s cubic-bezier(.22,1,.36,1),width .34s cubic-bezier(.22,1,.36,1),opacity .18s ease,background-color .25s ease}
+.nav-indicator.is-syncing{transition:opacity .18s ease,background-color .25s ease}
+.nav-links a{position:relative;z-index:1;color:var(--text);mix-blend-mode:normal}
+.nav-links a:hover{color:var(--muted)}
 .nav-links a.active,.nav-links a.active:hover{background:transparent;color:var(--button-text)}
+.nav-links a:focus-visible,.theme-toggle:focus-visible,.avatar:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 .compact .nav-indicator{height:42px}
-@media(max-width:700px){.avatar-particles{width:288px;height:96px}.nav-indicator,.compact .nav-indicator{height:38px}}
+@media(max-width:700px){
+  .header.compact{width:auto}
+  .compact .nav{justify-content:center;gap:6px;padding:6px}
+  .avatar-particles{width:288px;height:96px}
+  .nav-indicator,.compact .nav-indicator{height:38px}
+}
 @media(prefers-reduced-motion:reduce){.nav-indicator{transition:none}}
-/* Keep the label readable while the single indicator travels underneath it. */
-.nav-links a,.nav-links a:hover,.nav-links a.active,.nav-links a.active:hover{color:#fff;mix-blend-mode:difference}
 
 .visually-hidden {
   position: absolute;
