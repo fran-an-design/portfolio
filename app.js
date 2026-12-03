@@ -69,7 +69,7 @@ const projectTile = (project, index) => `
     <img class="project-card-cover" src="${project.cover}" alt="" loading="lazy" decoding="async">
     <div class="project-card-copy">
       <h3>${project.coverTitle}</h3>
-      <span class="project-card-link">View project <span class="project-card-arrow" aria-hidden="true">↗</span></span>
+      <span class="project-card-link">View project</span>
     </div>
   </a>`;
 const home=()=>`<div class="page"><section class="intro"><p class="eyebrow">/ 01. OVERVIEW</p><div><h1>${L('我是刘靖，一名 UI 设计负责人，为国际品牌设计小程序、移动端界面和 Campaign H5。', 'I’m Fran Liu, a UI design lead creating Mini Programs, mobile interfaces and campaign pages for international brands.')}</h1><p>${L('8 年 UI 与视觉设计经验，服务过运动、时装、珠宝及腕表等领域的国际品牌，<span class="keep-together">有 3 年设计团队管理经验。</span>', 'Eight years in UI and visual design for international sportswear, fashion, jewellery and watch brands, including three years managing a design team.')}</p><div class="client-list"><p class="eyebrow">Selected clients</p><p class="client-line">${CLIENTS.map((c) => `<span>${tr(c)}</span>`).join(L('、', ', '))}</p></div><a class="text-link" href="#/about">A little more about me <span>↗</span></a></div></section></div>

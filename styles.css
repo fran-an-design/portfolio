@@ -169,9 +169,9 @@ body.dark .project-image.line-art,body.dark .case-cover.line-art{background:var(
 .project-card-link {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
   min-height: 44px;
-  padding: 0 16px;
+  padding: 0 22px;
   border: 1px solid color-mix(in srgb, currentColor 32%, transparent);
   border-radius: 999px;
   background: transparent;
@@ -230,14 +230,6 @@ body.dark .project-image.line-art,body.dark .case-cover.line-art{background:var(
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .project-card-link {
     transition: border-color 150ms ease-out;
-  }
-
-  .project-card-arrow {
-    transition: transform 180ms cubic-bezier(.2, .7, .3, 1);
-  }
-
-  .project-card:hover .project-card-arrow {
-    transform: translate(2px, -2px);
   }
 }
 
