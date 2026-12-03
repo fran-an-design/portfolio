@@ -800,9 +800,7 @@
           </div>
         </div>
         <p class="orbit-note">${L('出于保密原因，我省略了这些指标的实际数值。', 'For confidentiality, I have left out the actual figures behind these metrics.')}</p>
-        <div class="orbit-end-nav">
-          <a class="orbit-back" href="#/work">${L('← 返回全部作品', '← Back to all work')}</a>
-        </div>
+        ${typeof window.renderProjectPager === 'function' ? window.renderProjectPager('orbit') : `<div class="orbit-end-nav"><a class="orbit-back" href="#/work">${L('← 返回全部作品', '← Back to all work')}</a></div>`}
       `
     }
   ];

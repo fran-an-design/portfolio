@@ -2163,3 +2163,358 @@ body.dark .case-orbit img {
 
 /* English needs a wider label column in the Tiffany needs table. */
 html[lang^="en"] .case-orbit .orbit-needs dl div{grid-template-columns:7.2em minmax(0,1fr)}
+
+/* ===== 2026-12-03 · Aligned to Fran's reference: chanel.com/us/chanel-culture-fund =====
+   Measured on the reference: side margins 8vw at every width; body 13px/20px weight 300 #454545;
+   section heading 16px/20px uppercase, 1px tracking; 18px heading→text; 72px text→next heading.
+   Her screenshot was taken at 1.25×, so what she reads is ~16px body / 20px heading; those sizes are used. */
+
+/* 1 · Pure black dark mode, as in the reference footer. Dark case images are re-baked on #000. */
+body.dark{--bg:#000000;--surface:#0e0e0e;--surface2:#161616;--line:#1f1f1f;--nav:rgba(12,12,12,0.88);--button-text:#000000}
+body.dark .footer{background:#000000;border-top:1px solid var(--line)}
+
+/* 1 · Tiffany page: 8vw side margins on wide screens; the content column fills the space between. */
+@media (min-width: 1121px) {
+  .case-orbit.page { width: auto; margin: 0; padding-left: 8vw; padding-right: 8vw; }
+  .case-orbit .case-layout { grid-template-columns: 168px minmax(0, 1fr); justify-content: stretch; column-gap: clamp(56px, 6vw, 112px); }
+}
+
+/* 2 · Type and rhythm, built on the reference's principles rather than its raw numbers.
+   What makes the reference work: one centred axis (text column inside a wider image column);
+   hierarchy from weight + colour; spacing in two tiers (tight inside a group, ~4x between groups);
+   no rules or boxes. Chinese can't use uppercase, so heading size does that job here.
+   Scale: 12 / 14 (body) / 16 / 20 · spacing unit 4: 12 inside a group, 56 between groups,
+   72 between decisions, 112 between chapters. */
+.case-orbit {
+  --case-text: 600px;
+  --case-ink: #4a4a4a;
+  --case-head: #1a1a1a;
+  --case-gap-chapter: 112px;
+  --case-gap-subblock: 56px;
+  --case-gap-decision: 72px;
+  --case-gap-media: 32px;
+}
+body.dark .case-orbit { --case-ink: rgba(242, 242, 242, 0.78); --case-head: #f2f2f2; }
+.case-orbit .orbit-section.has-rule { margin-top: 112px; padding-top: 112px; }
+.case-orbit .orbit-section.is-compact-top { margin-top: 72px; }
+.case-orbit #case-impact.has-rule { padding-top: 0; }
+
+/* Reading text sits in a 600px column aligned to the left edge of the content area;
+   images, screens and diagrams keep the full width. */
+.case-orbit .orbit-back,
+.case-orbit .orbit-opener,
+.case-orbit .orbit-opener-body,
+.case-orbit .orbit-heading,
+.case-orbit .orbit-prose,
+.case-orbit .orbit-subblock,
+.case-orbit .orbit-decision > .orbit-decision-title,
+.case-orbit .orbit-decision > .orbit-body,
+.case-orbit .orbit-decision > .orbit-ulist,
+.case-orbit .orbit-tradeoff,
+.case-orbit .orbit-note { width: 100%; max-width: var(--case-text); margin-left: 0; margin-right: 0; }
+.case-orbit .orbit-opener-body { display: block; }
+.case-orbit .orbit-back { display: block; }
+.case-orbit .orbit-back + .orbit-opener { margin-top: 32px; }
+.case-orbit .orbit-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 32px 0 0; }
+.case-orbit .orbit-meta div, .case-orbit .orbit-meta div:last-child { padding: 0; border: 0; }
+.case-orbit .orbit-meta dt { margin: 0 0 4px; font-size: 12px; line-height: 20px; color: var(--case-quiet); }
+.case-orbit .orbit-meta dd { font-size: 14px; line-height: 22px; }
+
+/* Body: 14 / 24, regular weight, soft ink. Paragraphs and list items sit 12px apart. */
+.case-orbit .orbit-body,
+.case-orbit .orbit-olist li,
+.case-orbit .orbit-ulist li,
+.case-orbit .orbit-opener-prose .orbit-body { font-size: 14px; line-height: 24px; font-weight: 400; color: var(--case-ink); }
+.case-orbit .orbit-body { margin: 0 0 12px; }
+.case-orbit .orbit-body:last-child { margin-bottom: 0; }
+.case-orbit .orbit-olist,
+.case-orbit .orbit-ulist { margin: 12px 0; }
+.case-orbit .orbit-olist:last-child,
+.case-orbit .orbit-ulist:last-child { margin-bottom: 0; }
+.case-orbit .orbit-olist li,
+.case-orbit .orbit-ulist li { margin-bottom: 8px; }
+.case-orbit .orbit-olist li::before { font-size: 14px; top: 0; }
+.case-orbit .orbit-ulist li::before { top: 12px; }
+.case-orbit .orbit-olist.is-rich li b { margin-bottom: 2px; }
+/* Bold inside the text: darker, never heavier than a heading. */
+.case-orbit b { font-weight: 500; color: var(--case-head); }
+.case-orbit .orbit-body-s,
+.case-orbit .orbit-caption,
+.case-orbit .orbit-note { font-size: 12px; line-height: 20px; font-weight: 400; }
+
+/* Chapter heading: eyebrow 12px, title 20px (Chinese) / 16px uppercase (English). */
+.case-orbit .orbit-mark { margin: 0 0 12px; font-size: 12px; line-height: 16px; letter-spacing: .08em; }
+.case-orbit .orbit-h2 { font-size: 20px; line-height: 30px; font-weight: 500; letter-spacing: .02em; text-transform: none; color: var(--case-head); }
+html[lang^="en"] .case-orbit .orbit-h2 { font-size: 16px; line-height: 24px; letter-spacing: .08em; text-transform: uppercase; }
+.case-orbit .orbit-prose { margin-top: 20px; }
+.case-orbit .orbit-heading + .orbit-subblock { margin-top: 32px; }
+.case-orbit .orbit-challenge { margin-top: 16px; padding-top: 12px; font-size: 14px; line-height: 24px; }
+
+/* Section heading and decision titles: 16px (Chinese) / 13px uppercase (English), 12px to the text. */
+.case-orbit .orbit-h3,
+.case-orbit .orbit-decision-title { margin: 0 0 12px; font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: .02em; text-transform: none; color: var(--case-head); }
+html[lang^="en"] .case-orbit .orbit-h3,
+html[lang^="en"] .case-orbit .orbit-decision-title { font-size: 13px; line-height: 20px; letter-spacing: .06em; text-transform: uppercase; }
+.case-orbit .orbit-decision-title { gap: 12px; }
+.case-orbit .orbit-num { font-size: 1em; font-weight: 500; }
+.case-orbit .orbit-tag { margin: 0 0 8px; font-size: 12px; line-height: 16px; letter-spacing: .08em; }
+
+/* Cards: title 14/22 medium, text 13/22. */
+.case-orbit .orbit-finding-title,
+.case-orbit .orbit-entry .orbit-h3 { margin: 0 0 6px; font-size: 14px; line-height: 22px; font-weight: 500; letter-spacing: .02em; text-transform: none; color: var(--case-head); }
+.case-orbit .orbit-finding-body,
+.case-orbit .orbit-entry .orbit-body-s,
+.case-orbit .orbit-persona-needs li,
+.case-orbit .orbit-needs dd,
+.case-orbit .orbit-journey tbody th,
+.case-orbit .orbit-journey td,
+.case-orbit .orbit-loop ul li,
+.case-orbit .orbit-converge-types li { font-size: 13px; line-height: 22px; font-weight: 400; }
+.case-orbit .orbit-journey td.orbit-journey-evidence,
+.case-orbit .orbit-persona-line,
+.case-orbit .orbit-reverse-now,
+.case-orbit .orbit-converge-note,
+.case-orbit .orbit-impact-label { font-size: 12px; line-height: 20px; }
+
+/* Media: 32px after text, 56px before the next text block. */
+.case-orbit .orbit-figure,
+.case-orbit .orbit-diagram,
+.case-orbit .orbit-stage,
+.case-orbit .orbit-findings,
+.case-orbit .orbit-statement,
+.case-orbit .orbit-entries { margin-top: 32px; }
+.case-orbit .orbit-decision .orbit-figure { margin: 32px 0; }
+.case-orbit .orbit-figure + .orbit-prose,
+.case-orbit .orbit-figure + .orbit-subblock,
+.case-orbit .orbit-diagram + .orbit-subblock,
+.case-orbit .orbit-diagram + .orbit-prose,
+.case-orbit .orbit-stage + .orbit-prose { margin-top: 56px; }
+.case-orbit .orbit-tradeoff { margin-top: 56px; }
+.case-orbit .orbit-figure.is-cover { margin-top: 56px; }
+
+/* Opener */
+.case-orbit .orbit-display { font-size: clamp(36px, 3.4vw, 48px); line-height: 1.2; font-weight: 500; }
+.case-orbit .orbit-lead { margin-top: 12px; font-size: 18px; line-height: 28px; font-weight: 400; }
+.case-orbit .orbit-opener-body { margin-top: 32px; }
+
+/* Quotes and display pieces inside diagrams */
+.case-orbit .orbit-tradeoff-quote { font-size: 16px; line-height: 26px; font-weight: 400; color: var(--case-head); }
+.case-orbit .orbit-statement-text { font-size: clamp(22px, 2.2vw, 28px); }
+.case-orbit .orbit-needs dt { font-size: 16px; }
+.case-orbit .orbit-persona-name { font-size: 24px; }
+
+@media (max-width: 768px) {
+  .case-orbit { --case-gap-chapter: 88px; --case-gap-subblock: 48px; --case-gap-decision: 56px; }
+  .case-orbit .orbit-section.has-rule { margin-top: 88px; padding-top: 88px; }
+  .case-orbit .orbit-meta { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+}
+
+/* 3 · Previous / next project at the end of every project page: name and arrow only. */
+.project-pager { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 72px; padding-top: 27px; border-top: 1px solid var(--line); }
+.case-page:not(.case-orbit) .project-pager { margin: 72px 0 150px; }
+.pager-link { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-size: 16px; line-height: 20px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--text); }
+.pager-arrow { font-weight: 300; transition: transform .25s cubic-bezier(.22, 1, .36, 1); }
+.pager-link:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  .pager-link.is-prev:hover .pager-arrow { transform: translateX(-4px); }
+  .pager-link.is-next:hover .pager-arrow { transform: translateX(4px); }
+}
+@media (prefers-reduced-motion: reduce) { .pager-arrow { transition: none; } }
+
+
+/* 2026-12-03 · Requested: no rules above/below the five-member-types diagram, none above Impact. */
+.case-orbit .orbit-converge ol { border-top: 0; border-bottom: 0; }
+.case-orbit #case-impact.has-rule { border-top: 0; }
+/* 2026-12-03 · Requested: no rule above the needs table or below the challenge plate. */
+.case-orbit .orbit-needs { border-top: 0; }
+.case-orbit .orbit-challenge-plate { border-bottom: 0; }
+
+/* ===== 2026-12-03 · Tiffany page: whitespace instead of dividing rules =====
+   Kept on purpose: diagram connectors, the data bar, phone outlines, button outlines,
+   the fixed chapter rail on small screens, and the teal mark on trade-off notes. */
+
+/* Major turns (Background, Solution overview, Impact) read through a wider gap instead of a rule. */
+.case-orbit .orbit-section.has-rule,
+.case-orbit #case-impact.has-rule { margin-top: 160px; padding-top: 0; border-top: 0; }
+.case-orbit .orbit-challenge { margin-top: 8px; padding-top: 0; border-top: 0; color: var(--case-quiet); }
+
+/* Plates and diagrams: no frames, no top/bottom rules. */
+.case-orbit .orbit-media-frame.is-zoomable,
+.case-orbit .orbit-figure.is-shot .orbit-media-frame { border: 0; }
+.case-orbit .orbit-statement { padding: 24px 0; border: 0; }
+.case-orbit .orbit-stats { padding: 0; border: 0; }
+.case-orbit .orbit-stats-col + .orbit-stats-col { border-left: 0; padding-left: 0; margin-left: 0; }
+.case-orbit .orbit-stats-row { padding-bottom: 0; border-bottom: 0; }
+.case-orbit .orbit-stats-row + .orbit-stats-row { margin-top: 32px; }
+.case-orbit .orbit-reverse ol { padding: 8px 0; border: 0; }
+.case-orbit .orbit-reverse li + li { border-left: 0; }
+.case-orbit .orbit-converge ol { padding: 8px 0; border: 0; }
+.case-orbit .orbit-challenge-plate { padding: 0; border: 0; }
+.case-orbit .orbit-needs { padding-top: 40px; border-top: 0; }
+.case-orbit .orbit-needs dl div { padding: 8px 0; border-top: 0; }
+.case-orbit .orbit-loop { padding: 0; border: 0; }
+.case-orbit .orbit-loop .orbit-diagram-title { padding-bottom: 0; margin-bottom: 32px; border-bottom: 0; }
+
+/* Personas: photo and needs separated by space only. */
+.case-orbit .orbit-persona-photo { border-bottom: 0; }
+.case-orbit .orbit-persona-needs li { padding: 4px 0; border-bottom: 0; }
+.case-orbit .orbit-persona-label { margin-top: 20px; }
+
+/* Journey table: rows breathe instead of being ruled; each phase starts after a larger gap. */
+.case-orbit .orbit-journey thead th { padding-bottom: 16px; border-bottom: 0; }
+.case-orbit .orbit-journey tbody th,
+.case-orbit .orbit-journey td { padding-top: 10px; padding-bottom: 10px; border-top: 0; }
+.case-orbit .orbit-journey tbody tr.is-phase-start > * { padding-top: 28px; }
+.case-orbit .orbit-journey tbody tr:first-child > * { padding-top: 10px; }
+.case-orbit .orbit-journey tr.has-pain > :first-child { box-shadow: none; padding-left: 12px; }
+
+/* Expander, metrics and the project pager */
+.case-orbit .orbit-toggle { margin-top: 48px; border: 0; }
+.case-orbit .orbit-toggle summary { padding: 12px 0; }
+.case-orbit .orbit-impact-grid { margin-top: 40px; }
+.case-orbit .orbit-impact-card { padding-top: 0; border-top: 0; }
+.case-orbit .orbit-end-nav { border-top: 0; padding-top: 0; }
+.project-pager { margin-top: 120px; padding-top: 0; border-top: 0; }
+.case-page:not(.case-orbit) .project-pager { margin-top: 96px; }
+
+@media (max-width: 900px) {
+  .case-orbit .orbit-stats-col + .orbit-stats-col { padding-top: 40px; border-top: 0; }
+}
+@media (max-width: 768px) {
+  .case-orbit .orbit-section.has-rule,
+  .case-orbit #case-impact.has-rule { margin-top: 120px; }
+  .case-orbit .orbit-reverse li { padding: 20px 0; }
+  .case-orbit .orbit-reverse li + li,
+  .case-orbit .orbit-converge-col + .orbit-converge-col { border-top: 0; }
+  .case-orbit .orbit-journey tr,
+  .case-orbit .orbit-journey tr.is-phase-start { padding: 10px 0; border-top: 0; }
+  .case-orbit .orbit-journey tr.is-phase-start { padding-top: 28px; }
+}
+
+/* ===== 2026-12-03 · One type system for the whole site =====
+   Same roles everywhere (the Tiffany page set them): weights 400 / 500 only.
+   display 44 · title 28 · h2 20 · h3 16 · lead 18 · body 14/24 · small 12 · label 12 caps +.1em · UI 14.
+   The brand names on the homepage project tiles stay as cover art. */
+:root {
+  --ink: #4a4a4a;
+  --t-display: clamp(34px, 3.1vw, 44px);
+  --t-title: 28px;
+}
+body.dark { --ink: rgba(242, 242, 242, 0.78); }
+
+/* Display */
+.intro h1, .page-title, .section-heading h2, .case-top h1, .footer h2, .case-orbit .orbit-display {
+  font-size: var(--t-display); line-height: 1.2; font-weight: 500; letter-spacing: -.02em;
+}
+.footer h2 em { font-weight: 500; }
+
+/* Title */
+.about-layout h2, .featured-copy h3, .case-summary h2 {
+  font-size: var(--t-title); line-height: 1.3; font-weight: 500; letter-spacing: -.01em;
+}
+.about-layout h2 .about-alt-name { margin-top: 8px; font-size: 14px; line-height: 22px; letter-spacing: 0; }
+
+/* Chapter heading (generic case pages follow the Tiffany page) */
+.case-chapter h2 { font-size: 20px; line-height: 30px; font-weight: 500; letter-spacing: .02em; margin: 0 0 20px; }
+html[lang^="en"] .case-chapter h2 { font-size: 16px; line-height: 24px; letter-spacing: .08em; text-transform: uppercase; }
+
+/* Section heading */
+.resume-body h3, .case-insight strong, .case-comparison strong {
+  font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: .01em;
+}
+
+/* Lead */
+.intro p:not(.eyebrow):not(.client-line), .page-lead, .case-top p, .case-chapter > p.chapter-lead {
+  font-size: 18px; line-height: 30px; font-weight: 400; letter-spacing: 0;
+}
+.case-chapter > p.chapter-lead { color: var(--text); margin-bottom: 20px; }
+
+/* Body */
+.about-layout p, .resume-body li, .featured-copy p, .case-chapter > p:not(.eyebrow):not(.chapter-lead),
+.case-summary p, .case-insight p, .case-comparison p, .footer p:not(.eyebrow), .contact-panel p {
+  font-size: 14px; line-height: 24px; font-weight: 400;
+}
+.about-layout p, .resume-body li, .case-chapter > p:not(.eyebrow):not(.chapter-lead), .featured-copy p { color: var(--ink); }
+.about-layout .about-role, .resume-role { font-size: 14px; line-height: 22px; }
+.intro p.client-line { font-size: 14px; line-height: 26px; }
+.resume-body li b, .about-layout b { font-weight: 500; }
+.email-box strong { font-size: 16px; font-weight: 500; }
+
+/* Small */
+.resume-dates, .contact-panel label, .form-status, .case-details div, .back-link, .case-figure figcaption {
+  font-size: 12px; line-height: 20px; letter-spacing: .02em;
+}
+.contact-panel .contact-note { margin: 20px 0; font-size: 12px; line-height: 20px; color: var(--muted); }
+
+/* Label: small caps line used for every eyebrow and group name */
+.eyebrow, .footer-links span, .footer-bottom, .footer-bottom button, .project-meta, .resume-heading,
+.case-details span, .case-summary p strong, .case-insight span, .case-comparison span,
+.case-page:not(.case-orbit) .case-nav-group p, .case-orbit .case-nav-group p {
+  font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 500; font-style: normal;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+}
+.case-orbit .case-nav-group p { margin-bottom: 8px; }
+
+/* UI: navigation, links, buttons, pager */
+.nav-links a, .text-link, .button, .case-nav-group button { font-weight: 400; }
+.text-link, .button { font-size: 14px; }
+.case-orbit .case-nav-group button, .case-page:not(.case-orbit) .case-nav-group button { font-size: 13px; line-height: 20px; }
+.case-orbit .case-nav-group button.active { font-weight: 500; }
+.pager-link { font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: .08em; }
+
+@media (max-width: 700px) {
+  :root { --t-display: 30px; --t-title: 22px; }
+  .intro h1, .page-title, .section-heading h2, .case-top h1, .footer h2, .case-orbit .orbit-display { font-size: var(--t-display); }
+  .about-layout h2, .featured-copy h3, .case-summary h2 { font-size: var(--t-title); }
+  .intro p:not(.eyebrow):not(.client-line), .page-lead, .case-top p, .case-chapter > p.chapter-lead { font-size: 16px; line-height: 27px; }
+}
+/* Type system, second pass: bring the remaining one-offs onto the same roles. */
+.case-summary p.eyebrow, .footer-main p.eyebrow { font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: .1em; }
+.footer-links a { font-size: 14px; }
+/* Diagram titles read as labels, like every other eyebrow on the site. */
+.case-orbit .orbit-diagram-title, .case-orbit .orbit-diagram-title[lang="en"], .case-orbit .orbit-stats-kicker {
+  font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 500; font-style: normal;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+}
+.case-orbit .orbit-diagram-title { margin-bottom: 24px; }
+.case-orbit .orbit-statement-label span { font-style: normal; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+/* Emphasis inside diagrams uses the title size. */
+.case-orbit .orbit-question-text, .case-orbit .orbit-reverse-to, .case-orbit .orbit-statement-text, .case-orbit .orbit-converge-entry {
+  font-size: var(--t-title); line-height: 1.4; font-weight: 400;
+}
+.case-orbit .orbit-persona-name { font-size: 20px; line-height: 28px; font-weight: 500; }
+.case-orbit .orbit-stats-title, .case-orbit .orbit-stats-what, .case-orbit .orbit-toggle summary { font-size: 14px; line-height: 22px; font-weight: 500; }
+.case-orbit .orbit-journey-no { font-size: 13px; }
+.case-orbit .orbit-journey-stage, .case-orbit .orbit-loop ul li.is-touch, .case-orbit .orbit-loop-no { font-weight: 500; }
+/* Data figures stay large, one step down. */
+.case-orbit .orbit-stats-big { font-size: clamp(80px, 8vw, 112px); }
+.case-orbit .orbit-stats-num { font-size: 48px; }
+.case-orbit .orbit-stats-of { font-size: 24px; }
+.case-orbit .orbit-impact-value { font-size: var(--t-display); font-weight: 400; }
+@media (max-width: 700px) {
+  .case-orbit .orbit-question-text, .case-orbit .orbit-reverse-to, .case-orbit .orbit-statement-text, .case-orbit .orbit-converge-entry { font-size: 20px; }
+}
+/* Rules come back only where content is read as a table or list:
+   journey table, persona needs, user/business needs. Between paragraphs and blocks, whitespace only. */
+.case-orbit .orbit-journey thead th { padding-bottom: 12px; border-bottom: 1px solid var(--case-rule-strong); }
+.case-orbit .orbit-journey tbody th,
+.case-orbit .orbit-journey td { padding-top: 14px; padding-bottom: 14px; border-top: 1px solid var(--line); }
+.case-orbit .orbit-journey tbody tr.is-phase-start > * { padding-top: 14px; border-top-color: var(--case-rule-strong); }
+.case-orbit .orbit-journey tbody tr:first-child > * { border-top: 0; }
+.case-orbit .orbit-persona-needs li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.case-orbit .orbit-needs dl div { padding: 12px 0; border-top: 1px solid var(--line); }
+@media (max-width: 768px) {
+  .case-orbit .orbit-journey tr { padding: 14px 0; border-top: 1px solid var(--line); }
+  .case-orbit .orbit-journey tr.is-phase-start { padding-top: 14px; border-top-color: var(--case-rule-strong); }
+  .case-orbit .orbit-journey tbody tr > * { border-top: 0; }
+}
+.case-orbit .orbit-journey thead th { font-family: var(--font-sans); font-style: normal; font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 768px) {
+  .case-orbit .orbit-journey tbody tr > *,
+  .case-orbit .orbit-journey tbody tr.is-phase-start > * { padding-top: 0; padding-bottom: 0; }
+  .case-orbit .orbit-journey tbody th { margin-bottom: 4px; }
+}
+@media (max-width: 768px) { .case-orbit .orbit-journey tr.has-pain > :first-child { padding-left: 0; } }
+/* 2026-12-03 · Requested: keep a hairline frame around image diagrams and screenshots. */
+.case-orbit .orbit-media-frame.is-zoomable,
+.case-orbit .orbit-figure.is-shot .orbit-media-frame { border: 1px solid var(--line); border-radius: 4px; }
