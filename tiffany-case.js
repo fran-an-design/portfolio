@@ -292,31 +292,6 @@
 
   const sections = [
     {
-      id: 'opener',
-      navTitle: ['一枚戒指之后', 'After the Ring'],
-      group: 'Prologue',
-      cls: 'is-opener',
-      render: () => `
-        <a class="orbit-back" href="#/work">${L('← 全部作品', '← All work')}</a>
-        <header class="orbit-opener">
-          <h1 class="orbit-display">${L('一枚戒指之后', 'After the Ring')}</h1>
-          <p class="orbit-lead">${L('如何与用户建立一段很长的关系？', 'How do you build a relationship with a customer that lasts?')}</p>
-        </header>
-        <div class="orbit-opener-body">
-          <div class="orbit-opener-prose">
-            <p class="orbit-body">${L('会员体系值得做，是因为它能让顾客一次次回来。对 Tiffany 来说，<b>这段关系可以从求婚开始</b>：那是人生大事，他却往往既不懂钻戒，也没办过求婚。能不能从这一天开始，一直走下去？', 'A membership programme is worth building because it brings customers back again and again. For Tiffany, <b>that relationship can begin with a proposal</b>: a major life event, yet he usually knows little about diamonds and has never planned a proposal. Could the relationship start on that day and carry on from there?')}</p>
-            <p class="orbit-body">${L('我参与设计了 Tiffany 中国全新的 CRM 会员小程序。', 'I helped design Tiffany China’s new CRM membership Mini Program.')}</p>
-          </div>
-          <dl class="orbit-meta">
-            <div><dt>${L('项目', 'Project')}</dt><dd>${L('Tiffany 中国 · CRM 会员小程序', 'Tiffany China · CRM membership Mini Program')}</dd></div>
-            <div><dt>${L('状态', 'Status')}</dt><dd>${L('正式交付的提案，已上线', 'Proposal formally delivered; now live')}</dd></div>
-            <div><dt>${L('年份', 'Dates')}</dt><dd>2024.08.29 – 2024.09.21</dd></div>
-          </dl>
-        </div>
-        ${plate(1, L('Tiffany 中国 CRM 会员小程序封面视觉', 'Cover visual for the Tiffany China CRM membership Mini Program'), { kind: 'cover', eager: true, zoom: false })}
-      `
-    },
-    {
       id: 'background',
       navTitle: ['项目背景', 'Background'],
       group: 'Context',
@@ -830,8 +805,30 @@
     </div>`;
   }
 
+  /* Same opening as the other case pages: back link, title + details, full-width cover. */
+  function topHTML() {
+    return `<a class="back-link" href="#/work">${L('← &nbsp; 全部作品', '← &nbsp; All work')}</a>
+      <div class="case-top">
+        <div>
+          <h1>${L('一枚戒指之后', 'After the Ring')}</h1>
+          <p>${L('如何与用户建立一段很长的关系？', 'How do you build a relationship with a customer that lasts?')}</p>
+          <div class="orbit-top-prose">
+            <p class="orbit-body">${L('会员体系值得做，是因为它能让顾客一次次回来。对 Tiffany 来说，<b>这段关系可以从求婚开始</b>：那是人生大事，他却往往既不懂钻戒，也没办过求婚。能不能从这一天开始，一直走下去？', 'A membership programme is worth building because it brings customers back again and again. For Tiffany, <b>that relationship can begin with a proposal</b>: a major life event, yet he usually knows little about diamonds and has never planned a proposal. Could the relationship start on that day and carry on from there?')}</p>
+          <p class="orbit-body">${L('我参与设计了 Tiffany 中国全新的 CRM 会员小程序。', 'I helped design Tiffany China’s new CRM membership Mini Program.')}</p>
+          </div>
+        </div>
+        <div class="case-details">
+          <div><span>${L('项目', 'Project')}</span>${L('Tiffany 中国 · CRM 会员小程序', 'Tiffany China · CRM membership Mini Program')}</div>
+          <div><span>${L('状态', 'Status')}</span>${L('正式交付的提案，已上线', 'Proposal formally delivered; now live')}</div>
+          <div><span>${L('年份', 'Dates')}</span>2024.08.29 – 2024.09.21</div>
+        </div>
+      </div>
+      <div class="case-cover orbit-cover">${themed('img-01', L('Tiffany 中国 CRM 会员小程序封面视觉', 'Cover visual for the Tiffany China CRM membership Mini Program'), true)}</div>`;
+  }
+
   function renderTiffanyCase() {
     return `<div class="page inner-page case-page case-orbit">
+      ${topHTML()}
       <div class="case-layout">
         ${navHTML()}
         <article class="case-article">

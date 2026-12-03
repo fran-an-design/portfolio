@@ -184,6 +184,15 @@ function wire(){initArtwork();document.querySelectorAll('[data-case-target]').fo
 const toggle=document.querySelector('.theme-toggle');function setTheme(dark){document.body.classList.toggle('dark',dark);toggle.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');localStorage.setItem('fran-theme',dark?'dark':'light');window.dispatchEvent(new Event('portfolio-theme-change'))}setTheme(localStorage.getItem('fran-theme')==='dark');toggle.addEventListener('click',()=>setTheme(!document.body.classList.contains('dark')));const langToggle=document.querySelector('.lang-toggle');function syncLangToggle(){if(!langToggle)return;langToggle.textContent=L('EN','中');langToggle.setAttribute('aria-label',L('Switch to English','切换到中文'));langToggle.setAttribute('lang',L('en','zh-CN'));}syncLangToggle();if(langToggle)langToggle.addEventListener('click',()=>{currentLang=currentLang==='en'?'zh':'en';try{localStorage.setItem(LANG_KEY,currentLang)}catch(e){}applyLangAttr();syncLangToggle();render({keepPosition:true});});window.addEventListener('scroll',()=>{syncHeaderCompact();syncCaseHeaderOnScroll();updateReading()},{passive:true});window.addEventListener('hashchange',render);document.querySelector('#back-top').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 
 function keepChapterTabVisible(button) {
+  // Desktop: a long contents list scrolls inside the sticky sidebar; keep the current chapter in view.
+  const column = button.closest('.case-sidebar');
+  if (column && column.scrollHeight > column.clientHeight + 1) {
+    const colBounds = column.getBoundingClientRect();
+    const tab = button.getBoundingClientRect();
+    if (tab.top < colBounds.top + 24 || tab.bottom > colBounds.bottom - 24) {
+      column.scrollTop += (tab.top + tab.height / 2) - (colBounds.top + column.clientHeight / 2);
+    }
+  }
   const rail = button.closest('.case-sidebar-scroll') || button.closest('.case-sidebar');
   if (!rail || rail.scrollWidth <= rail.clientWidth) return;
 
@@ -214,7 +223,7 @@ function updateReading() {
 
   const previous = main.querySelector('[data-case-target].active');
   const active = main.querySelector(`[data-case-target="${current.dataset.caseSection}"]`);
-  const genericSidebar = main.querySelector('.case-page:not(.case-orbit) .case-sidebar');
+  const genericSidebar = main.querySelector('.case-page .case-sidebar');
   if (genericSidebar) {
     const stuckTop = parseFloat(getComputedStyle(genericSidebar).top) || 0;
     genericSidebar.classList.toggle('is-stuck', genericSidebar.getBoundingClientRect().top <= stuckTop + 2);

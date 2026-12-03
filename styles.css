@@ -2518,3 +2518,76 @@ html[lang^="en"] .case-chapter h2 { font-size: 16px; line-height: 24px; letter-s
 /* 2026-12-03 · Requested: keep a hairline frame around image diagrams and screenshots. */
 .case-orbit .orbit-media-frame.is-zoomable,
 .case-orbit .orbit-figure.is-shot .orbit-media-frame { border: 1px solid var(--line); border-radius: 4px; }
+
+/* ===== Tiffany case = the demo case format (2026-12-03) =====
+   Same skeleton as the other case pages: back link, title + details, full-width cover,
+   then the contents rail and the article side by side (rail 30% / article). */
+.case-orbit.page { width: min(1400px, calc(100% - 40px)); margin: auto; padding-left: 0; padding-right: 0; }
+.case-orbit .case-top h1 { margin: 0 0 25px; }
+.case-orbit .case-top p { max-width: none; margin: 18px 0 0; color: var(--muted); }
+.case-orbit .case-details div { color: var(--text); }
+.case-orbit .orbit-cover { position: relative; height: clamp(360px, 50vw, 660px); border-radius: 28px; overflow: hidden; background: var(--bg); }
+.case-orbit .orbit-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.case-orbit .orbit-cover .orbit-theme-img.is-dark { display: none; }
+body.dark .case-orbit .orbit-cover .orbit-theme-img.is-light { display: none; }
+body.dark .case-orbit .orbit-cover .orbit-theme-img.is-dark { display: block; }
+.case-orbit .orbit-section.is-opener { margin-top: 0; padding-top: 0; }
+
+@media (min-width: 1121px) {
+  .case-orbit .case-layout {
+    grid-template-columns: minmax(230px, 30%) minmax(0, 1fr);
+    column-gap: clamp(50px, 7vw, 110px);
+    justify-content: normal;
+    margin-top: 120px;
+  }
+  .case-orbit .case-article > .orbit-section { max-width: 780px; }
+  .case-orbit .orbit-section.is-opener { padding-top: 48px; }
+
+  /* Contents rail: identical to the demo pages */
+  .case-orbit .case-sidebar { position: sticky; top: 96px; max-height: calc(100svh - 115px); overflow: auto; padding: 24px 0 0; scrollbar-width: none; }
+  .case-orbit .case-sidebar-inner { border-top: 1px solid var(--line); padding-top: 8px; }
+  .case-orbit .case-nav-group, .case-orbit .case-nav-group:last-child { margin: 16px 0 25px; }
+  .case-orbit .case-nav-group p { margin: 0 12px 9px; padding-left: 0; }
+  .case-orbit .case-nav-group button { border-radius: 8px; color: var(--muted); padding: 9px 12px; transition: background .2s, color .2s; }
+  .case-orbit .case-nav-group button::before { display: none; }
+  .case-orbit .case-nav-group button:hover,
+  .case-orbit .case-nav-group button.active { background: var(--surface2); color: var(--text); font-weight: 400; }
+}
+
+@media (max-width: 700px) {
+  .case-orbit.page { width: calc(100% - 32px); }
+  .case-orbit .orbit-cover { height: auto; border-radius: 16px; }
+  .case-orbit .orbit-cover img { height: auto; }
+}
+
+/* Tablet & mobile: like the demo pages, the chapter tabs sit after the cover and only stick once reached. */
+@media (max-width: 1120px) {
+  .case-orbit.inner-page { padding-top: 180px; }
+  .case-orbit .case-layout { margin-top: 48px; }
+  .case-orbit .case-sidebar {
+    position: sticky;
+    top: var(--case-nav-offset);
+    left: auto;
+    right: auto;
+    margin: 0 calc(50% - 50vw);
+    transform: none;
+    transition: top .3s cubic-bezier(.22, 1, .36, 1), background .35s ease, border-color .35s ease;
+  }
+  body.is-case.nav-hidden .case-orbit .case-sidebar { top: 0; transform: none; }
+  .case-orbit .case-sidebar::before { opacity: 0; transition: opacity .15s ease, background .35s ease; }
+  .case-orbit .case-sidebar.is-stuck::before { opacity: 1; }
+  .case-orbit .orbit-section.is-opener { padding-top: 40px; }
+}
+@media (max-width: 700px) {
+  .case-orbit.inner-page { padding-top: 140px; }
+  .case-orbit .case-sidebar-scroll { padding: 0 28px 0 16px; }
+}
+
+/* Opening paragraphs live in the title block; the article starts at Background. */
+.case-orbit .case-top .orbit-top-prose { max-width: var(--case-text, 600px); margin-top: 32px; }
+.case-orbit .case-top .orbit-top-prose .orbit-body { max-width: none; margin: 0 0 12px; font-size: 14px; line-height: 24px; font-weight: 400; color: var(--case-ink); }
+.case-orbit .case-top .orbit-top-prose .orbit-body:last-child { margin-bottom: 0; }
+.case-orbit .case-article > .orbit-section:first-child { margin-top: 0; padding-top: 48px; border-top: 0; }
+@media (max-width: 1120px) {
+  .case-orbit .case-article > .orbit-section:first-child { padding-top: 40px; }
+}
