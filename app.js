@@ -16,8 +16,8 @@ applyLangAttr();
 
 // ---- Fran's details (source: Notion › Fran’s Portfolio › Website, 2026-12-02) ----
 const EMAIL = 'zhengwuuo@gmail.com';
-// Brand names stay in their own (Latin) wordmarks in both languages; ordered jewellery & watches, fashion, sport, lifestyle.
-const CLIENTS = ['Tiffany', 'Harry Winston', 'Jaeger-LeCoultre', 'Richard Mille', 'CHANEL', 'Armani', 'Miu Miu', 'Stuart Weitzman', 'ICICLE', 'Lacoste', "Penhaligon's", 'Nike', 'adidas', 'New Balance', 'Salomon', "Arc'teryx", 'Wilson', 'Diageo', 'B&amp;O'];
+// Brand names follow the Figma homepage order; stay in Latin wordmarks in both languages.
+const CLIENTS = ['Tiffany', 'Harry Winston', 'Nike', 'Richard Mille', 'CHANEL', 'Armani', 'Miu Miu', 'Stuart Weitzman', 'Lacoste', 'adidas', "Penhaligon's", 'New Balance', 'Salomon', "Arc'teryx", 'Wilson', 'Diageo', 'B&amp;O', 'ICICLE'];
 const PROFILE = [
   ['8 年 UI 与视觉设计经验，专注品牌小程序、移动端界面及 Campaign H5 创意设计，服务过运动、时装、珠宝及腕表等领域的国际品牌。',
    'I have eight years of experience in UI and visual design, specialising in brand Mini Programs, mobile interfaces and creative campaign H5 pages for international brands in sportswear, fashion, jewellery and watches.'],
@@ -57,29 +57,129 @@ const EXPERIENCE = [
 const EDUCATION = { school: ['中北大学信息商务学院', 'Information and Business College, North University of China'], degree: ['本科', 'Bachelor’s degree'], dates: '2014 – 2018' };
 
 const projects = [
-  {slug:'orbit',coverTitle:'Tiffany',cover:'assets/cover-tiffany-iconic-star.webp',client:'Tiffany',category:['CRM 会员小程序','CRM membership Mini Program'],title:['一枚戒指之后','After the Ring'],description:['如何与用户建立一段很长的关系？','How do you build a relationship with a customer that lasts?'],image:'assets/cover-tiffany-iconic-star.webp',role:'',year:'2024',body:'',coverPhoto:true,layout:'tiffany'},
-  {slug:'form',coverTitle:'Chanel',cover:'assets/cover-chanel-product.webp',client:'FORM STUDIO',category:'Brand experience · 2024',title:'A fresh perspective on the everyday',description:'Building a distinct digital home for a new generation of creative tools.',image:'assets/line-form.png',role:'Art direction, Digital design',year:'2024',body:'A new identity needs more than a fresh coat of paint. This demo brings the story, visual language, and digital experience together into a single, memorable system.'},
-  {slug:'field',coverTitle:'Salomon',cover:'assets/cover-salomon-product.webp',client:'FIELD NOTES',category:'Digital product · 2023',title:'Finding clarity in a world of possibility',description:'Turning a complex journey into an experience that feels beautifully simple.',image:'assets/line-field.png',role:'Research, Product design',year:'2023',body:'The best experiences make complicated things feel natural. This demo takes an open-ended challenge and turns it into a clear, welcoming journey.'},
-  {slug:'space',coverTitle:'Common Space',client:'COMMON SPACE',category:'Experience design · 2022',title:'A more considered way to connect',description:'Designing a welcoming experience that brings people and ideas together.',image:'assets/line-space.png',role:'Experience design, Strategy',year:'2022',body:'Connection starts with a sense of belonging. This demo explores a flexible experience designed to help people discover, participate, and feel at home.'}
+  {
+    slug: 'orbit',
+    coverTitle: 'Tiffany',
+    cover: 'assets/home-tiffany.webp',
+    client: 'Tiffany',
+    category: ['CRM 会员小程序', 'CRM membership Mini Program'],
+    homeTitle: ['CRM小程序-一枚戒指之后', 'CRM Mini Program — After the Ring'],
+    title: ['一枚戒指之后', 'After the Ring'],
+    description: ['如何与用户建立一段很长的关系？', 'How do you build a relationship with a customer that lasts?'],
+    image: 'assets/home-tiffany.webp',
+    role: '',
+    year: '2024',
+    body: '',
+    coverPhoto: true,
+    layout: 'tiffany'
+  },
+  {
+    slug: 'arcteryx',
+    coverTitle: "Arc'teryx",
+    cover: 'assets/home-arcteryx.webp',
+    client: "ARC'TERYX",
+    category: ['CRM 会员小程序', 'CRM membership Mini Program'],
+    homeTitle: ['CRM 会员小程序重塑', 'CRM Membership Mini Program'],
+    title: ['CRM 会员小程序重塑', 'CRM Membership Mini Program'],
+    description: ['让户外社群与 ReBIRD 服务回到日常入口', 'Bringing outdoor community and ReBIRD care into everyday reach'],
+    image: 'assets/home-arcteryx.webp',
+    role: 'UI Design Lead, Visual system',
+    year: '2024',
+    body: 'Reimagining the member experience around mountain rituals, ReBIRD care services and community touchpoints.',
+    coverPhoto: true
+  },
+  {
+    slug: 'field',
+    coverTitle: 'Salomon',
+    cover: 'assets/home-salomon.webp',
+    client: 'SALOMON',
+    category: ['Campaign H5 · 创意视觉', 'Campaign H5 · Visual design'],
+    homeTitle: ['户外越野 Campaign H5', 'Trail Running Campaign H5'],
+    title: ['户外越野 Campaign H5', 'Trail Running Campaign H5'],
+    description: ['把山野速度感转译为移动端互动体验', 'Translating trail performance into an interactive mobile campaign'],
+    image: 'assets/home-salomon.webp',
+    role: 'Art direction, Campaign H5',
+    year: '2024',
+    body: 'Turning technical trail heritage into an expressive, high-tempo interactive mobile launch.',
+    coverPhoto: true
+  },
+  {
+    slug: 'nike',
+    coverTitle: 'Nike',
+    cover: 'assets/home-nike.webp',
+    client: 'NIKE',
+    category: ['Social &amp; Campaign · 数字体验', 'Social &amp; Campaign · Digital experience'],
+    homeTitle: ['新品发售创意数字体验', 'Product Launch Digital Campaign'],
+    title: ['新品发售创意数字体验', 'Product Launch Digital Campaign'],
+    description: ['串联 App、Web 与小程序的整合视觉企划', 'Cohesive visual storytelling across App, Web and Mini Program'],
+    image: 'assets/home-nike.webp',
+    role: 'Senior UI Designer, Visual direction',
+    year: '2023',
+    body: 'Building a unified launch language across App, Web and WeChat Mini Program touchpoints.',
+    coverPhoto: true
+  }
 ];
 const main=document.querySelector('#main');
 // Previous / next project links shown at the end of every project page (labels stay English, like the rest of the UI).
 function renderProjectPager(slug){const i=projects.findIndex(p=>p.slug===slug);if(i<0)return'';const n=projects.length;const prev=projects[(i-1+n)%n],next=projects[(i+1)%n];const name=p=>p.coverTitle||p.client;return `<nav class="project-pager" aria-label="More projects"><a class="pager-link is-prev" href="#/work/${prev.slug}" aria-label="Previous project: ${name(prev)}"><span class="pager-arrow" aria-hidden="true">←</span>${name(prev)}</a><a class="pager-link is-next" href="#/work/${next.slug}" aria-label="Next project: ${name(next)}">${name(next)}<span class="pager-arrow" aria-hidden="true">→</span></a></nav>`;}
 window.renderProjectPager=renderProjectPager;
 const featured=(p)=>`<a class="featured-card" href="#/work/${p.slug}">${p.coverPhoto?`<div class="project-image"><img src="${p.image}" alt="${p.client} project visual"></div>`:`<div class="project-image line-art" data-art="${p.slug}"><img src="${p.image}" alt="${p.client} project visual"><canvas class="art-canvas" aria-hidden="true"></canvas></div>`}<div class="featured-copy"><div class="project-meta">${p.client} <i></i> ${tr(p.category)}</div><h3>${tr(p.title)}</h3><p>${tr(p.description)}</p><span class="text-link">Read the case study <span>→</span></span></div></a>`;
-const projectTile = (project, index) => `
-  <a class="project-card${index === 0 ? ' project-card-featured' : ''}" href="#/work/${project.slug}">
-    <img class="project-card-cover" src="${project.cover}" alt="" loading="lazy" decoding="async">
-    <div class="project-card-copy">
-      <h3>${project.coverTitle}</h3>
-      <span class="project-card-link">View project</span>
+const homeCard = (project) => `
+  <a class="home-card" href="#/work/${project.slug}">
+    <div class="home-card-media">
+      <img src="${project.cover}" alt="${project.coverTitle}" loading="lazy" decoding="async">
+    </div>
+    <div class="home-card-copy">
+      <p class="home-card-brand">${project.coverTitle}</p>
+      <div class="home-card-titles">
+        <h3 class="home-card-title">${tr(project.homeTitle || project.title)}</h3>
+        <p class="home-card-desc">${tr(project.description)}</p>
+      </div>
     </div>
   </a>`;
-const home=()=>`<div class="page"><section class="intro"><p class="eyebrow">/ 01. OVERVIEW</p><div><h1>${L('我是刘靖，一名 UI 设计负责人，为国际品牌设计小程序、移动端界面和 Campaign H5。', 'I’m Fran Liu, a UI design lead creating Mini Programs, mobile interfaces and campaign pages for international brands.')}</h1><p>${L('8 年 UI 与视觉设计经验，服务过运动、时装、珠宝及腕表等领域的国际品牌，<span class="keep-together">有 3 年设计团队管理经验。</span>', 'Eight years in UI and visual design for international sportswear, fashion, jewellery and watch brands, including three years managing a design team.')}</p><div class="client-list"><p class="eyebrow">Selected clients</p><p class="client-line">${CLIENTS.map((c) => `<span>${tr(c)}</span>`).join(L('、', ', '))}</p></div><a class="text-link" href="#/about">A little more about me <span>↗</span></a></div></section></div>
-<section class="section" id="selected-work" aria-labelledby="selected-work-heading">
-  <h2 class="visually-hidden" id="selected-work-heading">Selected work</h2>
-  <div class="card-grid">${projects.slice(0, 3).map(projectTile).join('')}</div>
-</section>`;
+const home = () => {
+  const hero = projects[0];
+  return `<section class="home-hero">
+    <div class="home-hero-inner">
+      <div class="home-hero-left">
+        <h1 class="home-hero-title">${L('Hi，我是刘靖<br>一名 <span class="home-hero-role">UI Design Lead</span>', 'Hi, I’m Fran Liu<br><span class="home-hero-role">UI Design Lead</span>')}</h1>
+      </div>
+      <div class="home-hero-right">
+        <p class="home-hero-lead">${L('我有 8 年 UI 与视觉设计经验<br>服务过运动/高奢/珠宝<br>及腕表等领域的国际品牌，有 3 年团队管理经验', '8 years in UI &amp; visual design across sportswear, luxury, jewellery and watch brands, with 3 years leading design teams.')}</p>
+        <div class="home-hero-meta">
+          <p class="home-hero-sub">${L('专注于品牌数字体验与创意视觉设计<br>以品牌理念为出发点，将视觉创意融入数字产品<br>为国际品牌打造具有独特视觉语言的移动端体验、品牌小程序及 Campaign H5', 'Focused on brand digital experiences and creative visual direction — translating brand identity into mobile interfaces, Mini Programs and Campaign H5.')}</p>
+          <div class="home-hero-clients">
+            <p class="home-hero-clients-label">Selected clients</p>
+            <p class="home-hero-clients-list">${CLIENTS.map((c) => `<span>${c}</span>`).join(L('、', ', '))}...</p>
+          </div>
+        </div>
+        <a class="home-pill" href="#/about">A little more about me</a>
+      </div>
+    </div>
+  </section>
+  <section class="home-feature" id="selected-work" aria-labelledby="home-feature-title">
+    <a class="home-feature-banner" href="#/work/${hero.slug}">
+      <img class="home-feature-img" src="${hero.cover}" alt="${hero.coverTitle}" loading="eager" decoding="async">
+      <span class="home-feature-scrim" aria-hidden="true"></span>
+      <div class="home-feature-copy">
+        <div class="home-feature-text">
+          <p class="home-feature-brand">${hero.coverTitle}</p>
+          <div class="home-feature-titles">
+            <h2 class="home-feature-title" id="home-feature-title">${tr(hero.homeTitle || hero.title)}</h2>
+            <p class="home-feature-desc">${tr(hero.description)}</p>
+          </div>
+        </div>
+        <span class="home-pill home-pill-on-media">View project</span>
+      </div>
+    </a>
+  </section>
+  <section class="home-grid-section" aria-label="${L('更多作品', 'More selected works')}">
+    <div class="home-grid">${projects.slice(1, 4).map(homeCard).join('')}</div>
+    <div class="home-more-wrap">
+      <a class="home-pill" href="#/work">View more projects</a>
+    </div>
+  </section>`;
+};
 const work=()=>`<div class="page inner-page"><h1 class="page-title">Case studies</h1><p class="page-lead">A selection of projects exploring how thoughtful design can make things work better for people.</p><section class="work-list section">${projects.map(featured).join('')}</section></div>`;
 const about=()=>`<div class="page inner-page"><h1 class="page-title">A little about me.</h1><div class="about-layout"><div><h2>${L('刘靖', 'Fran Liu')}<span class="about-alt-name">${L('Fran Liu', '刘靖')}</span></h2><p class="about-role">UI Design Lead · ${L('上海', 'Shanghai')}</p></div><div>${PROFILE.map((t) => `<p>${tr(t)}</p>`).join('')}<a class="text-link" href="#/contact">Let’s work together <span>↗</span></a></div></div><section class="resume" aria-labelledby="resume-experience"><h2 class="resume-heading" id="resume-experience">Experience</h2><ol class="resume-list">${EXPERIENCE.map((job) => `<li class="resume-item"><p class="resume-dates">${job.dates}</p><div class="resume-body"><h3>${tr(job.company)}</h3><p class="resume-role">${job.role}</p><ul>${job.points.map((pt) => `<li>${tr(pt)}</li>`).join('')}</ul></div></li>`).join('')}</ol></section><section class="resume" aria-labelledby="resume-education"><h2 class="resume-heading" id="resume-education">Education</h2><ol class="resume-list"><li class="resume-item"><p class="resume-dates">${EDUCATION.dates}</p><div class="resume-body"><h3>${tr(EDUCATION.school)}</h3><p class="resume-role">${tr(EDUCATION.degree)}</p></div></li></ol></section></div>`;
 const contact=()=>`<div class="page inner-page"><h1 class="page-title">Let’s build something</h1><p class="page-lead">Have a project, an idea, or just want to say hello? I’d love to hear from you.</p><div class="contact-grid"><div class="contact-panel"><span class="eyebrow">EMAIL</span><div class="email-box"><strong>${EMAIL}</strong><button class="button primary" id="copy-email">Copy <span>▢</span></button></div><p class="contact-note">A little note can be the start of something good.</p><a class="button" href="mailto:${EMAIL}">Email me ↗</a></div><div class="contact-panel"><span class="eyebrow">OR SEND A MESSAGE</span><form id="contact-form"><label for="name">Name</label><input id="name" name="name" placeholder="Your name" required><label for="email">Email</label><input id="email" name="email" type="email" placeholder="you@company.com" required><label for="message">Message</label><textarea id="message" name="message" placeholder="Tell me a little about your idea" required></textarea><button class="button primary" type="submit">Write email <span>↗</span></button><p class="form-status" aria-live="polite"></p></form></div></div></div>`;
@@ -119,7 +219,7 @@ const detail=(p)=>{
     ?`<div class="case-cover case-cover-photo"><img src="${p.image}" alt="${p.client} project cover"></div>`
     :`<div class="case-cover line-art" data-art="${p.slug}"><img src="${p.image}" alt="${p.client} project line illustration"><canvas class="art-canvas" aria-hidden="true"></canvas></div>`;
   const summary=p.summary||{eyebrow:'THE SHORT VERSION',title:'A little context before we begin.',items:[{label:'THE CHALLENGE',text:'Turning a complex journey into a clear, useful experience.'},{label:'THE APPROACH',text:'Listening first, designing a connected system, and testing it with people.'},{label:'THE OUTCOME',text:'A thoughtful demo concept and a foundation for future work.'}]};
-  return `<div class="page inner-page case-page"><a class="back-link" href="#/work">← &nbsp; All work</a><div class="case-top"><div><h1>${p.title}</h1><p>${p.description}</p></div><div class="case-details"><div><span>PROJECT</span>${p.client}</div><div><span>ROLE</span>${p.role}</div><div><span>YEAR</span>${p.year}</div><div><span>READ</span>${readLabel}</div></div></div>${cover}<div class="case-summary"><div><p class="eyebrow">${summary.eyebrow}</p><h2>${summary.title}</h2></div><div>${summary.items.map(item=>`<p><strong>${item.label}</strong> ${item.text}</p>`).join('')}</div></div><div class="case-layout"><aside class="case-sidebar" aria-label="Case study contents"><div class="case-sidebar-scroll"><div class="case-sidebar-inner">${groups.map(group=>`<div class="case-nav-group"><p>${group}</p>${pageChapters.filter(c=>c.group===group).map(c=>`<button type="button" data-case-target="${c.id}">${c.title}</button>`).join('')}</div>`).join('')}</div></div></aside><article class="case-article">${pageChapters.map((c,i)=>sectionHTML(c,i,p)).join('')}${renderProjectPager(p.slug)}</article></div></div>`;
+  return `<div class="page inner-page case-page"><a class="back-link" href="#/work">← &nbsp; All work</a><div class="case-top"><div><h1>${tr(p.title)}</h1><p>${tr(p.description)}</p></div><div class="case-details"><div><span>PROJECT</span>${p.client}</div><div><span>ROLE</span>${p.role}</div><div><span>YEAR</span>${p.year}</div><div><span>READ</span>${readLabel}</div></div></div>${cover}<div class="case-summary"><div><p class="eyebrow">${summary.eyebrow}</p><h2>${summary.title}</h2></div><div>${summary.items.map(item=>`<p><strong>${item.label}</strong> ${item.text}</p>`).join('')}</div></div><div class="case-layout"><aside class="case-sidebar" aria-label="Case study contents"><div class="case-sidebar-scroll"><div class="case-sidebar-inner">${groups.map(group=>`<div class="case-nav-group"><p>${group}</p>${pageChapters.filter(c=>c.group===group).map(c=>`<button type="button" data-case-target="${c.id}">${c.title}</button>`).join('')}</div>`).join('')}</div></div></aside><article class="case-article">${pageChapters.map((c,i)=>sectionHTML(c,i,p)).join('')}${renderProjectPager(p.slug)}</article></div></div>`;
 };
 const mobileCaseQuery = matchMedia('(max-width: 1120px)');
 let lastScrollY = 0;

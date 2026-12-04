@@ -115,7 +115,7 @@
 
   // Was img-07
   function personaPlate() {
-    const persona = (key, name, line, needs) => `<div class="orbit-persona">
+    const persona = (key, name, line, needs) => `<div class="orbit-persona" data-persona="${key}">
       <div class="orbit-persona-photo">${themed(`persona-${key}`, name)}</div>
       <div class="orbit-persona-copy">
         <p class="orbit-persona-name" lang="en">${name}</p>
@@ -534,14 +534,12 @@
           ])}
         </div>
 
-        <div class="orbit-decision is-split">
-          <div class="orbit-split-copy">
-            <h3 class="orbit-decision-title"><span class="orbit-num">03</span>${L('结果可追溯、可单块重来', 'Traceable results that can be redone one part at a time')}</h3>
-            <p class="orbit-body">${L('AI 很难一次给对。<b>看得清结果从哪来，他才信；能单独改，他才敢用。</b>选了“看展”，方案就会对应生成“一场为她策划的艺术展”；方案、誓词、钻戒三块也各自支持换一换、编辑和手动修改。', 'AI rarely gets it right first time. <b>He trusts a result only if he can see where it came from, and uses it only if he can change parts of it.</b> Choose ‘exhibition’ and the plan becomes ‘an art exhibition curated for her’; the plan, vows and ring can each be regenerated, edited or changed by hand.')}</p>
-          </div>
-          <div class="orbit-stage orbit-split-media orbit-reveal">
-            <div class="orbit-phone-group is-one">${phoneFigure(23, L('AI 求婚定制完整结果页：艺术展方案、钻戒与誓词', 'Full AI proposal planner results: exhibition plan, ring and vows'))}</div>
-          </div>
+        <div class="orbit-decision">
+          <h3 class="orbit-decision-title"><span class="orbit-num">03</span>${L('结果可追溯、可单块重来', 'Traceable results that can be redone one part at a time')}</h3>
+          <p class="orbit-body">${L('AI 很难一次给对。<b>看得清结果从哪来，他才信；能单独改，他才敢用。</b>选了“看展”，方案就会对应生成“一场为她策划的艺术展”；方案、誓词、钻戒三块也各自支持换一换、编辑和手动修改。', 'AI rarely gets it right first time. <b>He trusts a result only if he can see where it came from, and uses it only if he can change parts of it.</b> Choose ‘exhibition’ and the plan becomes ‘an art exhibition curated for her’; the plan, vows and ring can each be regenerated, edited or changed by hand.')}</p>
+          ${phoneGroup([
+            { n: 23, alt: L('AI 求婚定制完整结果页：艺术展方案、钻戒与誓词', 'Full AI proposal planner results: exhibition plan, ring and vows') }
+          ])}
         </div>
 
         <div class="orbit-decision">
