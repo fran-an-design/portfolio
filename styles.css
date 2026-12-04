@@ -3779,3 +3779,22 @@ body.dark {
     column-gap: clamp(48px, 6vw, 110px);
   }
 }
+
+/* ===== 2026-12-04 · Unified Site Horizontal Grid (Page, Case, Grid & Footer share exact L/R edges) ===== */
+:root {
+  --site-gutter: clamp(20px, 3.54vw, 68px);
+  --site-max: 1784px;
+}
+@media (min-width: 701px) {
+  .page,
+  .case-orbit.page {
+    width: min(var(--site-max), calc(100% - var(--site-gutter) * 2));
+    margin-inline: auto;
+  }
+  .home-grid-section,
+  .footer-main,
+  .footer-bottom {
+    padding-left: max(var(--site-gutter), calc((100% - var(--site-max)) / 2));
+    padding-right: max(var(--site-gutter), calc((100% - var(--site-max)) / 2));
+  }
+}
