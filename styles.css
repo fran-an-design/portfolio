@@ -3798,3 +3798,16 @@ body.dark {
     padding-right: max(var(--site-gutter), calc((100% - var(--site-max)) / 2));
   }
 }
+
+/* Keep Tiffany cover uncropped across wide displays */
+.case-orbit .orbit-cover {
+  height: auto;
+  max-height: none;
+}
+.case-orbit .orbit-cover img {
+  width: 100%;
+  height: auto;
+  max-height: 720px;
+  object-fit: contain;
+  margin-inline: auto;
+}
