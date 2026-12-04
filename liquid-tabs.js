@@ -34,9 +34,8 @@
 
     // 24 live spring-driven liquid droplets: xy = center, z = radius
     uniform vec3 uDrops[${DROP_COUNT}];
-    // Exponential smooth-min sharpness & volume-bloat compensation offset
+    // Exponential smooth-min sharpness (smaller k = gooier surface tension)
     uniform float uExpK;
-    uniform float uVolOffset;
     // Exact resting capsule SDF & blend weight (0 = pure particle fluid, 1 = exact crisp capsule)
     uniform vec4 uExactPill;
     uniform float uExactBlend;
@@ -114,7 +113,7 @@
               sumExp += exp(-k * (di - m));
             }
           }
-          float dFluid = (sumExp > 0.0001) ? (m - log(sumExp) / k + uVolOffset) : 1e5;
+          float dFluid = (sumExp > 0.0001) ? (m - log(sumExp) / k) : 1e5;
 
           // Gently conform fluid to exact capsule rim while peeling off / settling in
           if (uClipStrength > 0.001 && uClipMold.z > 0.01 && uClipMold.w > 0.01) {
@@ -163,53 +162,45 @@
   }
 
   /**
-   * Generate 24 arc-length-uniform fluid resting seats inside a rounded capsule (cx, cy, hw, hh).
-   * Uniform perimeter spacing eliminates any scalloped top/bottom dents while peeling or settling.
+   * Generate 24 natural fluid resting seats inside a rounded capsule (cx, cy, hw, hh).
+   * Perimeter droplets hug the top/bottom walls and rounded caps; inner droplets fill the core.
    */
   function capsuleSeats(cap) {
     const seats = [];
     const { cx, cy, hw, hh } = cap;
     const flatHalf = Math.max(0, hw - hh);
-    const rWall = Math.max(2, hh * 0.54);
-    const straightLen = flatHalf * 2;
-    const arcLen = Math.PI * rWall;
-    const perim = 2 * straightLen + 2 * arcLen;
+    const innerR = Math.max(2, hh * 0.56);
 
-    // 16 outer perimeter droplets spaced uniformly by arc length
+    // 16 outer ring droplets evenly around the capsule perimeter
     const ringN = 16;
     for (let i = 0; i < ringN; i++) {
-      let s = (i / ringN) * perim;
-      let x = cx;
-      let y = cy;
-      if (s < straightLen) {
-        // Top straight edge (left -> right)
-        x = (cx - flatHalf) + s;
-        y = cy - rWall;
-      } else if ((s -= straightLen) < arcLen) {
-        // Right semicircle (-PI/2 -> +PI/2)
-        const a = -Math.PI * 0.5 + (s / arcLen) * Math.PI;
-        x = (cx + flatHalf) + Math.cos(a) * rWall;
-        y = cy + Math.sin(a) * rWall;
-      } else if ((s -= arcLen) < straightLen) {
-        // Bottom straight edge (right -> left)
-        x = (cx + flatHalf) - s;
-        y = cy + rWall;
-      } else {
-        // Left semicircle (+PI/2 -> +3PI/2)
-        s -= straightLen;
-        const a = Math.PI * 0.5 + (s / arcLen) * Math.PI;
-        x = (cx - flatHalf) + Math.cos(a) * rWall;
-        y = cy + Math.sin(a) * rWall;
-      }
-      seats.push({ x, y, r: hh * 0.30, ring: 1 });
+      const a = (i / ringN) * Math.PI * 2;
+      const ca = Math.cos(a);
+      const sa = Math.sin(a);
+      // Map unit circle onto capsule perimeter inset cleanly inside the wall
+      const x = cx + Math.sign(ca) * flatHalf * Math.pow(Math.abs(ca), 0.72) + ca * innerR;
+      const y = cy + sa * (hh * 0.50);
+      seats.push({
+        x,
+        y,
+        r: hh * 0.30,
+        ring: 1,
+        angle: a
+      });
     }
 
-    // 8 inner core droplets evenly along the spine
+    // 8 inner core droplets along the spine
     const coreN = DROP_COUNT - ringN;
     for (let j = 0; j < coreN; j++) {
-      const u = coreN > 1 ? (j / (coreN - 1)) * 2 - 1 : 0;
-      const span = Math.max(hh * 0.30, hw - hh * 0.65);
-      seats.push({ x: cx + u * span, y: cy, r: hh * 0.32, ring: 0 });
+      const u = coreN > 1 ? (j / (coreN - 1)) * 2 - 1 : 0; // -1 .. +1
+      const span = Math.max(hh * 0.32, hw - hh * 0.68);
+      seats.push({
+        x: cx + u * span,
+        y: cy,
+        r: hh * 0.33,
+        ring: 0,
+        angle: u * Math.PI
+      });
     }
     return seats;
   }
@@ -268,7 +259,6 @@
       liquidColor: gl.getUniformLocation(prog, 'uLiquidColor'),
       drops: gl.getUniformLocation(prog, 'uDrops'),
       expK: gl.getUniformLocation(prog, 'uExpK'),
-      volOffset: gl.getUniformLocation(prog, 'uVolOffset'),
       exactPill: gl.getUniformLocation(prog, 'uExactPill'),
       exactBlend: gl.getUniformLocation(prog, 'uExactBlend'),
       clipMold: gl.getUniformLocation(prog, 'uClipMold'),
@@ -283,7 +273,7 @@
       draw(state) {
         const {
           width, height, dpr, slots, drawSlots, hoverIdx, colors,
-          drops, expK, volOffset, exactPill, exactBlend, clipMold, clipStrength, liquidAlpha
+          drops, expK, exactPill, exactBlend, clipMold, clipStrength, liquidAlpha
         } = state;
 
         const pw = Math.max(1, Math.round(width * dpr));
@@ -327,7 +317,6 @@
         }
         gl.uniform3fv(u.drops, dropArr);
         gl.uniform1f(u.expK, expK);
-        gl.uniform1f(u.volOffset, volOffset || 0);
         gl.uniform4fv(u.exactPill, exactPill);
         gl.uniform1f(u.exactBlend, exactBlend);
         gl.uniform4fv(u.clipMold, clipMold);
@@ -585,14 +574,15 @@
           p.dstR = 0.01;
         }
 
-        // Cohesive teardrop stream: stays 100% unbroken even across 4-pill jumps, with sleek tapered tail
+        // Tightly cohesive continuous liquid stream (scales inversely with distance so long jumps NEVER fracture into scattered dots!)
         p.rank01 = rank01;
-        const spreadScale = clamp(150 / Math.max(dist, 120), 0.38, 0.92);
-        p.isTrailPearl = dist > 160 && rank === DROP_COUNT - 1;
+        const spreadScale = clamp(160 / Math.max(dist, 120), 0.42, 1.0);
+        p.isTrailPearl = dist > 150 && rank === DROP_COUNT - 1;
         p.departDelay = p.isTrailPearl
-          ? 0.095 * spreadScale + 0.032
-          : rank01 * 0.088 * spreadScale;
-        p.bloomDelay = rank01 * 0.06;
+          ? 0.095 * spreadScale + 0.04
+          : rank01 * 0.092 * spreadScale;
+        // Center core blooms slightly ahead of outer perimeter for smooth center-outward fill
+        p.bloomDelay = rank01 * 0.065;
       }
 
       anim = {
@@ -645,16 +635,17 @@
             const gatherY = lerp(p.srcY, from.cy, uGather);
             const gatherR = lerp(p.srcR, from.hh * 0.16, uGather);
 
-            // Act 2: ONE cohesive, sleek, gently curving teardrop stream from Source Center -> Target Center
+            // Act 2: ONE cohesive, sleek, gently curving liquid stream from Source Center -> Target Center
             const uStream = easeInOutSine(clamp((t - tStreamStart) / Math.max(tStreamEnd - tStreamStart, 0.01), 0, 1));
             const streamMid = Math.sin(uStream * Math.PI);
-            const waveAmp = avgH * (0.08 + clamp(dist / 750, 0, 0.05));
+            // Coherent gentle fluid S-curve along the stream (all droplets follow the SAME liquid flow path!)
+            const waveAmp = avgH * (0.09 + clamp(dist / 700, 0, 0.06));
             const flowCurveY = streamMid * Math.sin(uStream * Math.PI * 1.35) * waveAmp * dir;
             const streamX = lerp(gatherX, to.cx, uStream);
             const streamY = lerp(gatherY, to.cy, uStream) + flowCurveY;
-            // Graceful teardrop profile: rounded droplet head -> sleek flowing waist -> fine tapering tail
-            const headShape = Math.pow(1 - p.rank01, 1.6);
-            const transitR = avgH * (p.isTrailPearl ? 0.11 : (0.12 + 0.14 * headShape)) * (1 - 0.12 * streamMid);
+            // Teardrop profile: plump leading droplet head -> slender silky waist -> fine tapering tail
+            const headShape = Math.pow(1 - p.rank01, 1.5); // 1 at leading head, 0 at tail
+            const transitR = avgH * (p.isTrailPearl ? 0.07 : (0.075 + 0.085 * headShape)) * (1 - 0.15 * streamMid);
             const streamR = lerp(gatherR, transitR, smootherstep(0.0, 0.30, uStream));
 
             // Act 3: arrive cleanly at Target Center (to.cx, to.cy), then bloom smoothly outward to all 4 walls
@@ -717,19 +708,15 @@
       let clipMold = ZERO4;
       let clipStrength = 0;
       let expK = 0.25;
-      let volOffset = 0;
 
       if (anim) {
         const t = stepParticles(now);
         liquidAlpha = lerp(anim.fadeFrom, anim.fadeTo, smootherstep(0, 0.22, t));
 
         const refH = ((anim.from ? anim.from.hh : 0) + (anim.to ? anim.to.hh : 0)) / ((anim.from ? 1 : 0) + (anim.to ? 1 : 0)) || 24;
-        // Smooth cohesive surface tension; apply gentle volume normalization ONLY while clustered mid-stream
-        // (0 during gather & radial fill so perimeter never splits, ~7-8px mid-flight for a sleek ~24px teardrop!)
+        // High-cohesion surface tension: smooth glossy envelope (zero scalloped bumps & zero broken dots!)
         const flowBell = Math.sin(clamp(t / 0.96, 0, 1) * Math.PI);
-        const clusterBell = smootherstep(0.18, 0.36, t) * (1 - smootherstep(0.62, 0.80, t));
-        expK = (4.2 / Math.max(refH, 12)) * lerp(1.14, 0.82, flowBell);
-        volOffset = (Math.log(lerp(1.0, 3.35, clusterBell)) / Math.max(expK, 0.05));
+        expK = (4.1 / Math.max(refH, 12)) * lerp(1.18, 0.80, flowBell);
 
         if (anim.from && anim.to) {
           if (t < 0.16) {
@@ -800,7 +787,6 @@
         colors,
         drops: particles,
         expK,
-        volOffset,
         exactPill,
         exactBlend,
         clipMold,
