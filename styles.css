@@ -2612,7 +2612,7 @@ body.dark .case-orbit .orbit-cover .orbit-theme-img.is-dark { display: block; }
   font-family: var(--font-sans);
   font-size: clamp(32px, 2.71vw, 52px);
   line-height: 1.5;
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: 0.01em;
   text-transform: uppercase;
   color: var(--text);
@@ -2635,7 +2635,7 @@ body.dark .case-orbit .orbit-cover .orbit-theme-img.is-dark { display: block; }
   margin: 0;
   font-size: clamp(20px, 1.67vw, 32px);
   line-height: 1.5;
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: 0.01em;
   text-transform: uppercase;
   color: var(--text);
@@ -2662,7 +2662,7 @@ html[lang^="en"] .home-hero-clients-list {
   margin: 0;
   font-size: clamp(14px, 1.04vw, 20px);
   line-height: 1.5;
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: 0.01em;
   text-transform: uppercase;
   color: color-mix(in srgb, var(--text) 92%, transparent);
@@ -3761,5 +3761,21 @@ body.dark {
     margin-inline: -28px;
     padding: 4px 28px 8px;
     scroll-padding-inline: 28px;
+  }
+}
+
+/* ===== 2026-12-04 · Symmetrical Footer Spacing + 3:7 Sidebar-to-Article Split ===== */
+.case-orbit .case-layout {
+  margin-bottom: clamp(64px, 6.25vw, 120px);
+}
+.case-page:not(.case-orbit) .project-pager {
+  margin-bottom: clamp(64px, 6.25vw, 120px);
+}
+@media (min-width: 1121px) {
+  .case-orbit .case-layout,
+  .case-page:not(.case-orbit) .case-layout {
+    grid-template-columns: clamp(200px, 20%, 256px) minmax(0, 70%);
+    justify-content: space-between;
+    column-gap: clamp(48px, 6vw, 110px);
   }
 }
