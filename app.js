@@ -61,8 +61,11 @@ const projects = [
     slug: 'orbit',
     coverTitle: 'Tiffany',
     cover: 'assets/home-tiffany.webp',
+    workCover: 'assets/work-tiffany.webp',
+    workScrim: true,
     client: 'Tiffany',
     category: ['CRM 会员小程序', 'CRM membership Mini Program'],
+    tags: ['UX DESIGN', 'UI DESIGN', 'CRM'],
     homeTitle: ['CRM小程序-一枚戒指之后', 'CRM Mini Program — After the Ring'],
     title: ['一枚戒指之后', 'After the Ring'],
     description: ['如何与用户建立一段很长的关系？', 'How do you build a relationship with a customer that lasts?'],
@@ -77,8 +80,10 @@ const projects = [
     slug: 'arcteryx',
     coverTitle: "Arc'teryx",
     cover: 'assets/home-arcteryx.webp',
+    workCover: 'assets/work-arcteryx.webp',
     client: "ARC'TERYX",
     category: ['CRM 会员小程序', 'CRM membership Mini Program'],
+    tags: ['UX DESIGN', 'UI DESIGN', 'CRM'],
     homeTitle: ['CRM 会员小程序重塑', 'CRM Membership Mini Program'],
     title: ['CRM 会员小程序重塑', 'CRM Membership Mini Program'],
     description: ['让户外社群与 ReBIRD 服务回到日常入口', 'Bringing outdoor community and ReBIRD care into everyday reach'],
@@ -92,8 +97,10 @@ const projects = [
     slug: 'field',
     coverTitle: 'Salomon',
     cover: 'assets/home-salomon.webp',
+    workCover: 'assets/work-salomon.webp',
     client: 'SALOMON',
     category: ['Campaign H5 · 创意视觉', 'Campaign H5 · Visual design'],
+    tags: ['ART DIRECTION', 'UI DESIGN', 'CAMPAIGN H5'],
     homeTitle: ['户外越野 Campaign H5', 'Trail Running Campaign H5'],
     title: ['户外越野 Campaign H5', 'Trail Running Campaign H5'],
     description: ['把山野速度感转译为移动端互动体验', 'Translating trail performance into an interactive mobile campaign'],
@@ -107,8 +114,10 @@ const projects = [
     slug: 'nike',
     coverTitle: 'Nike',
     cover: 'assets/home-nike.webp',
+    workCover: 'assets/work-nike.webp',
     client: 'NIKE',
     category: ['Social &amp; Campaign · 数字体验', 'Social &amp; Campaign · Digital experience'],
+    tags: ['VISUAL DESIGN', 'UI DESIGN', 'CAMPAIGN'],
     homeTitle: ['新品发售创意数字体验', 'Product Launch Digital Campaign'],
     title: ['新品发售创意数字体验', 'Product Launch Digital Campaign'],
     description: ['串联 App、Web 与小程序的整合视觉企划', 'Cohesive visual storytelling across App, Web and Mini Program'],
@@ -180,7 +189,55 @@ const home = () => {
     </div>
   </section>`;
 };
-const work=()=>`<div class="page inner-page"><h1 class="page-title">Case studies</h1><p class="page-lead">A selection of projects exploring how thoughtful design can make things work better for people.</p><section class="work-list section">${projects.map(featured).join('')}</section></div>`;
+let activeWorkBrand = 'all';
+const workBrands = () => [...new Set(projects.map((p) => p.coverTitle))];
+const workCard = (project) => `
+  <a class="work-card" href="#/work/${project.slug}" data-brand="${project.coverTitle}">
+    <div class="work-card-media"${project.workScrim ? ' data-scrim="true"' : ''}>
+      <img src="${project.workCover || project.cover}" alt="${project.coverTitle}" loading="lazy" decoding="async">
+    </div>
+    <div class="work-card-copy">
+      <div class="work-card-text">
+        <p class="work-card-brand">${project.coverTitle}</p>
+        <div class="work-card-titles">
+          <h3 class="work-card-title">${tr(project.homeTitle || project.title)}</h3>
+          <p class="work-card-desc">${tr(project.description)}</p>
+        </div>
+      </div>
+      <div class="work-card-tags" aria-label="${L('设计领域', 'Disciplines')}">
+        ${(project.tags || []).map((tag) => `<span class="work-tag">${tag}</span>`).join('')}
+      </div>
+    </div>
+  </a>`;
+const work = () => {
+  const brands = workBrands();
+  if (activeWorkBrand !== 'all' && !brands.includes(activeWorkBrand)) activeWorkBrand = 'all';
+  const filtered = activeWorkBrand === 'all' ? projects : projects.filter((p) => p.coverTitle === activeWorkBrand);
+  const joiner = L('、', ', ');
+  return `<div class="work-page">
+    <section class="work-intro" aria-label="${L('个人简介与服务品牌', 'Introduction and selected clients')}">
+      <p class="work-intro-line">${L('我有 8 年 UI 与视觉设计经验，服务过运动/高奢/珠宝及腕表等领域的国际品牌，有 3 年团队管理经验', '8 years in UI &amp; visual design across sportswear, luxury, jewellery and watch brands, with 3 years leading design teams.')}</p>
+      <p class="work-intro-line is-sub">${L('专注于品牌数字体验与创意视觉设计，以品牌理念为出发点，将视觉创意融入数字产品，为国际品牌打造具有独特视觉语言的移动端体验、品牌小程序及 Campaign H5', 'Focused on brand digital experiences and creative visual direction — translating brand identity into mobile interfaces, Mini Programs and Campaign H5.')}</p>
+      <div class="work-intro-clients">
+        <p class="work-intro-clients-label">Selected clients</p>
+        <p class="work-intro-clients-list">${CLIENTS.slice(0, 6).map((c) => `<span>${c}</span>`).join(joiner)}${joiner}<br class="work-clients-break">${CLIENTS.slice(6).map((c) => `<span>${c}</span>`).join(joiner)}...</p>
+      </div>
+    </section>
+    <section class="work-catalog" aria-labelledby="work-heading">
+      <h1 class="work-heading" id="work-heading">Selected work</h1>
+      <div class="work-filter">
+        <p class="work-filter-label" id="work-filter-label">${L('按品牌筛选', 'Filter by brand')}</p>
+        <div class="work-filter-row" role="group" aria-labelledby="work-filter-label">
+          <div class="work-filter-track" id="work-filter-track">
+            <button class="work-filter-pill${activeWorkBrand === 'all' ? ' is-active' : ''}" type="button" data-work-brand="all" aria-pressed="${activeWorkBrand === 'all'}">${L('全部', 'All')}</button>
+            ${brands.map((brand) => `<button class="work-filter-pill${activeWorkBrand === brand ? ' is-active' : ''}" type="button" data-work-brand="${brand}" aria-pressed="${activeWorkBrand === brand}">${brand}</button>`).join('')}
+          </div>
+        </div>
+      </div>
+      <div class="work-grid" id="work-grid">${filtered.map(workCard).join('')}</div>
+    </section>
+  </div>`;
+};
 const about=()=>`<div class="page inner-page"><h1 class="page-title">A little about me.</h1><div class="about-layout"><div><h2>${L('刘靖', 'Fran Liu')}<span class="about-alt-name">${L('Fran Liu', '刘靖')}</span></h2><p class="about-role">UI Design Lead · ${L('上海', 'Shanghai')}</p></div><div>${PROFILE.map((t) => `<p>${tr(t)}</p>`).join('')}<a class="text-link" href="#/contact">Let’s work together <span>↗</span></a></div></div><section class="resume" aria-labelledby="resume-experience"><h2 class="resume-heading" id="resume-experience">Experience</h2><ol class="resume-list">${EXPERIENCE.map((job) => `<li class="resume-item"><p class="resume-dates">${job.dates}</p><div class="resume-body"><h3>${tr(job.company)}</h3><p class="resume-role">${job.role}</p><ul>${job.points.map((pt) => `<li>${tr(pt)}</li>`).join('')}</ul></div></li>`).join('')}</ol></section><section class="resume" aria-labelledby="resume-education"><h2 class="resume-heading" id="resume-education">Education</h2><ol class="resume-list"><li class="resume-item"><p class="resume-dates">${EDUCATION.dates}</p><div class="resume-body"><h3>${tr(EDUCATION.school)}</h3><p class="resume-role">${tr(EDUCATION.degree)}</p></div></li></ol></section></div>`;
 const contact=()=>`<div class="page inner-page"><h1 class="page-title">Let’s build something</h1><p class="page-lead">Have a project, an idea, or just want to say hello? I’d love to hear from you.</p><div class="contact-grid"><div class="contact-panel"><span class="eyebrow">EMAIL</span><div class="email-box"><strong>${EMAIL}</strong><button class="button primary" id="copy-email">Copy <span>▢</span></button></div><p class="contact-note">A little note can be the start of something good.</p><a class="button" href="mailto:${EMAIL}">Email me ↗</a></div><div class="contact-panel"><span class="eyebrow">OR SEND A MESSAGE</span><form id="contact-form"><label for="name">Name</label><input id="name" name="name" placeholder="Your name" required><label for="email">Email</label><input id="email" name="email" type="email" placeholder="you@company.com" required><label for="message">Message</label><textarea id="message" name="message" placeholder="Tell me a little about your idea" required></textarea><button class="button primary" type="submit">Write email <span>↗</span></button><p class="form-status" aria-live="polite"></p></form></div></div></div>`;
 const chapters = [
@@ -279,8 +336,9 @@ function syncCaseHeaderOnScroll() {
 // Keep the reader on the same chapter when the language changes.
 function captureReadingAnchor(){const sections=[...document.querySelectorAll('[data-case-section]')];let current=null;for(const section of sections){if(section.getBoundingClientRect().top<=innerHeight*0.32)current=section;}if(current)return{id:current.id,offset:current.getBoundingClientRect().top};const max=document.documentElement.scrollHeight-innerHeight;return{ratio:max>0?scrollY/max:0};}
 function restoreReadingAnchor(anchor){suppressNavToggleUntil=performance.now()+400;const el=anchor.id&&document.getElementById(anchor.id);if(el){window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-anchor.offset),behavior:'instant'});}else{const max=document.documentElement.scrollHeight-innerHeight;window.scrollTo({top:Math.max(0,(anchor.ratio||0)*max),behavior:'instant'});}lastScrollY=Math.max(0,window.scrollY||0);scrollAccum=0;scrollDir=0;syncHeaderCompact();}
-function render(options){const keepPosition=Boolean(options&&options.keepPosition);const anchor=keepPosition?captureReadingAnchor():null;let path=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);let page=path[0]||'home';let project=projects.find(p=>p.slug===path[1]);main.innerHTML=page==='work'?(project?detail(project):work()):page==='about'?about():page==='contact'?contact():home();document.querySelectorAll('[data-route]').forEach(a=>{const on=a.dataset.route===page;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.title=(project?tr(project.title).replace(/<[^>]+>/g,''):page==='home'?'Fran — Selected Works':`${page[0].toUpperCase()+page.slice(1)} — Fran`);document.body.classList.toggle('is-case',Boolean(project));if(anchor){restoreReadingAnchor(anchor)}else{window.scrollTo({top:0,behavior:'instant'});document.querySelector('#header').classList.remove('compact');resetCaseHeader();}updateNavIndicator({routeChange:true});openingArtwork = main.querySelector('.hero-art');queueBirdParallax();wire();updateReading();}
-function wire(){initArtwork();document.querySelectorAll('[data-case-target]').forEach(button=>button.addEventListener('click',()=>{suppressNavToggleUntil=performance.now()+1100;const prev=main.querySelector('[data-case-target].active');if(prev&&prev!==button){prev.classList.remove('active');prev.removeAttribute('aria-current');}button.classList.add('active');button.setAttribute('aria-current','location');keepChapterTabVisible(button);document.getElementById('case-'+button.dataset.caseTarget)?.scrollIntoView({block:'start'})}));document.querySelectorAll('.line-art').forEach(card=>{card.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=card.getBoundingClientRect();card.style.setProperty('--move-x',((e.clientX-r.left)/r.width-.5)*12+'px');card.style.setProperty('--move-y',((e.clientY-r.top)/r.height-.5)*10+'px')});card.addEventListener('pointerleave',()=>{card.style.setProperty('--move-x','0px');card.style.setProperty('--move-y','0px')})});let scrollWork=document.querySelector('[data-scroll-work]');if(scrollWork)scrollWork.addEventListener('click',e=>{e.preventDefault();document.querySelector('#selected-work').scrollIntoView({behavior:'smooth'})});let copy=document.querySelector('#copy-email');if(copy)copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(EMAIL);copy.innerHTML='Copied ✓';setTimeout(()=>copy.innerHTML='Copy <span>▢</span>',2000)}catch{copy.textContent=EMAIL}});let form=document.querySelector('#contact-form');if(form)form.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form);const subject=encodeURIComponent(`Portfolio inquiry from ${d.get('name')}`);const body=encodeURIComponent(`${d.get('message')}\n\nFrom: ${d.get('name')} (${d.get('email')})`);location.href=`mailto:${EMAIL}?subject=${subject}&body=${body}`;form.querySelector('.form-status').textContent='Your email app will open with your message ready to send.'})}
+function render(options){const keepPosition=Boolean(options&&options.keepPosition);const anchor=keepPosition?captureReadingAnchor():null;let path=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);let page=path[0]||'home';let project=projects.find(p=>p.slug===path[1]);if(!keepPosition)activeWorkBrand='all';main.innerHTML=page==='work'?(project?detail(project):work()):page==='about'?about():page==='contact'?contact():home();document.querySelectorAll('[data-route]').forEach(a=>{const on=a.dataset.route===page;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.title=(project?tr(project.title).replace(/<[^>]+>/g,''):page==='home'?'Fran — Selected Works':`${page[0].toUpperCase()+page.slice(1)} — Fran`);document.body.classList.toggle('is-case',Boolean(project));if(anchor){restoreReadingAnchor(anchor)}else{window.scrollTo({top:0,behavior:'instant'});document.querySelector('#header').classList.remove('compact');resetCaseHeader();}updateNavIndicator({routeChange:true});openingArtwork = main.querySelector('.hero-art');queueBirdParallax();wire();updateReading();}
+let workFilterLiquid = null;
+function wire(){if(workFilterLiquid){workFilterLiquid.destroy();workFilterLiquid=null;}initArtwork();const workGrid=main.querySelector('#work-grid');if(workGrid){const filterTrack=main.querySelector('#work-filter-track');const filterButtons=[...main.querySelectorAll('[data-work-brand]')];if(filterTrack&&typeof attachLiquidTabs==='function'){workFilterLiquid=attachLiquidTabs(filterTrack,{itemSelector:'[data-work-brand]',drawSlots:true,activeClass:'is-active'});}filterButtons.forEach(btn=>btn.addEventListener('click',()=>{const chosen=btn.dataset.workBrand;activeWorkBrand=chosen===activeWorkBrand&&chosen!=='all'?'all':chosen;let activeBtn=null;filterButtons.forEach(b=>{const on=b.dataset.workBrand===activeWorkBrand;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on));if(on)activeBtn=b;});if(workFilterLiquid&&activeBtn)workFilterLiquid.setActive(activeBtn,{animate:true});const filtered=activeWorkBrand==='all'?projects:projects.filter(p=>p.coverTitle===activeWorkBrand);workGrid.innerHTML=filtered.map(workCard).join('');workGrid.classList.remove('is-switching');void workGrid.offsetWidth;workGrid.classList.add('is-switching');}));}document.querySelectorAll('[data-case-target]').forEach(button=>button.addEventListener('click',()=>{suppressNavToggleUntil=performance.now()+1100;const prev=main.querySelector('[data-case-target].active');if(prev&&prev!==button){prev.classList.remove('active');prev.removeAttribute('aria-current');}button.classList.add('active');button.setAttribute('aria-current','location');keepChapterTabVisible(button);document.getElementById('case-'+button.dataset.caseTarget)?.scrollIntoView({block:'start'})}));document.querySelectorAll('.line-art').forEach(card=>{card.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=card.getBoundingClientRect();card.style.setProperty('--move-x',((e.clientX-r.left)/r.width-.5)*12+'px');card.style.setProperty('--move-y',((e.clientY-r.top)/r.height-.5)*10+'px')});card.addEventListener('pointerleave',()=>{card.style.setProperty('--move-x','0px');card.style.setProperty('--move-y','0px')})});let scrollWork=document.querySelector('[data-scroll-work]');if(scrollWork)scrollWork.addEventListener('click',e=>{e.preventDefault();document.querySelector('#selected-work').scrollIntoView({behavior:'smooth'})});let copy=document.querySelector('#copy-email');if(copy)copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(EMAIL);copy.innerHTML='Copied ✓';setTimeout(()=>copy.innerHTML='Copy <span>▢</span>',2000)}catch{copy.textContent=EMAIL}});let form=document.querySelector('#contact-form');if(form)form.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form);const subject=encodeURIComponent(`Portfolio inquiry from ${d.get('name')}`);const body=encodeURIComponent(`${d.get('message')}\n\nFrom: ${d.get('name')} (${d.get('email')})`);location.href=`mailto:${EMAIL}?subject=${subject}&body=${body}`;form.querySelector('.form-status').textContent='Your email app will open with your message ready to send.'})}
 const THEME_KEY='fran-theme-session';try{localStorage.removeItem('fran-theme')}catch(e){}const toggle=document.querySelector('.theme-toggle');function setTheme(dark,persist=true){document.body.classList.toggle('dark',dark);toggle.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');if(persist){try{sessionStorage.setItem(THEME_KEY,dark?'dark':'light')}catch(e){}}window.dispatchEvent(new Event('portfolio-theme-change'))}let savedTheme=null;try{savedTheme=sessionStorage.getItem(THEME_KEY)}catch(e){}setTheme(savedTheme!=='light',false);toggle.addEventListener('click',()=>setTheme(!document.body.classList.contains('dark'),true));const langToggle=document.querySelector('.lang-toggle');function syncLangToggle(){if(!langToggle)return;langToggle.textContent=L('EN','中');langToggle.setAttribute('aria-label',L('Switch to English','切换到中文'));langToggle.setAttribute('lang',L('en','zh-CN'));}syncLangToggle();if(langToggle)langToggle.addEventListener('click',()=>{currentLang=currentLang==='en'?'zh':'en';try{localStorage.setItem(LANG_KEY,currentLang)}catch(e){}applyLangAttr();syncLangToggle();render({keepPosition:true});});window.addEventListener('scroll',()=>{syncHeaderCompact();syncCaseHeaderOnScroll();updateReading()},{passive:true});window.addEventListener('hashchange',render);document.querySelector('#back-top').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 
 function keepChapterTabVisible(button) {
@@ -465,9 +523,21 @@ avatar.addEventListener('click', () => {
 
 const navLinks = document.querySelector('.nav-links');
 const navIndicator = navLinks.querySelector('.nav-indicator');
+const navLiquid = typeof attachLiquidTabs === 'function'
+  ? attachLiquidTabs(navLinks, { itemSelector: '[data-route]', drawSlots: false, activeClass: 'active' })
+  : null;
 let lastActiveRoute = null;
+let navInitialized = false;
 function updateNavIndicator({ routeChange = false } = {}) {
   const active = navLinks.querySelector('[data-route].active');
+  if (navLiquid) {
+    const route = active ? active.dataset.route : null;
+    const shouldAnimate = navInitialized && routeChange && lastActiveRoute !== route;
+    navLiquid.setActive(active || -1, { animate: shouldAnimate });
+    lastActiveRoute = route;
+    navInitialized = true;
+    return;
+  }
   if (!active) {
     navIndicator.style.opacity = '0';
     lastActiveRoute = null;
