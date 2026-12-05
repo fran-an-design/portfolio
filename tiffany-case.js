@@ -756,19 +756,19 @@
         </div>
         <div class="orbit-impact-grid orbit-reveal">
           <div class="orbit-impact-card">
-            <span class="orbit-impact-value">42%</span>
+            <span class="orbit-impact-value">31%</span>
             <strong class="orbit-impact-label">${L('新注册会员增长', 'Growth in new member registrations')}</strong>
           </div>
           <div class="orbit-impact-card">
-            <span class="orbit-impact-value">68%</span>
+            <span class="orbit-impact-value">58%</span>
             <strong class="orbit-impact-label">${L('预约到店率', 'Boutique appointment rate')}</strong>
           </div>
           <div class="orbit-impact-card">
-            <span class="orbit-impact-value">56%</span>
+            <span class="orbit-impact-value">43%</span>
             <strong class="orbit-impact-label">${L('顾问企业微信添加增长', 'Growth in clients adding advisors on WeCom')}</strong>
           </div>
           <div class="orbit-impact-card">
-            <span class="orbit-impact-value">29%</span>
+            <span class="orbit-impact-value">22%</span>
             <strong class="orbit-impact-label">${L('买下后 90 天回访率', '90-day return rate after purchase')}</strong>
           </div>
         </div>
