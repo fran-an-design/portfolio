@@ -4306,3 +4306,235 @@ body.dark .work-tag {
   }
 }
 
+/* ==========================================================================
+   Arc'teryx Member Centre — Lite Case Study (.case-arc)
+   ========================================================================== */
+.case-arc {
+  --case-tiffany: #9d7d4f;
+  --case-tiffany-text: #8a6c40;
+  --case-tiffany-num: #8a6c40;
+  --case-gap-chapter: 136px;
+}
+body.dark .case-arc {
+  --case-tiffany: #c8ad82;
+  --case-tiffany-text: #d2ba92;
+  --case-tiffany-num: #d2ba92;
+}
+body:has(.case-arc) .reading-progress span {
+  background: #9d7d4f;
+}
+body.dark:has(.case-arc) .reading-progress span {
+  background: #c8ad82;
+}
+
+/* Cover triptych */
+.case-arc .arc-cover {
+  margin: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #101215;
+}
+.case-arc .arc-cover-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Lite SOP 3-part summary (Problems / Solution / Results) */
+.case-arc .arc-tldr {
+  margin: 56px 0 0;
+  padding: 36px 0 44px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 44px;
+}
+.case-arc .arc-tldr-item {
+  min-width: 0;
+}
+.case-arc .arc-tldr-label {
+  margin: 0 0 12px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--case-tiffany-text);
+  letter-spacing: 0.01em;
+}
+.case-arc .arc-tldr-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--case-ink);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.case-arc .arc-tldr-text b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* 5-tab -> 4-tab architecture comparison table (native HTML/CSS, light & dark) */
+.case-arc .arc-arch {
+  margin: var(--case-gap-media) 0 0;
+  padding: 28px 0 0;
+  border-top: 1px solid var(--case-rule-strong);
+}
+.case-arc .arc-arch-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 24px;
+  margin-bottom: 24px;
+}
+.case-arc .arc-arch-head .orbit-diagram-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+.case-arc .arc-arch-source {
+  margin: 0;
+  font-size: 13px;
+  color: var(--case-quiet);
+}
+.case-arc .arc-arch-table {
+  width: 100%;
+  border-top: 1px solid var(--line);
+}
+.case-arc .arc-arch-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.25fr) minmax(0, 0.85fr);
+  gap: 16px 28px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+.case-arc .arc-arch-row.is-header {
+  padding: 12px 0;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--case-quiet);
+}
+.case-arc .arc-arch-cell {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--case-quiet);
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+.case-arc .arc-arch-idx {
+  flex: none;
+  font-size: 12px;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--case-tiffany-num);
+  font-weight: 600;
+}
+.case-arc .arc-arch-cell.is-now {
+  color: var(--text);
+  font-weight: 500;
+}
+.case-arc .arc-arch-cell.is-delta {
+  color: var(--case-tiffany-text);
+  font-size: 13.5px;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Plate framing */
+.case-arc .arc-plate-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.case-arc .arc-plate.is-compact {
+  max-width: 780px;
+}
+
+/* Tight screenshot-anchored bullet points (<=20 chars each) */
+.case-arc .arc-points {
+  margin: 32px 0 0;
+  padding: 20px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 32px;
+  max-width: 820px;
+}
+.case-arc .arc-points li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--case-ink);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.case-arc .arc-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.68em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--case-tiffany);
+}
+
+/* 3-column structural comparison metrics */
+.case-arc .arc-metrics-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.case-arc .arc-metrics-grid .orbit-impact-value {
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+
+/* Mobile & Tablet responsive */
+@media (max-width: 960px) {
+  .case-arc .arc-tldr,
+  .case-arc .arc-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .case-arc {
+    --case-gap-chapter: 88px;
+  }
+  .case-arc .arc-tldr {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    margin-top: 36px;
+    padding: 28px 0 32px;
+  }
+  .case-arc .arc-points,
+  .case-arc .arc-metrics-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  /* Turn architecture table into stacked row cards on mobile (SOP 11.5) */
+  .case-arc .arc-arch-row.is-header {
+    display: none;
+  }
+  .case-arc .arc-arch-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 16px 0;
+  }
+  .case-arc .arc-arch-cell {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .case-arc .arc-arch-cell::before {
+    content: attr(data-col);
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--case-quiet);
+  }
+  .case-arc .arc-arch-idx {
+    display: none;
+  }
+}
+

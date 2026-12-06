@@ -1,0 +1,54 @@
+{
+  "screen-upgrade": [
+    375,
+    812
+  ],
+  "screen-climb-hint": [
+    375,
+    812
+  ],
+  "screen-academy": [
+    375,
+    3414
+  ],
+  "screen-rebird": [
+    375,
+    3272
+  ],
+  "screen-recare": [
+    375,
+    812
+  ],
+  "screen-profile-beta": [
+    375,
+    1348
+  ],
+  "screen-profile-staff": [
+    375,
+    1786
+  ],
+  "screen-home-flow": [
+    375,
+    2892
+  ],
+  "plate-climb-tiers": [
+    1620,
+    812
+  ],
+  "plate-cards-matrix": [
+    1280,
+    1690
+  ],
+  "plate-pitch-pano": [
+    1448,
+    760
+  ],
+  "plate-pitch-strip": [
+    2200,
+    630
+  ],
+  "cover-triptych": [
+    2400,
+    1130
+  ]
+}

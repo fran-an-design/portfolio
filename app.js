@@ -93,7 +93,8 @@ const projects = [
     role: 'UI Design Lead',
     year: '2024',
     body: 'Rebuilding the Arc’teryx member Mini Program from a course-centric app into a four-tab member centre.',
-    coverPhoto: true
+    coverPhoto: true,
+    layout: 'arcteryx'
   },
   {
     slug: 'field',
@@ -285,6 +286,7 @@ const sectionHTML=(c,i,p)=>{
 };
 const detail=(p)=>{
   if(p.layout==='tiffany'&&typeof renderTiffanyCase==='function')return renderTiffanyCase(p);
+  if(p.layout==='arcteryx'&&typeof renderArcteryxCase==='function')return renderArcteryxCase(p);
   const pageChapters=chapters;
   const groups=[...new Set(pageChapters.map(c=>c.group))];
   const readLabel=p.readLabel||'8 min · Demo case study';
@@ -598,6 +600,7 @@ function updateReading() {
     genericSidebar.classList.toggle('is-stuck', genericSidebar.getBoundingClientRect().top <= stuckTop + 2);
   }
   if (typeof updateTiffanyCaseChrome === 'function') updateTiffanyCaseChrome();
+  if (typeof updateArcteryxCaseChrome === 'function') updateArcteryxCaseChrome();
   if (active === previous) return;
 
   previous?.classList.remove('active');
