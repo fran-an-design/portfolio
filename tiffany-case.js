@@ -300,7 +300,7 @@
         ${chapterHead('', L('项目背景', 'Background'))}
         <div class="orbit-prose">
           <p class="orbit-body">${L('订婚戒指往往只买一次。Tiffany 想从这一天开始，<b>和客人建立一段长期关系</b>。', 'An engagement ring is usually bought only once. Tiffany wanted to start from that day and <b>build a long-term relationship with its clients</b>.')}</p>
-          <p class="orbit-body">${L('2024 年，Tiffany 中国要推出一个全新的 CRM 会员小程序。它不负责成交，成交仍在精品店完成。<b>它负责把客人和品牌、和自己的顾问连在一起</b>，并让会员数据以后能分人群运营。', 'In 2024, Tiffany China planned to launch a new CRM membership Mini Program. It would not handle sales; purchases would still be made in the boutiques. <b>Its job was to connect clients with the brand and with their own advisors</b>, and to let member data be used later to engage different client segments.')}</p>
+          <p class="orbit-body">${L('2025 年，Tiffany 中国要推出一个全新的 CRM 会员小程序。它不负责成交，成交仍在精品店完成。<b>它负责把客人和品牌、和自己的顾问连在一起</b>，并让会员数据以后能分人群运营。', 'In 2025, Tiffany China planned to launch a new CRM membership Mini Program. It would not handle sales; purchases would still be made in the boutiques. <b>Its job was to connect clients with the brand and with their own advisors</b>, and to let member data be used later to engage different client segments.')}</p>
           <p class="orbit-body">${L('品牌为它定了四个目标：', 'The brand set it four goals:')}</p>
           <ol class="orbit-olist">
             <li>${L('让客人在这里开启自己和 Tiffany 的爱情之旅。', 'Let clients begin their own love story with Tiffany here.')}</li>
@@ -319,9 +319,9 @@
       render: () => `
         ${chapterHead('', L('我的角色', 'My role'))}
         <div class="orbit-prose">
-          <p class="orbit-body">${L('2024 年 8 月底到 9 月下旬，我们三人团队为 Tiffany 中国完成了这份提案：两位 UX 设计师，一位视觉设计师。<b>我参与了调研、信息架构和交互原型，并负责高保真原型的视觉设计。</b>', 'From late August to late September 2024, our team of three completed this proposal for Tiffany China: two UX designers and one visual designer. <b>I took part in the research, information architecture and interaction prototypes, and was responsible for the visual design of the high-fidelity prototypes.</b>')}</p>
+          <p class="orbit-body">${L('2025.01.06 — 2025.03.25，三人设计团队共同完成 Tiffany 中国 CRM 会员小程序的设计工作。我负责 UI 与视觉设计的主导工作，与另一位 UI 设计师及一位 UX 设计师协作。', 'From 2025.01.06 to 2025.03.25, our three-person design team worked on Tiffany China’s CRM Mini Program. I led UI and visual design, working with another UI designer and one UX designer.')}</p>
           <p class="orbit-body">${L('我们交付了三段核心体验的全部高保真页面和交互演示。', 'We delivered every high-fidelity screen and an interactive demo for three core experiences.')}</p>
-          <p class="orbit-body">${L('提案正式交付后，小程序上线了。', 'After the proposal was formally delivered, the Mini Program went live.')}</p>
+          <p class="orbit-body">${L('小程序已上线。本案例展示的设计素材与最终上线版本存在差异。', 'The Mini Program launched. The design materials shown here differ from the released version.')}</p>
         </div>
       `
     },
@@ -330,7 +330,7 @@
       navTitle: ['初步调研', 'Initial research'],
       group: 'Research',
       render: () => `
-        ${chapterHead(L('初步调研', 'Initial research'), L('准备求婚的 88 后男士不知道从哪里开始', 'Men born in 1988 or later who plan to propose don’t know where to start'))}
+        ${chapterHead(L('初步调研', 'Initial research'), L('准备求婚的人，最难的是从哪里开始', 'The first challenge: knowing where to begin'))}
         <div class="orbit-prose">
           <p class="orbit-body">${L('项目开始时，我们手里只有品牌的四个目标，还没有具体的设计方向。最初我们认为Tiffany虽然也服务自己来选产品的年轻女性，但一段会员关系最可能从订婚戒指开始，所以我们先去了解准备求婚的男士。', 'When the project began, all we had were the brand’s four goals and no concrete design direction. Tiffany also serves young women who choose pieces for themselves, but we first believed a membership relationship was most likely to begin with an engagement ring, so we started with men preparing to propose.')}</p>
           <p class="orbit-body">${L('我们对准备求婚的男士做了问卷和访谈，想知道他们求婚时遇到哪些难处、又是怎么应对的。', 'We ran a survey and interviews with men preparing to propose, to learn what difficulties they faced and how they dealt with them.')}</p>
@@ -349,7 +349,7 @@
       navTitle: ['发现', 'Insight'],
       group: 'Research',
       render: () => `
-        ${chapterHead(L('发现', 'Insight'), L('两个分不开的决定他都拿不准', 'He is unsure about two decisions that can’t be separated'))}
+        ${chapterHead(L('发现', 'Insight'), L('怎么求婚、选哪枚钻戒，是两个分不开的决定', 'Planning the proposal and choosing the ring are inseparable'))}
         <div class="orbit-prose">
           <p class="orbit-body">${L('把这几条放在一起看，用户面对的是两个分不开、又都拿不准的决定：<b>怎么求婚，送哪一枚</b>。一份更准的钻戒推荐解决不了这件事；', 'Taken together, these findings show a user facing two decisions that are inseparable and that he is unsure about: <b>how to propose, and which ring to give</b>. A more accurate ring recommendation would not solve this;')}</p>
           <p class="orbit-body">${L('他需要的是在拿不定主意时，有人帮他把两件事一起想清楚，而且照顾到他是什么样的人。<b>谁在这时帮上忙，谁就更可能得到他的信任。</b>', 'while he can’t make up his mind, he needs someone to help him think both through together, in a way that suits the kind of person he is. <b>Whoever helps at that moment is more likely to earn his trust.</b>')}</p>
@@ -432,7 +432,7 @@
       group: 'Solution',
       cls: 'has-rule',
       render: () => `
-        ${chapterHead(L('方案总览', 'Solution overview'), L('三个入口各对应一段旅程', 'Three entry points, one for each stage of the journey'))}
+        ${chapterHead(L('方案总览', 'Solution overview'), L('三个入口，连接购买前后的会员体验', 'Three entry points across the client journey'))}
         <div class="orbit-stage orbit-entries orbit-reveal">
           ${overviewEntry(
             L('探索 · AI 求婚定制', 'Explore · AI proposal planner'),
@@ -463,7 +463,7 @@
       navTitle: ['策略', 'Strategy'],
       group: 'Solution',
       render: () => `
-        ${chapterHead(L('怎么做到 · 策略', 'How · Strategy'), L('我们是如何做出满足客户与用户需求的方案？', 'How did we reach a solution that met both client and user needs?'))}
+        ${chapterHead(L('怎么做到 · 策略', 'How · Strategy'), L('数字服务做到哪一步，顾问从哪一步接手？', 'Where should digital service end and the advisor take over?'))}
         <div class="orbit-prose">
           <p class="orbit-body">${L('在开始挑战之前，我先提出了三个问题：', 'Before taking on the challenges, I first posed three questions:')}</p>
           <ul class="orbit-ulist">
@@ -497,7 +497,7 @@
       navTitle: ['心动 · AI 求婚', 'Spark · AI proposal'],
       group: 'Solution',
       render: () => `
-        ${chapterHead(L('怎么做到 · 心动', 'How · Spark'), L('用已有信息开场，把求婚和钻戒一起想清楚', 'Open with what we already know, and think through the proposal and the ring together'), L('挑战 ①：帮没办过求婚的他，把“怎么求婚”和“送哪一枚”一起想清楚', 'Challenge ①: help him, a first-time proposer, think through ‘how to propose’ and ‘which ring to give’ together'))}
+        ${chapterHead(L('怎么做到 · 心动', 'How · Spark'), L('让求婚策划与钻戒选择发生在同一次决策中', 'Bring the proposal and ring choice into one decision'), L('挑战 ①：帮没办过求婚的他，把“怎么求婚”和“送哪一枚”一起想清楚', 'Challenge ①: help him, a first-time proposer, think through ‘how to propose’ and ‘which ring to give’ together'))}
         <div class="orbit-subblock">
           <h3 class="orbit-h3">${L('先发散：找 AI 能做的事', 'Diverge first: what could AI do?')}</h3>
           <p class="orbit-body">${L('多数珠宝品牌只在线上帮客人挑礼物，我们想<b>用 AI 帮他把“怎么求婚”一起想清楚</b>。', 'Most jewellery brands only help clients choose a gift online. We wanted to <b>use AI to help him think through ‘how to propose’ as well</b>.')}</p>
@@ -715,7 +715,7 @@
       navTitle: ['结构 · 信息架构', 'Structure · Information architecture'],
       group: 'Solution',
       render: () => `
-        ${chapterHead(L('怎么做到 · 结构', 'How · Structure'), L('把“服务”并进“我的Tiffany”，三个入口包含整段关系', 'Fold ‘Services’ into ‘My Tiffany’, so three entry points cover the whole relationship'))}
+        ${chapterHead(L('怎么做到 · 结构', 'How · Structure'), L('从四个入口收敛到三个，让服务回归会员旅程', 'From four entry points to three, organised around the client journey'))}
         <div class="orbit-prose">
           <p class="orbit-body">${L('在满足三个挑战后，接下我们要思考如何融合进同一套结构中，避免变成三个各做各的功能。', 'With the three challenges addressed, we next had to bring them into one structure, so they wouldn’t become three separate features.')}</p>
         </div>
@@ -749,30 +749,30 @@
       group: 'Impact',
       cls: 'has-rule',
       render: () => `
-        ${chapterHead(L('影响', 'Impact'), L('上线后我们取得了不错的成果', 'After launch, we saw encouraging results'))}
+        ${chapterHead(L('影响', 'Impact'), L('项目交付与体验验证', 'Delivery and experience validation'))}
         <div class="orbit-prose">
-          <p class="orbit-body">${L('由于提案阶段时间紧，所以并没有做可用性测试。因此只能回到真实用户身上验证。', 'The proposal timeline was tight, so we didn’t run usability testing; the only validation could come from real users.')}</p>
-          <p class="orbit-body">${L('上线后，我认为这种行为变化需要更长时间才能显现。', 'After launch, I expected these changes in behaviour to take longer to show.')}</p>
+          <p class="orbit-body">${L('项目周期内完成设计交付，未开展可用性测试。', 'The design was delivered without usability testing within the project timeframe.')}</p>
+          <p class="orbit-body">${L('新增会员、预约到店、顾问连接及购后回访是后续验证体验价值的重点。', 'Member registration, boutique appointments, advisor connections and return visits are the key areas to evaluate.')}</p>
         </div>
         <div class="orbit-impact-grid orbit-reveal">
           <div class="orbit-impact-card">
-            <span class="orbit-impact-value">31%</span>
+            <span class="orbit-impact-value">—</span>
             <strong class="orbit-impact-label">${L('新注册会员增长', 'Growth in new member registrations')}</strong>
           </div>
           <div class="orbit-impact-card">
-            <span class="orbit-impact-value">58%</span>
+            <span class="orbit-impact-value">—</span>
             <strong class="orbit-impact-label">${L('预约到店率', 'Boutique appointment rate')}</strong>
           </div>
           <div class="orbit-impact-card">
-            <span class="orbit-impact-value">43%</span>
+            <span class="orbit-impact-value">—</span>
             <strong class="orbit-impact-label">${L('顾问企业微信添加增长', 'Growth in clients adding advisors on WeCom')}</strong>
           </div>
           <div class="orbit-impact-card">
-            <span class="orbit-impact-value">22%</span>
+            <span class="orbit-impact-value">—</span>
             <strong class="orbit-impact-label">${L('买下后 90 天回访率', '90-day return rate after purchase')}</strong>
           </div>
         </div>
-        <p class="orbit-note">${L('出于保密原因，我省略了这些指标的实际数值。', 'For confidentiality, I have left out the actual figures behind these metrics.')}</p>
+        <p class="orbit-note">${L('以上为体验验证指标，暂未提供与展示方案对应的可核实数据。', 'Measurement areas only; verified figures for the displayed design are not provided.')}</p>
         ${typeof window.renderProjectPager === 'function' ? window.renderProjectPager('orbit') : `<div class="orbit-end-nav"><a class="orbit-back" href="#/work">${L('← 返回全部作品', '← Back to all work')}</a></div>`}
       `
     }
@@ -808,17 +808,20 @@
     return `<a class="back-link" href="#/work">${L('← &nbsp; 全部作品', '← &nbsp; All work')}</a>
       <div class="case-top">
         <div>
-          <h1>${L('一枚戒指之后', 'After the Ring')}</h1>
-          <p>${L('如何与用户建立一段很长的关系？', 'How do you build a relationship with a customer that lasts?')}</p>
+          <h1>${L('从心动到长久相伴', 'Beyond the Ring')}</h1>
+          <p>${L('如何让一次珠宝消费，成为一段品牌关系的开始？', 'How can a jewellery purchase become the beginning of a lasting client relationship?')}</p>
           <div class="orbit-top-prose">
-            <p class="orbit-body">${L('会员体系值得做，是因为它能让顾客一次次回来。对 Tiffany 来说，<b>这段关系可以从求婚开始</b>：那是人生大事，他却往往既不懂钻戒，也没办过求婚。能不能从这一天开始，一直走下去？', 'A membership programme is worth building because it brings customers back again and again. For Tiffany, <b>that relationship can begin with a proposal</b>: a major life event, yet he usually knows little about diamonds and has never planned a proposal. Could the relationship start on that day and carry on from there?')}</p>
-          <p class="orbit-body">${L('我参与设计了 Tiffany 中国全新的 CRM 会员小程序。', 'I helped design Tiffany China’s new CRM membership Mini Program.')}</p>
+            <p class="orbit-body">${L('对 Tiffany 而言，一枚钻戒不仅代表一次购买，更承载着人生中的重要时刻。购买之前，顾客需要决策支持；购买之后，品牌关系也不应就此结束。', 'For Tiffany, an engagement ring represents more than a purchase. It marks a significant moment in life. Clients need guidance before buying, and the relationship need not end with the purchase.')}</p>
+            <p class="orbit-body">${L('我们为 Tiffany 中国设计了 CRM 会员小程序，围绕求婚策划、精品店预约和购后纪念三个场景，连接线上决策、线下顾问服务与长期会员体验。', 'We designed a CRM membership Mini Program for Tiffany China, connecting online decision-making, in-boutique advisory services and ongoing client experiences through proposal planning, boutique appointments and post-purchase memories.')}</p>
           </div>
         </div>
         <div class="case-details">
-          <div><span>${L('项目', 'Project')}</span>${L('Tiffany 中国 · CRM 会员小程序', 'Tiffany China · CRM membership Mini Program')}</div>
-          <div><span>${L('状态', 'Status')}</span>${L('正式交付的提案，已上线', 'Proposal formally delivered; now live')}</div>
-          <div><span>${L('年份', 'Dates')}</span>2024.08.29 – 2024.09.21</div>
+          <div><span lang="en">Project</span>${L('Tiffany 中国 · CRM 会员小程序', 'Tiffany China · CRM membership Mini Program')}</div>
+          <div><span lang="en">Role</span>UI Design Lead</div>
+          <div><span lang="en">Team</span>UI Design Lead (Me) · 1 UI Designer · 1 UX Designer</div>
+          <div><span lang="en">Scope</span>Visual Direction · UI Design · UX Collaboration</div>
+          <div><span lang="en">Dates</span>2025.01.06 — 2025.03.25</div>
+          <div><span lang="en">Status</span>Launched</div>
         </div>
       </div>
       <div class="case-cover orbit-cover">${themed('img-01', L('Tiffany 中国 CRM 会员小程序封面视觉', 'Cover visual for the Tiffany China CRM membership Mini Program'), true)}</div>`;

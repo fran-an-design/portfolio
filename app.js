@@ -65,13 +65,14 @@ const projects = [
     workScrim: true,
     client: 'Tiffany',
     category: ['CRM 会员小程序', 'CRM membership Mini Program'],
-    tags: ['UX DESIGN', 'UI DESIGN', 'CRM'],
-    homeTitle: ['CRM小程序-一枚戒指之后', 'CRM Mini Program — After the Ring'],
-    title: ['一枚戒指之后', 'After the Ring'],
-    description: ['如何与用户建立一段很长的关系？', 'How do you build a relationship with a customer that lasts?'],
+    tags: ['UX', 'UI', 'CRM'],
+    skills: ['UI', 'UX'],
+    homeTitle: ['从求婚开始的会员体验', 'A CRM Experience That Begins with a Proposal'],
+    title: ['从心动到长久相伴', 'Beyond the Ring'],
+    description: ['以求婚策划、精品店预约与购后纪念，连接珠宝消费前后的品牌服务。', 'Connecting proposal planning, boutique appointments and post-purchase memories.'],
     image: 'assets/home-tiffany.webp',
     role: '',
-    year: '2024',
+    year: '2025',
     body: '',
     coverPhoto: true,
     layout: 'tiffany'
@@ -83,14 +84,15 @@ const projects = [
     workCover: 'assets/work-arcteryx.webp',
     client: "ARC'TERYX",
     category: ['CRM 会员小程序', 'CRM membership Mini Program'],
-    tags: ['UX DESIGN', 'UI DESIGN', 'CRM'],
-    homeTitle: ['CRM 会员小程序重塑', 'CRM Membership Mini Program'],
-    title: ['CRM 会员小程序重塑', 'CRM Membership Mini Program'],
-    description: ['让户外社群与 ReBIRD 服务回到日常入口', 'Bringing outdoor community and ReBIRD care into everyday reach'],
+    tags: ['UI', 'SYSTEM', 'MINI PROGRAM'],
+    skills: ['UI'],
+    homeTitle: ['CRM小程序-始祖鸟会员中心重塑', 'CRM Mini Program — Arc’teryx Member Centre'],
+    title: ['一个叫“山地课堂”的小程序装不下会员的全部', 'When a single-course Mini Program outgrows its members'],
+    description: ['把中心从一门户外课换成会员本人，五个标签收拢成四个', 'Moving the centre from a single course to the member across four tabs'],
     image: 'assets/home-arcteryx.webp',
-    role: 'UI Design Lead, Visual system',
+    role: 'UI Design Lead',
     year: '2024',
-    body: 'Reimagining the member experience around mountain rituals, ReBIRD care services and community touchpoints.',
+    body: 'Rebuilding the Arc’teryx member Mini Program from a course-centric app into a four-tab member centre.',
     coverPhoto: true
   },
   {
@@ -100,7 +102,8 @@ const projects = [
     workCover: 'assets/work-salomon.webp',
     client: 'SALOMON',
     category: ['Campaign H5 · 创意视觉', 'Campaign H5 · Visual design'],
-    tags: ['ART DIRECTION', 'UI DESIGN', 'CAMPAIGN H5'],
+    tags: ['VISUAL', 'H5', 'SOCIAL'],
+    skills: ['H5', 'Visual'],
     homeTitle: ['户外越野 Campaign H5', 'Trail Running Campaign H5'],
     title: ['户外越野 Campaign H5', 'Trail Running Campaign H5'],
     description: ['把山野速度感转译为移动端互动体验', 'Translating trail performance into an interactive mobile campaign'],
@@ -117,7 +120,8 @@ const projects = [
     workCover: 'assets/work-nike.webp',
     client: 'NIKE',
     category: ['Social &amp; Campaign · 数字体验', 'Social &amp; Campaign · Digital experience'],
-    tags: ['VISUAL DESIGN', 'UI DESIGN', 'CAMPAIGN'],
+    tags: ['ART DIRECTION', 'VISUAL', 'H5'],
+    skills: ['H5', 'Visual'],
     homeTitle: ['新品发售创意数字体验', 'Product Launch Digital Campaign'],
     title: ['新品发售创意数字体验', 'Product Launch Digital Campaign'],
     description: ['串联 App、Web 与小程序的整合视觉企划', 'Cohesive visual storytelling across App, Web and Mini Program'],
@@ -128,11 +132,17 @@ const projects = [
     coverPhoto: true
   }
 ];
+const HOME_SECONDARY_SLUGS = ['arcteryx', 'nike', 'field'];
+const WORK_SKILLS = ['all', 'UI', 'UX', 'H5', 'Visual'];
 const main=document.querySelector('#main');
 // Previous / next project links shown at the end of every project page (labels stay English, like the rest of the UI).
 function renderProjectPager(slug){const i=projects.findIndex(p=>p.slug===slug);if(i<0)return'';const n=projects.length;const prev=projects[(i-1+n)%n],next=projects[(i+1)%n];const name=p=>p.coverTitle||p.client;return `<nav class="project-pager" aria-label="More projects"><a class="pager-link is-prev" href="#/work/${prev.slug}" aria-label="Previous project: ${name(prev)}"><span class="pager-arrow" aria-hidden="true">←</span>${name(prev)}</a><a class="pager-link is-next" href="#/work/${next.slug}" aria-label="Next project: ${name(next)}">${name(next)}<span class="pager-arrow" aria-hidden="true">→</span></a></nav>`;}
 window.renderProjectPager=renderProjectPager;
 const featured=(p)=>`<a class="featured-card" href="#/work/${p.slug}">${p.coverPhoto?`<div class="project-image"><img src="${p.image}" alt="${p.client} project visual"></div>`:`<div class="project-image line-art" data-art="${p.slug}"><img src="${p.image}" alt="${p.client} project visual"><canvas class="art-canvas" aria-hidden="true"></canvas></div>`}<div class="featured-copy"><div class="project-meta">${p.client} <i></i> ${tr(p.category)}</div><h3>${tr(p.title)}</h3><p>${tr(p.description)}</p><span class="text-link">Read the case study <span>→</span></span></div></a>`;
+const projectTagsHTML = (project) => `
+      <div class="work-card-tags" aria-label="${L('设计领域', 'Disciplines')}">
+        ${(project.tags || []).map((tag) => `<span class="work-tag">${tag}</span>`).join('')}
+      </div>`;
 const homeCard = (project) => `
   <a class="home-card" href="#/work/${project.slug}">
     <div class="home-card-media">
@@ -142,12 +152,13 @@ const homeCard = (project) => `
       <p class="home-card-brand">${project.coverTitle}</p>
       <div class="home-card-titles">
         <h3 class="home-card-title">${tr(project.homeTitle || project.title)}</h3>
-        <p class="home-card-desc">${tr(project.description)}</p>
+        <p class="home-card-desc">${tr(project.description)}</p>${projectTagsHTML(project)}
       </div>
     </div>
   </a>`;
 const home = () => {
   const hero = projects[0];
+  const secondary = HOME_SECONDARY_SLUGS.map((slug) => projects.find((p) => p.slug === slug)).filter(Boolean);
   return `<section class="home-hero">
     <div class="home-hero-inner">
       <div class="home-hero-left">
@@ -175,7 +186,7 @@ const home = () => {
           <p class="home-feature-brand">${hero.coverTitle}</p>
           <div class="home-feature-titles">
             <h2 class="home-feature-title" id="home-feature-title">${tr(hero.homeTitle || hero.title)}</h2>
-            <p class="home-feature-desc">${tr(hero.description)}</p>
+            <p class="home-feature-desc">${tr(hero.description)}</p>${projectTagsHTML(hero)}
           </div>
         </div>
         <span class="home-pill home-pill-on-media">View project</span>
@@ -183,14 +194,23 @@ const home = () => {
     </a>
   </section>
   <section class="home-grid-section" aria-label="${L('更多作品', 'More selected works')}">
-    <div class="home-grid">${projects.slice(1, 4).map(homeCard).join('')}</div>
+    <div class="home-grid">${secondary.map(homeCard).join('')}</div>
     <div class="home-more-wrap">
       <a class="home-pill" href="#/work">View more projects</a>
     </div>
   </section>`;
 };
 let activeWorkBrand = 'all';
+let activeWorkSkill = 'all';
 const workBrands = () => [...new Set(projects.map((p) => p.coverTitle))];
+const filteredWorkProjects = () => projects.filter((p) => {
+  const brandMatch = activeWorkBrand === 'all' || p.coverTitle === activeWorkBrand;
+  const skillMatch = activeWorkSkill === 'all' || (p.skills || []).includes(activeWorkSkill);
+  return brandMatch && skillMatch;
+});
+const workGridContent = (list) => list.length
+  ? list.map(workCard).join('')
+  : `<p class="work-empty" role="status">${L('没有符合当前筛选条件的项目，请切换筛选。', 'No matching projects. Try another filter.')}</p>`;
 const workCard = (project) => `
   <a class="work-card" href="#/work/${project.slug}" data-brand="${project.coverTitle}">
     <div class="work-card-media"${project.workScrim ? ' data-scrim="true"' : ''}>
@@ -203,38 +223,34 @@ const workCard = (project) => `
           <h3 class="work-card-title">${tr(project.homeTitle || project.title)}</h3>
           <p class="work-card-desc">${tr(project.description)}</p>
         </div>
-      </div>
-      <div class="work-card-tags" aria-label="${L('设计领域', 'Disciplines')}">
-        ${(project.tags || []).map((tag) => `<span class="work-tag">${tag}</span>`).join('')}
-      </div>
+      </div>${projectTagsHTML(project)}
     </div>
   </a>`;
 const work = () => {
   const brands = workBrands();
   if (activeWorkBrand !== 'all' && !brands.includes(activeWorkBrand)) activeWorkBrand = 'all';
-  const filtered = activeWorkBrand === 'all' ? projects : projects.filter((p) => p.coverTitle === activeWorkBrand);
-  const joiner = L('、', ', ');
+  if (!WORK_SKILLS.includes(activeWorkSkill)) activeWorkSkill = 'all';
+  const filtered = filteredWorkProjects();
   return `<div class="work-page">
-    <section class="work-intro" aria-label="${L('个人简介与服务品牌', 'Introduction and selected clients')}">
-      <p class="work-intro-line">${L('我有 8 年 UI 与视觉设计经验，服务过运动/高奢/珠宝及腕表等领域的国际品牌，有 3 年团队管理经验', '8 years in UI &amp; visual design across sportswear, luxury, jewellery and watch brands, with 3 years leading design teams.')}</p>
-      <p class="work-intro-line is-sub">${L('专注于品牌数字体验与创意视觉设计，以品牌理念为出发点，将视觉创意融入数字产品，为国际品牌打造具有独特视觉语言的移动端体验、品牌小程序及 Campaign H5', 'Focused on brand digital experiences and creative visual direction — translating brand identity into mobile interfaces, Mini Programs and Campaign H5.')}</p>
-      <div class="work-intro-clients">
-        <p class="work-intro-clients-label">Selected clients</p>
-        <p class="work-intro-clients-list">${CLIENTS.slice(0, 6).map((c) => `<span>${c}</span>`).join(joiner)}${joiner}<br class="work-clients-break">${CLIENTS.slice(6).map((c) => `<span>${c}</span>`).join(joiner)}...</p>
-      </div>
-    </section>
     <section class="work-catalog" aria-labelledby="work-heading">
-      <h1 class="work-heading" id="work-heading">Selected work</h1>
-      <div class="work-filter">
-        <p class="work-filter-label" id="work-filter-label">${L('按品牌筛选', 'Filter by brand')}</p>
-        <div class="work-filter-row" role="group" aria-labelledby="work-filter-label">
+      <h1 class="page-title" id="work-heading">Selected work</h1>
+      <div class="work-filter work-filter-brands">
+        <div class="work-filter-row" role="group" aria-label="${L('品牌筛选', 'Brand filter')}">
           <div class="work-filter-track" id="work-filter-track">
-            <button class="work-filter-pill${activeWorkBrand === 'all' ? ' is-active' : ''}" type="button" data-work-brand="all" aria-pressed="${activeWorkBrand === 'all'}">${L('全部', 'All')}</button>
-            ${brands.map((brand) => `<button class="work-filter-pill${activeWorkBrand === brand ? ' is-active' : ''}" type="button" data-work-brand="${brand}" aria-pressed="${activeWorkBrand === brand}">${brand}</button>`).join('')}
+            <button class="work-filter-pill${activeWorkBrand === 'all' ? ' is-active' : ''}" type="button" data-work-brand="all" data-label="${L('全部', 'All')}" aria-pressed="${activeWorkBrand === 'all'}">${L('全部', 'All')}</button>
+            ${brands.map((brand) => `<button class="work-filter-pill${activeWorkBrand === brand ? ' is-active' : ''}" type="button" data-work-brand="${brand}" data-label="${brand}" aria-pressed="${activeWorkBrand === brand}">${brand}</button>`).join('')}
+            <canvas class="work-brand-indicator" aria-hidden="true"></canvas>
           </div>
         </div>
       </div>
-      <div class="work-grid" id="work-grid">${filtered.map(workCard).join('')}</div>
+      <div class="work-filter work-filter-skills">
+        <div class="work-filter-row" role="group" aria-label="${L('技能筛选', 'Skill filter')}">
+          <div class="work-filter-track" id="work-skill-track">
+            ${WORK_SKILLS.map((skill) => `<button class="work-filter-pill${activeWorkSkill === skill ? ' is-active' : ''}" type="button" data-work-skill="${skill}" aria-pressed="${activeWorkSkill === skill}">${skill === 'all' ? L('全部', 'All') : skill}</button>`).join('')}
+          </div>
+        </div>
+      </div>
+      <div class="work-grid" id="work-grid">${workGridContent(filtered)}</div>
     </section>
   </div>`;
 };
@@ -336,9 +352,204 @@ function syncCaseHeaderOnScroll() {
 // Keep the reader on the same chapter when the language changes.
 function captureReadingAnchor(){const sections=[...document.querySelectorAll('[data-case-section]')];let current=null;for(const section of sections){if(section.getBoundingClientRect().top<=innerHeight*0.32)current=section;}if(current)return{id:current.id,offset:current.getBoundingClientRect().top};const max=document.documentElement.scrollHeight-innerHeight;return{ratio:max>0?scrollY/max:0};}
 function restoreReadingAnchor(anchor){suppressNavToggleUntil=performance.now()+400;const el=anchor.id&&document.getElementById(anchor.id);if(el){window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-anchor.offset),behavior:'instant'});}else{const max=document.documentElement.scrollHeight-innerHeight;window.scrollTo({top:Math.max(0,(anchor.ratio||0)*max),behavior:'instant'});}lastScrollY=Math.max(0,window.scrollY||0);scrollAccum=0;scrollDir=0;syncHeaderCompact();}
-function render(options){const keepPosition=Boolean(options&&options.keepPosition);const anchor=keepPosition?captureReadingAnchor():null;let path=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);let page=path[0]||'home';let project=projects.find(p=>p.slug===path[1]);if(!keepPosition)activeWorkBrand='all';main.innerHTML=page==='work'?(project?detail(project):work()):page==='about'?about():page==='contact'?contact():home();document.querySelectorAll('[data-route]').forEach(a=>{const on=a.dataset.route===page;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.title=(project?tr(project.title).replace(/<[^>]+>/g,''):page==='home'?'Fran — Selected Works':`${page[0].toUpperCase()+page.slice(1)} — Fran`);document.body.classList.toggle('is-case',Boolean(project));if(anchor){restoreReadingAnchor(anchor)}else{window.scrollTo({top:0,behavior:'instant'});document.querySelector('#header').classList.remove('compact');resetCaseHeader();}updateNavIndicator({routeChange:true});openingArtwork = main.querySelector('.hero-art');queueBirdParallax();wire();updateReading();}
+function render(options){const keepPosition=Boolean(options&&options.keepPosition);const anchor=keepPosition?captureReadingAnchor():null;let path=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);let page=path[0]||'home';let project=projects.find(p=>p.slug===path[1]);if(!keepPosition){activeWorkBrand='all';activeWorkSkill='all';}main.innerHTML=page==='work'?(project?detail(project):work()):page==='about'?about():page==='contact'?contact():home();document.querySelectorAll('[data-route]').forEach(a=>{const on=a.dataset.route===page;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.title=(project?`${tr(project.title).replace(/<[^>]+>/g,'')} — Fran`:page==='home'?'Fran — Selected Works':`${page[0].toUpperCase()+page.slice(1)} — Fran`);document.body.classList.toggle('is-case',Boolean(project));if(anchor){restoreReadingAnchor(anchor)}else{window.scrollTo({top:0,behavior:'instant'});document.querySelector('#header').classList.remove('compact');resetCaseHeader();}updateNavIndicator({routeChange:true});openingArtwork = main.querySelector('.hero-art');queueBirdParallax();wire();updateReading();}
 let workFilterLiquid = null;
-function wire(){if(workFilterLiquid){workFilterLiquid.destroy();workFilterLiquid=null;}initArtwork();const workGrid=main.querySelector('#work-grid');if(workGrid){const filterTrack=main.querySelector('#work-filter-track');const filterButtons=[...main.querySelectorAll('[data-work-brand]')];if(filterTrack&&typeof attachLiquidTabs==='function'){workFilterLiquid=attachLiquidTabs(filterTrack,{itemSelector:'[data-work-brand]',drawSlots:true,activeClass:'is-active'});}filterButtons.forEach(btn=>btn.addEventListener('click',()=>{const chosen=btn.dataset.workBrand;activeWorkBrand=chosen===activeWorkBrand&&chosen!=='all'?'all':chosen;let activeBtn=null;filterButtons.forEach(b=>{const on=b.dataset.workBrand===activeWorkBrand;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on));if(on)activeBtn=b;});if(workFilterLiquid&&activeBtn)workFilterLiquid.setActive(activeBtn,{animate:true});const filtered=activeWorkBrand==='all'?projects:projects.filter(p=>p.coverTitle===activeWorkBrand);workGrid.innerHTML=filtered.map(workCard).join('');workGrid.classList.remove('is-switching');void workGrid.offsetWidth;workGrid.classList.add('is-switching');}));}document.querySelectorAll('[data-case-target]').forEach(button=>button.addEventListener('click',()=>{suppressNavToggleUntil=performance.now()+1100;const prev=main.querySelector('[data-case-target].active');if(prev&&prev!==button){prev.classList.remove('active');prev.removeAttribute('aria-current');}button.classList.add('active');button.setAttribute('aria-current','location');keepChapterTabVisible(button);document.getElementById('case-'+button.dataset.caseTarget)?.scrollIntoView({block:'start'})}));document.querySelectorAll('.line-art').forEach(card=>{card.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=card.getBoundingClientRect();card.style.setProperty('--move-x',((e.clientX-r.left)/r.width-.5)*12+'px');card.style.setProperty('--move-y',((e.clientY-r.top)/r.height-.5)*10+'px')});card.addEventListener('pointerleave',()=>{card.style.setProperty('--move-x','0px');card.style.setProperty('--move-y','0px')})});let scrollWork=document.querySelector('[data-scroll-work]');if(scrollWork)scrollWork.addEventListener('click',e=>{e.preventDefault();document.querySelector('#selected-work').scrollIntoView({behavior:'smooth'})});let copy=document.querySelector('#copy-email');if(copy)copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(EMAIL);copy.innerHTML='Copied ✓';setTimeout(()=>copy.innerHTML='Copy <span>▢</span>',2000)}catch{copy.textContent=EMAIL}});let form=document.querySelector('#contact-form');if(form)form.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form);const subject=encodeURIComponent(`Portfolio inquiry from ${d.get('name')}`);const body=encodeURIComponent(`${d.get('message')}\n\nFrom: ${d.get('name')} (${d.get('email')})`);location.href=`mailto:${EMAIL}?subject=${subject}&body=${body}`;form.querySelector('.form-status').textContent='Your email app will open with your message ready to send.'})}
+let workBrandIndicator = null;
+
+// A shallow pool on the brand rail: the leading edge advances first and the
+// receding edge feeds it through a thin film. Heights are in CSS pixels.
+function attachLiquidRailIndicator(track, canvas, items) {
+  const ctx = canvas?.getContext('2d');
+  if (!track || !ctx || !items.length) return null;
+
+  const height = 12;
+  const restHeight = 4;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const mix = (a, b, t) => a + (b - a) * t;
+  const ease = (t) => {
+    t = Math.max(0, Math.min(1, t));
+    return t * t * (3 - 2 * t);
+  };
+  const roundCap = (distance, radius) => {
+    const t = Math.min(1, Math.max(0, distance / radius));
+    return Math.sqrt(t * (2 - t));
+  };
+
+  // Sample more densely near the two menisci, where curvature is highest.
+  const u = Array.from({ length: 65 }, (_, i) => (1 - Math.cos(Math.PI * i / 64)) / 2);
+  const newSurface = () => ({
+    left: 0, width: 0, area: 0,
+    top: new Float64Array(u.length), bottom: new Float64Array(u.length)
+  });
+  let surface = newSurface();
+  let active = null;
+  let motion = null;
+  let frame = 0;
+  let ink;
+  let railWidth = 0;
+
+  function measureCanvas() {
+    // The scrollable row owns the overflow. Measuring the canvas itself would
+    // keep its previous, wider size after a desktop-to-mobile resize.
+    railWidth = track.getBoundingClientRect().width;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const pixels = Math.max(1, Math.round(railWidth * dpr));
+    if (canvas.width !== pixels || canvas.height !== Math.round(height * dpr)) {
+      canvas.width = pixels;
+      canvas.height = Math.round(height * dpr);
+    }
+    canvas.style.width = railWidth + 'px';
+    ctx.setTransform(pixels / (railWidth || 1), 0, 0, canvas.height / height, 0, 0);
+  }
+
+  function restingSurface(el) {
+    const s = newSurface();
+    const rect = el.getBoundingClientRect();
+    s.left = rect.left - track.getBoundingClientRect().left;
+    s.width = rect.width;
+    for (let i = 0; i < u.length; i++) {
+      const edge = Math.min(u[i], 1 - u[i]) * s.width;
+      s.top[i] = restHeight * roundCap(edge, 1.5);
+      if (i) s.area += (s.top[i - 1] + s.top[i]) * 0.5 * (u[i] - u[i - 1]) * s.width;
+    }
+    return s;
+  }
+
+  function paint() {
+    ctx.clearRect(0, 0, railWidth, height);
+    ctx.fillStyle = ink;
+    ctx.beginPath();
+    for (let i = 0; i < u.length; i++) {
+      const x = surface.left + u[i] * surface.width;
+      const y = height - surface.top[i];
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    for (let i = u.length - 1; i >= 0; i--) {
+      ctx.lineTo(surface.left + u[i] * surface.width, height - surface.bottom[i]);
+    }
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function tick(now) {
+    frame = 0;
+    const { from, to, start, duration, lag, forward } = motion;
+    const t = Math.max(0, (now - start) / duration);
+    if (t >= 1) {
+      surface = to;
+      motion = null;
+      paint();
+      return;
+    }
+
+    // Cap the release delay by distance so a long jump still carries one pool.
+    const lead = ease(t / (1 - lag));
+    const trail = ease((t - lag) / (1 - lag));
+    surface.left = mix(from.left, to.left, forward ? trail : lead);
+    const right = mix(from.left + from.width, to.left + to.width, forward ? lead : trail);
+    surface.width = right - surface.left;
+    const area = mix(from.area, to.area, ease(t));
+    const release = ease(t / 0.29);
+    const settle = ease((t - 0.60) / 0.40);
+    const crest = Math.min(7, Math.max(4.6, Math.sqrt(area) * 0.49));
+    const film = 1.1;
+    const nose = Math.min(surface.width * 0.22, crest * 0.85);
+    const shoulder = Math.min(surface.width * 0.76, nose + area / crest);
+    let drawnArea = 0;
+    let peak = 0;
+    for (let i = 0; i < u.length; i++) {
+      const behindTip = (forward ? 1 - u[i] : u[i]) * surface.width;
+      const fromTail = surface.width - behindTip;
+      const head = 1 - ease((behindTip - nose) / (shoulder - nose));
+      const heel = 1 - ease(fromTail / (surface.width * 0.23));
+      const cap = roundCap(behindTip, nose);
+      const tipLift = crest * 0.42 * (1 - cap);
+      const thickness = (mix(film, crest, head) + 0.85 * heel)
+        * cap * roundCap(fromTail, 2);
+      const top = mix(from.top[i], tipLift + thickness, release);
+      surface.top[i] = mix(top, to.top[i], settle);
+      surface.bottom[i] = mix(mix(from.bottom[i], tipLift, release), 0, settle);
+      peak = Math.max(peak, surface.top[i]);
+      if (i) {
+        const h0 = surface.top[i - 1] - surface.bottom[i - 1];
+        const h1 = surface.top[i] - surface.bottom[i];
+        drawnArea += (h0 + h1) * 0.5 * (u[i] - u[i - 1]) * surface.width;
+      }
+    }
+
+    // As the wet footprint stretches, its film must thin. Gather that same
+    // visible area under the advancing crest, then spread it into the new bar.
+    const scale = Math.min(area / (drawnArea || 1), (height - 1) / (peak || 1));
+    for (let i = 0; i < u.length; i++) {
+      surface.top[i] *= scale;
+      surface.bottom[i] *= scale;
+    }
+    surface.area = drawnArea * scale;
+    paint();
+    frame = requestAnimationFrame(tick);
+  }
+
+  function setActive(el, { animate = true } = {}) {
+    if (!el) return;
+    measureCanvas();
+    const to = restingSurface(el);
+    const previous = motion?.to || surface;
+    if (animate && active === el && previous.width === to.width && Math.abs(previous.left - to.left) < 0.01) return;
+    active = el;
+    cancelAnimationFrame(frame);
+    frame = 0;
+    if (!animate || reduced.matches || !surface.width || !to.width) {
+      motion = null;
+      surface = to;
+      paint();
+      return;
+    }
+
+    // Retarget from the exact last-painted contour, including a half-drained tail.
+    const travel = to.left + to.width / 2 - (surface.left + surface.width / 2);
+    const distance = Math.abs(travel);
+    motion = {
+      from: surface, to, forward: travel >= 0, start: performance.now(),
+      duration: Math.min(700, 380 + Math.sqrt(distance) * 12),
+      lag: Math.min(0.19, (9.5 + Math.min(surface.width, to.width) * 0.16) / Math.max(1, distance))
+    };
+    surface = { ...surface, top: surface.top.slice(), bottom: surface.bottom.slice() };
+    frame = requestAnimationFrame(tick);
+  }
+
+  function updateInk() {
+    ink = getComputedStyle(track).getPropertyValue('--text').trim();
+    paint();
+  }
+  function syncLayout() {
+    setActive(active, { animate: Boolean(motion) });
+  }
+  function onMotionPreference() {
+    if (reduced.matches) setActive(active, { animate: false });
+  }
+
+  updateInk();
+  track.classList.add('has-brand-indicator');
+  setActive(items.find((el) => el.classList.contains('is-active')) || items[0], { animate: false });
+  const observer = new ResizeObserver(syncLayout);
+  observer.observe(track);
+  items.forEach((el) => observer.observe(el));
+  reduced.addEventListener('change', onMotionPreference);
+  window.addEventListener('portfolio-theme-change', updateInk);
+  return {
+    setActive,
+    destroy() {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      reduced.removeEventListener('change', onMotionPreference);
+      window.removeEventListener('portfolio-theme-change', updateInk);
+      track.classList.remove('has-brand-indicator');
+    }
+  };
+}
+
+function wire(){if(workFilterLiquid){workFilterLiquid.destroy();workFilterLiquid=null;}if(workBrandIndicator){workBrandIndicator.destroy();workBrandIndicator=null;}initArtwork();const workGrid=main.querySelector('#work-grid');if(workGrid){const brandTrack=main.querySelector('#work-filter-track');const brandIndicator=brandTrack?.querySelector('.work-brand-indicator');const brandButtons=[...main.querySelectorAll('[data-work-brand]')];const skillTrack=main.querySelector('#work-skill-track');const skillButtons=[...main.querySelectorAll('[data-work-skill]')];if(brandTrack&&brandIndicator){workBrandIndicator=attachLiquidRailIndicator(brandTrack,brandIndicator,brandButtons);}if(skillTrack&&typeof attachLiquidTabs==='function'){workFilterLiquid=attachLiquidTabs(skillTrack,{itemSelector:'[data-work-skill]',drawSlots:true,activeClass:'is-active'});}const refreshWorkGrid=()=>{workGrid.innerHTML=workGridContent(filteredWorkProjects());workGrid.classList.remove('is-switching');void workGrid.offsetWidth;workGrid.classList.add('is-switching');};brandButtons.forEach(btn=>btn.addEventListener('click',()=>{const chosen=btn.dataset.workBrand;activeWorkBrand=chosen===activeWorkBrand&&chosen!=='all'?'all':chosen;let activeBtn=null;brandButtons.forEach(b=>{const on=b.dataset.workBrand===activeWorkBrand;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on));if(on)activeBtn=b;});if(workBrandIndicator&&activeBtn)workBrandIndicator.setActive(activeBtn,{animate:true});refreshWorkGrid();}));skillButtons.forEach(btn=>btn.addEventListener('click',()=>{const chosen=btn.dataset.workSkill;activeWorkSkill=chosen===activeWorkSkill&&chosen!=='all'?'all':chosen;let activeBtn=null;skillButtons.forEach(b=>{const on=b.dataset.workSkill===activeWorkSkill;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on));if(on)activeBtn=b;});if(workFilterLiquid&&activeBtn)workFilterLiquid.setActive(activeBtn,{animate:true});refreshWorkGrid();}));}document.querySelectorAll('[data-case-target]').forEach(button=>button.addEventListener('click',()=>{suppressNavToggleUntil=performance.now()+1100;const prev=main.querySelector('[data-case-target].active');if(prev&&prev!==button){prev.classList.remove('active');prev.removeAttribute('aria-current');}button.classList.add('active');button.setAttribute('aria-current','location');keepChapterTabVisible(button);document.getElementById('case-'+button.dataset.caseTarget)?.scrollIntoView({block:'start'})}));document.querySelectorAll('.line-art').forEach(card=>{card.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=card.getBoundingClientRect();card.style.setProperty('--move-x',((e.clientX-r.left)/r.width-.5)*12+'px');card.style.setProperty('--move-y',((e.clientY-r.top)/r.height-.5)*10+'px')});card.addEventListener('pointerleave',()=>{card.style.setProperty('--move-x','0px');card.style.setProperty('--move-y','0px')})});let scrollWork=document.querySelector('[data-scroll-work]');if(scrollWork)scrollWork.addEventListener('click',e=>{e.preventDefault();document.querySelector('#selected-work').scrollIntoView({behavior:'smooth'})});let copy=document.querySelector('#copy-email');if(copy)copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(EMAIL);copy.innerHTML='Copied ✓';setTimeout(()=>copy.innerHTML='Copy <span>▢</span>',2000)}catch{copy.textContent=EMAIL}});let form=document.querySelector('#contact-form');if(form)form.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form);const subject=encodeURIComponent(`Portfolio inquiry from ${d.get('name')}`);const body=encodeURIComponent(`${d.get('message')}\n\nFrom: ${d.get('name')} (${d.get('email')})`);location.href=`mailto:${EMAIL}?subject=${subject}&body=${body}`;form.querySelector('.form-status').textContent='Your email app will open with your message ready to send.'})}
 const THEME_KEY='fran-theme-session';try{localStorage.removeItem('fran-theme')}catch(e){}const toggle=document.querySelector('.theme-toggle');function setTheme(dark,persist=true){document.body.classList.toggle('dark',dark);toggle.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');if(persist){try{sessionStorage.setItem(THEME_KEY,dark?'dark':'light')}catch(e){}}window.dispatchEvent(new Event('portfolio-theme-change'))}let savedTheme=null;try{savedTheme=sessionStorage.getItem(THEME_KEY)}catch(e){}setTheme(savedTheme!=='light',false);toggle.addEventListener('click',()=>setTheme(!document.body.classList.contains('dark'),true));const langToggle=document.querySelector('.lang-toggle');function syncLangToggle(){if(!langToggle)return;langToggle.textContent=L('EN','中');langToggle.setAttribute('aria-label',L('Switch to English','切换到中文'));langToggle.setAttribute('lang',L('en','zh-CN'));}syncLangToggle();if(langToggle)langToggle.addEventListener('click',()=>{currentLang=currentLang==='en'?'zh':'en';try{localStorage.setItem(LANG_KEY,currentLang)}catch(e){}applyLangAttr();syncLangToggle();render({keepPosition:true});});window.addEventListener('scroll',()=>{syncHeaderCompact();syncCaseHeaderOnScroll();updateReading()},{passive:true});window.addEventListener('hashchange',render);document.querySelector('#back-top').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 
 function keepChapterTabVisible(button) {
