@@ -4327,18 +4327,95 @@ body.dark:has(.case-arc) .reading-progress span {
   background: #c8ad82;
 }
 
-/* Cover triptych */
+/* Cover mockup (light & dark themed pair, matching Tiffany's borderless rounded frame) */
 .case-arc .arc-cover {
   margin: 0;
-  border-radius: 4px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  background: #101215;
+  border: 0;
+  background: #ffffff;
+}
+body.dark .case-arc .arc-cover {
+  background: #000000;
 }
 .case-arc .arc-cover-img {
-  display: block;
   width: 100%;
   height: auto;
+}
+
+/* Numbered concise editorial lists (business shifts & trade-offs) */
+.case-arc .arc-olist {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: arc-ol;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.case-arc .arc-olist li {
+  counter-increment: arc-ol;
+  position: relative;
+  padding-left: 28px;
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--case-ink);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.case-arc .arc-olist li::before {
+  content: "0" counter(arc-ol);
+  position: absolute;
+  left: 0;
+  top: 0.12em;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--case-tiffany-num);
+  letter-spacing: 0.02em;
+}
+.case-arc .arc-olist li b {
+  color: var(--text);
+  font-weight: 600;
+}
+.case-arc .arc-after-media {
+  margin-top: 40px;
+}
+
+/* Click-to-zoom button wrapper inside non-scrolling phones */
+.case-arc .arc-phone-zoom {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+.case-arc .arc-phone-zoom .orbit-screen-img {
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* Generous breathing room between 2-up screens (with space for scroll rail) */
+.case-arc .orbit-phone-group.is-two {
+  gap: clamp(56px, 8vw, 108px);
+}
+
+/* 4-tier Member Profile gallery & 5-station Pitch / Climb galleries (fluidly fill .case-article on wide screens) */
+.case-arc .orbit-phone-group.is-four {
+  grid-template-columns: repeat(4, minmax(0, 260px));
+  gap: clamp(24px, 3vw, 56px);
+}
+.case-arc .orbit-phone-group.is-five {
+  grid-template-columns: repeat(5, minmax(0, 224px));
+  gap: clamp(16px, 2.2vw, 32px);
+}
+.case-arc .orbit-phone-group.is-five .orbit-caption {
+  font-size: 13px;
+  text-align: center;
+}
+
+/* 4-column Impact validation cards (matching Tiffany) */
+.case-arc .arc-impact-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 /* Lite SOP 3-part summary (Problems / Solution / Results) */
@@ -4495,13 +4572,46 @@ body.dark:has(.case-arc) .reading-progress span {
 /* Mobile & Tablet responsive */
 @media (max-width: 960px) {
   .case-arc .arc-tldr,
-  .case-arc .arc-metrics-grid {
+  .case-arc .arc-metrics-grid,
+  .case-arc .arc-impact-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .case-arc .orbit-phone-group.is-four {
+    grid-template-columns: repeat(2, minmax(0, 260px));
+    gap: 28px;
+  }
+  .case-arc .orbit-phone-group.is-five {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    justify-content: flex-start;
+    gap: 16px;
+    padding-bottom: 10px;
+  }
+  .case-arc .orbit-phone-group.is-five .orbit-phone-unit {
+    flex: 0 0 210px;
+    scroll-snap-align: start;
   }
 }
 @media (max-width: 700px) {
   .case-arc {
     --case-gap-chapter: 88px;
+  }
+  .case-arc .orbit-phone-group.is-four {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    justify-content: flex-start;
+    gap: 16px;
+    padding-bottom: 10px;
+  }
+  .case-arc .orbit-phone-group.is-four .orbit-phone-unit {
+    flex: 0 0 236px;
+    scroll-snap-align: start;
+  }
+  .case-arc .arc-impact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
   }
   .case-arc .arc-tldr {
     grid-template-columns: minmax(0, 1fr);
@@ -4535,6 +4645,11 @@ body.dark:has(.case-arc) .reading-progress span {
   }
   .case-arc .arc-arch-idx {
     display: none;
+  }
+}
+@media (max-width: 600px) {
+  .case-arc .orbit-phone-group.is-two {
+    gap: 20px;
   }
 }
 

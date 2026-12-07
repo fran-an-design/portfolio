@@ -1,15 +1,63 @@
 {
-  "screen-upgrade": [
-    375,
-    812
+  "cover-mockup-black": [
+    2400,
+    1130
   ],
-  "screen-climb-hint": [
-    375,
-    812
+  "cover-mockup-white": [
+    2400,
+    1130
+  ],
+  "pitch-academy": [
+    474,
+    1026
+  ],
+  "pitch-concierge": [
+    474,
+    1026
+  ],
+  "pitch-drop": [
+    474,
+    1026
+  ],
+  "pitch-rebird": [
+    474,
+    1026
+  ],
+  "pitch-wheelock": [
+    474,
+    1026
+  ],
+  "plate-pitch-pano": [
+    1448,
+    760
   ],
   "screen-academy": [
     375,
     3414
+  ],
+  "screen-climb-complete": [
+    375,
+    812
+  ],
+  "screen-home-flow": [
+    375,
+    2892
+  ],
+  "screen-profile-alpha": [
+    750,
+    2696
+  ],
+  "screen-profile-beta": [
+    375,
+    1348
+  ],
+  "screen-profile-gamma": [
+    750,
+    2696
+  ],
+  "screen-profile-zeta": [
+    750,
+    2696
   ],
   "screen-rebird": [
     375,
@@ -19,36 +67,20 @@
     375,
     812
   ],
-  "screen-profile-beta": [
+  "screen-climb-zeta": [
     375,
-    1348
-  ],
-  "screen-profile-staff": [
-    375,
-    1786
-  ],
-  "screen-home-flow": [
-    375,
-    2892
-  ],
-  "plate-climb-tiers": [
-    1620,
     812
   ],
-  "plate-cards-matrix": [
-    1280,
-    1690
+  "screen-climb-gamma": [
+    375,
+    812
   ],
-  "plate-pitch-pano": [
-    1448,
-    760
+  "screen-climb-beta": [
+    375,
+    812
   ],
-  "plate-pitch-strip": [
-    2200,
-    630
-  ],
-  "cover-triptych": [
-    2400,
-    1130
+  "screen-climb-alpha": [
+    375,
+    812
   ]
 }
