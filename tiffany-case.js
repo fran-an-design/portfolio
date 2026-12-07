@@ -11,7 +11,7 @@
   const L = (zh, en) => (String(document.documentElement.lang || '').toLowerCase().startsWith('en') ? en : zh);
 
   const pad2 = (n) => String(n).padStart(2, '0');
-  const src = (name) => `${ASSET_BASE}/${name}.webp${name.startsWith('img-01-') ? '?v=2' : ''}`;
+  const src = (name) => `${ASSET_BASE}/${name}.webp${name.startsWith('img-01-') ? '?v=3' : ''}`;
 
   function escAttr(str) {
     return String(str || '')
