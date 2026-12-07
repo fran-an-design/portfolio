@@ -2,8 +2,8 @@
   const ASSET_BASE = 'assets/arcteryx';
 
   const DIMS = {
-    'cover-mockup-white': [2400, 1130],
-    'cover-mockup-black': [2400, 1130],
+    'cover-mockup-white': [2800, 1320],
+    'cover-mockup-black': [2800, 1320],
     'plate-pitch-pano': [1448, 760],
     'pitch-wheelock': [474, 1026],
     'pitch-drop': [474, 1026],
@@ -36,7 +36,7 @@
   ]);
 
   const L = (zh, en) => (String(document.documentElement.lang || '').toLowerCase().startsWith('en') ? en : zh);
-  const src = (name) => `${ASSET_BASE}/${name}.webp?v=4`;
+  const src = (name) => `${ASSET_BASE}/${name}.webp?v=${name.startsWith('cover-mockup-') ? 7 : 4}`;
 
   function escAttr(str) {
     return String(str || '')
@@ -358,7 +358,7 @@
         </div>
       </div>
       <div class="case-cover orbit-cover arc-cover">
-        ${themedCover('cover-mockup', L('始祖鸟会员中心改版三屏展示：首页攀登、ReBIRD 中心与个人中心', 'Arc’teryx Member Centre redesign cover mockup: climb home, ReBIRD hub and member profile'))}
+        ${themedCover('cover-mockup', L('始祖鸟会员中心改版三屏展示：ReBIRD 中心、攀登首页与个人中心', 'Arc’teryx Member Centre redesign cover mockup: ReBIRD hub, climb home and member profile'))}
       </div>`;
   }
 
