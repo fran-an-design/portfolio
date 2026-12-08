@@ -14,7 +14,7 @@ function applyLangAttr() {
 }
 applyLangAttr();
 
-// ---- Fran's details (source: Notion › Fran’s Portfolio › Website, 2026-12-02) ----
+// ---- Fran's details (source: Notion › Fran’s Portfolio › Website, 2026-12-08) ----
 const EMAIL = 'zhengwuuo@gmail.com';
 // Brand names follow the Figma homepage order; stay in Latin wordmarks in both languages.
 const CLIENTS = ['Tiffany', 'Harry Winston', 'Nike', 'Richard Mille', 'CHANEL', 'Armani', 'Miu Miu', 'Stuart Weitzman', 'Lacoste', 'adidas', "Penhaligon's", 'New Balance', 'Salomon', "Arc'teryx", 'Wilson', 'Diageo', 'B&amp;O', 'ICICLE'];
@@ -36,9 +36,9 @@ const EXPERIENCE = [
   ] },
   { company: ['上海艾硕广告有限公司', 'Shanghai Aishuo Advertising Co., Ltd.'], role: 'Senior UI Designer', dates: '2022.09 – 2024.05', points: [
     ['负责 <b>Nike</b> 在 App、Web 及微信小程序的创意内容设计，涵盖 Social Retainer、Campaign H5 与商业推广，参与前期内容规划，完成视觉提案与设计执行。', 'Designed creative content for <b>Nike</b> across its app, website and WeChat Mini Program, covering social retainer work, campaign H5 pages and commercial promotions; took part in early content planning and delivered visual proposals and execution.'],
-    ['主导<b>积家、Armani、Miu Miu、ICICLE、Stuart Weitzman、B&amp;O 等品牌</b>小程序 Campaign 的 UI 与视觉设计，结合品牌调性与活动主题确立视觉方向。', 'Led UI and visual design for Mini Program campaigns for <b>Jaeger-LeCoultre, Armani, Miu Miu, ICICLE, Stuart Weitzman, B&amp;O and other brands</b>, setting the visual direction from each brand’s tone and campaign theme.'],
+    ['主导<b>始祖鸟、Salomon、New Balance、Lacoste、积家、Armani、Miu Miu、ICICLE、Stuart Weitzman、B&amp;O 等品牌</b>小程序的 UI 与视觉设计，结合品牌调性与活动主题确立视觉方向。', "Led UI and visual design for Mini Programs for <b>Arc'teryx, Salomon, New Balance, Lacoste, Jaeger-LeCoultre, Armani, Miu Miu, ICICLE, Stuart Weitzman, B&amp;O and other brands</b>, setting the visual direction from each brand’s tone and campaign theme."],
     ['参与项目比稿，承担创意方案的视觉探索、提案设计与核心页面制作。', 'Took part in competitive pitches, handling visual exploration, proposal design and key screens for creative concepts.'],
-    ['负责组内设计师及美术人员的任务分配与设计评审，指导方案修改和视觉延展，并承担重点项目的设计执行。', 'Allocated tasks and reviewed work for the team’s designers and artists, guided revisions and visual extensions, and personally executed key projects.']
+    ['负责组内设计师的任务分配与设计评审，指导方案修改和视觉延展，并承担重点项目的设计执行。', 'Allocated tasks and reviewed work for the team’s designers, guided revisions and visual extensions, and personally executed key projects.']
   ] },
   { company: ['上海盖比商务咨询有限公司', 'Shanghai Gaibi Business Consulting Co., Ltd.'], role: 'Senior UI Designer', dates: '2021.09 – 2022.07', points: [
     ['负责 <b>Nike、Richard Mille 等品牌 Campaign H5 的 UI 与视觉设计</b>，完成页面布局与视觉表现，同时承担公司官网设计。', 'Designed the UI and visuals of <b>campaign H5 pages for Nike, Richard Mille and other brands</b>, from page layout to visual execution, and also designed the company website.'],
