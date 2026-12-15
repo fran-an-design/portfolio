@@ -4138,11 +4138,13 @@ body.dark .work-filter-track.has-liquid-tabs .work-filter-pill.is-active {
     transform: none;
   }
 }
-.work-grid.is-switching .work-card {
+.work-grid.is-switching .work-card,
+.work-grid.is-switching .work-more-placeholder {
   animation: workCardIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 @media (prefers-reduced-motion: reduce) {
-  .work-grid.is-switching .work-card {
+  .work-grid.is-switching .work-card,
+  .work-grid.is-switching .work-more-placeholder {
     animation: none;
   }
 }
@@ -4255,6 +4257,31 @@ body.dark .work-tag {
   border-color: #303030;
   color: #ffffff;
 }
+.work-more-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+.work-more-placeholder-box {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 858 / 721;
+  text-align: center;
+  user-select: none;
+}
+.work-more-placeholder-text {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 2.71vw, 52px);
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--text);
+  opacity: 0.6;
+}
 
 @media (max-width: 1024px) {
   .work-clients-break {
@@ -4271,6 +4298,10 @@ body.dark .work-tag {
   }
   .work-card-tags {
     gap: 10px;
+  }
+  .work-more-placeholder-box {
+    aspect-ratio: auto;
+    padding: 48px 16px 16px;
   }
 }
 @media (max-width: 700px) {
@@ -5241,11 +5272,24 @@ body.dark .case-arc .arc-cover {
   opacity: 0.8;
   text-align: center;
 }
+.case-nike .nike-section-copy.hw-intro-copy {
+  margin-top: 0;
+}
 .case-nike .nike-plates {
   margin-top: clamp(36px, 4.2vw, 64px);
   display: flex;
   flex-direction: column;
   gap: clamp(16px, 2vw, 32px);
+}
+.case-nike .nike-plate-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 32px);
+  width: 100%;
+}
+.case-nike .nike-plate-pair > .nike-plate {
+  width: 100%;
+  min-width: 0;
 }
 .case-nike .nike-plate {
   position: relative;
@@ -5253,6 +5297,15 @@ body.dark .case-arc .arc-cover {
   width: 100%;
   overflow: hidden;
   background: var(--surface);
+}
+body:not(.dark) .case-nike .nike-plate.is-light-plate::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  corner-shape: inherit;
+  box-shadow: inset 0 0 0 1px var(--line);
+  pointer-events: none;
 }
 .case-nike .nike-plate img {
   display: block;
@@ -5306,6 +5359,9 @@ body.dark .case-arc .arc-cover {
   }
   .case-nike .nike-cover {
     margin-top: 32px;
+  }
+  .case-nike .nike-plate-pair {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

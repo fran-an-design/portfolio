@@ -24,7 +24,7 @@
           <div><span lang="en">PROJECT</span>NIKE China · Selected Campaigns</div>
           <div><span lang="en">ROLE</span>Senior UI Designer</div>
           <div><span lang="en">SCOPE</span>Visual Direction · UI Design · Interactive Experience</div>
-          <div><span lang="en">PLATFORM</span>NIKE App · WeChat Mini Program · H5</div>
+          <div><span lang="en">PLATFORM</span>NIKE App · WeChat Mini Program</div>
         </div>
       </div>
 

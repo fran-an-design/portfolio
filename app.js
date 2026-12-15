@@ -127,7 +127,7 @@ const projects = [
     layout: 'arcteryx'
   },
   {
-    slug: 'field',
+    slug: 'salomon',
     coverTitle: 'Salomon',
     cover: 'assets/home-salomon.webp?v=2',
     coverDims: [1147, 1442],
@@ -135,19 +135,20 @@ const projects = [
     workCover: 'assets/work-salomon.webp?v=2',
     workDims: [1716, 1442],
     workSm: [860, 'assets/work-salomon-sm.webp?v=2'],
-    detailCover: ['assets/home-salomon-sm.webp?v=2', 'assets/home-salomon.webp?v=2'],
+    detailCover: ['assets/salomon/salomon-cover-sm.webp?v=1', 'assets/salomon/salomon-cover.webp?v=1'],
     client: 'SALOMON',
-    category: ['创意视觉 · 互动体验', 'Creative Visuals · Interactive Experience'],
-    tags: ['VISUAL', 'INTERACTIVE'],
-    skills: ['Visual', 'Interactive'],
-    homeTitle: ['品牌视觉与互动体验', 'Brand Visuals &amp; Interactive Experience'],
-    title: ['品牌视觉与互动体验', 'Brand Visuals &amp; Interactive Experience'],
-    description: ['把山野速度感转译为移动端互动体验', 'Translating mountain speed into an interactive mobile experience'],
+    category: ['数字营销 · 互动设计', 'Digital Marketing · Interactive Design'],
+    tags: ['UI', 'VISUAL', 'AI'],
+    skills: ['UI', 'Visual', 'AI'],
+    homeTitle: ['品牌视觉与互动体验', 'Visual & Interactive Experience'],
+    title: ['品牌视觉与互动体验', 'Visual & Interactive Experience'],
+    description: ['数字营销与互动设计', 'Digital marketing and interaction design'],
     image: 'assets/home-salomon.webp?v=2',
-    role: 'Art direction, Campaign H5',
-    year: '2024',
-    body: 'Turning technical trail heritage into an expressive, high-tempo interactive mobile launch.',
-    coverPhoto: true
+    role: 'UI Design Lead',
+    year: '2025',
+    body: 'Visual direction and interactive mobile experiences for SALOMON China digital marketing and member campaigns.',
+    coverPhoto: true,
+    layout: 'salomon'
   },
   {
     slug: 'nike',
@@ -172,9 +173,33 @@ const projects = [
     body: 'Mobile interactive experiences across Nike China digital marketing and member engagement initiatives.',
     coverPhoto: true,
     layout: 'nike'
+  },
+  {
+    slug: 'harry-winston',
+    coverTitle: 'Harry Winston',
+    cover: 'assets/work-harry-winston.webp?v=1',
+    coverDims: [1716, 1442],
+    coverSm: [860, 'assets/work-harry-winston-sm.webp?v=1'],
+    workCover: 'assets/work-harry-winston.webp?v=1',
+    workDims: [1716, 1442],
+    workSm: [860, 'assets/work-harry-winston-sm.webp?v=1'],
+    detailCover: ['assets/harry-winston/hw-cover-sm.webp?v=1', 'assets/harry-winston/hw-cover.webp?v=1'],
+    client: 'HARRY WINSTON',
+    category: ['官方精品小程序', 'Official Boutique Mini Program'],
+    tags: ['UI', 'VISUAL', 'SYSTEM'],
+    skills: ['UI', 'Visual'],
+    homeTitle: ['官方精品小程序', 'Official Boutique Mini Program'],
+    title: ['官方精品小程序', 'Official Boutique Mini Program'],
+    description: ['高奢珠宝线上鉴赏与到店预约体验设计', 'High jewellery discovery and boutique booking'],
+    image: 'assets/work-harry-winston.webp?v=1',
+    role: 'UI Design Lead',
+    year: '2025',
+    body: 'Official WeChat Mini Program for Harry Winston China — connecting high jewellery discovery, salon appointments and client care.',
+    coverPhoto: true,
+    layout: 'harry-winston'
   }
 ];
-const HOME_SECONDARY_SLUGS = ['arcteryx', 'field', 'nike'];
+const HOME_SECONDARY_SLUGS = ['arcteryx', 'salomon', 'nike'];
 const WORK_SKILLS = ['all', 'UI', 'UX', 'AI', 'Visual', 'Interactive'];
 const main=document.querySelector('#main');
 // Production More Works carousel at the end of every project page (strictly excludes the current project).
@@ -269,9 +294,19 @@ const filteredWorkProjects = () => projects.filter((p) => {
   const skillMatch = activeWorkSkill === 'all' || (p.skills || []).includes(activeWorkSkill);
   return brandMatch && skillMatch;
 });
-const workGridContent = (list) => list.length
-  ? list.map((p, idx) => workCard(p, idx, true)).join('')
-  : `<p class="work-empty" role="status">${L('没有符合当前筛选条件的项目，请切换筛选。', 'No matching projects. Try another filter.')}</p>`;
+const workMorePlaceholderHTML = () => `
+  <div class="work-more-placeholder" aria-label="More works upon request">
+    <div class="work-more-placeholder-box">
+      <p class="work-more-placeholder-text" lang="en">More works<br>upon request.</p>
+    </div>
+  </div>`;
+const workGridContent = (list) => {
+  if (!list.length) {
+    return `<p class="work-empty" role="status">${L('没有符合当前筛选条件的项目，请切换筛选。', 'No matching projects. Try another filter.')}</p>`;
+  }
+  const showPlaceholder = activeWorkBrand === 'all' && activeWorkSkill === 'all';
+  return list.map((p, idx) => workCard(p, idx, true)).join('') + (showPlaceholder ? workMorePlaceholderHTML() : '');
+};
 const workCard = (project, idx = 99, eagerAboveFold = false) => {
   const isEager = Boolean(eagerAboveFold && idx < 2);
   const fullUrl = project.workCover || project.cover;
@@ -352,6 +387,8 @@ const detail=(p)=>{
   if(p.layout==='tiffany'&&typeof renderTiffanyCase==='function')return renderTiffanyCase(p);
   if(p.layout==='arcteryx'&&typeof renderArcteryxCase==='function')return renderArcteryxCase(p);
   if(p.layout==='nike'&&typeof renderNikeCase==='function')return renderNikeCase(p);
+  if(p.layout==='salomon'&&typeof renderSalomonCase==='function')return renderSalomonCase(p);
+  if(p.layout==='harry-winston'&&typeof renderHarryWinstonCase==='function')return renderHarryWinstonCase(p);
   const pageChapters=chapters;
   const groups=[...new Set(pageChapters.map(c=>c.group))];
   const readLabel=p.readLabel||'8 min · Demo case study';
@@ -419,7 +456,8 @@ function syncCaseHeaderOnScroll() {
 // Keep the reader on the same chapter when the language changes.
 function captureReadingAnchor(){const sections=[...document.querySelectorAll('[data-case-section]')];let current=null;for(const section of sections){if(section.getBoundingClientRect().top<=innerHeight*0.32)current=section;}if(current)return{id:current.id,offset:current.getBoundingClientRect().top};const max=document.documentElement.scrollHeight-innerHeight;return{ratio:max>0?scrollY/max:0};}
 function restoreReadingAnchor(anchor){suppressNavToggleUntil=performance.now()+400;const el=anchor.id&&document.getElementById(anchor.id);if(el){window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-anchor.offset),behavior:'instant'});}else{const max=document.documentElement.scrollHeight-innerHeight;window.scrollTo({top:Math.max(0,(anchor.ratio||0)*max),behavior:'instant'});}lastScrollY=Math.max(0,window.scrollY||0);scrollAccum=0;scrollDir=0;syncHeaderCompact();}
-function render(options){const keepPosition=Boolean(options&&options.keepPosition);const anchor=keepPosition?captureReadingAnchor():null;let path=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);let page=path[0]||'home';let project=projects.find(p=>p.slug===path[1]);if(!keepPosition){activeWorkBrand='all';activeWorkSkill='all';}main.innerHTML=page==='work'?(project?detail(project):work()):page==='about'?about():page==='contact'?contact():home();document.querySelectorAll('[data-route]').forEach(a=>{const on=a.dataset.route===page;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.title=(project?`${tr(project.title).replace(/<[^>]+>/g,'')} — Fran`:page==='home'?'Fran — Selected Works':`${page[0].toUpperCase()+page.slice(1)} — Fran`);document.body.classList.toggle('is-case',Boolean(project));if(anchor){restoreReadingAnchor(anchor)}else{window.scrollTo({top:0,behavior:'instant'});document.querySelector('#header').classList.remove('compact');resetCaseHeader();}updateNavIndicator({routeChange:true});openingArtwork = main.querySelector('.hero-art');queueBirdParallax();wire();updateReading();}
+const SLUG_ALIASES = { field: 'salomon' };
+function render(options){const keepPosition=Boolean(options&&options.keepPosition);const anchor=keepPosition?captureReadingAnchor():null;let path=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);let page=path[0]||'home';const slugKey=SLUG_ALIASES[path[1]]||path[1];let project=projects.find(p=>p.slug===slugKey);if(!keepPosition){activeWorkBrand='all';activeWorkSkill='all';}main.innerHTML=page==='work'?(project?detail(project):work()):page==='about'?about():page==='contact'?contact():home();document.querySelectorAll('[data-route]').forEach(a=>{const on=a.dataset.route===page;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.title=(project?`${tr(project.title).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&')} — Fran`:page==='home'?'Fran — Selected Works':`${page[0].toUpperCase()+page.slice(1)} — Fran`);document.body.classList.toggle('is-case',Boolean(project));if(anchor){restoreReadingAnchor(anchor)}else{window.scrollTo({top:0,behavior:'instant'});document.querySelector('#header').classList.remove('compact');resetCaseHeader();}updateNavIndicator({routeChange:true});openingArtwork = main.querySelector('.hero-art');queueBirdParallax();wire();updateReading();}
 let workFilterLiquid = null;
 let workBrandIndicator = null;
 
