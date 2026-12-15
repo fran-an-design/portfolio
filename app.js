@@ -10,7 +10,7 @@ const tr = (value) => (Array.isArray(value) ? L(value[0], value[1]) : value);
 function applyLangAttr() {
   document.documentElement.lang = currentLang === 'en' ? 'en-GB' : 'zh-CN';
   const meta = document.querySelector('meta[name="description"]');
-  if (meta) meta.setAttribute('content', L('刘靖（Fran Liu），上海的 UI Design Lead，专注数字产品界面、品牌视觉系统与互动体验设计。', 'Fran Liu is a Shanghai-based UI Design Lead specialising in digital product interfaces, brand visual systems and interactive experiences.'));
+  if (meta) meta.setAttribute('content', L('刘靖（Fran Liu），上海的 UI Design Lead，专注数字产品界面、品牌视觉系统与 AI 互动体验设计。', 'Fran Liu is a Shanghai-based UI Design Lead specialising in digital product interfaces, brand visual systems and AI-driven interactive experiences.'));
 }
 applyLangAttr();
 
@@ -39,29 +39,29 @@ const CLIENT_LOGOS = [
   { name: 'Diageo', url: 'assets/logos/17_Diageo.svg', w: 131, h: 28 }
 ];
 const PROFILE = [
-  ['8 年 UI 与视觉设计经验，3 年设计团队管理经验，长期主导国际运动、时装、珠宝及腕表品牌的数字产品与互动体验设计。',
-   'Eight years in UI and visual design, including three years leading design teams, shaping digital products and interactive experiences for international sportswear, fashion, jewellery and watch brands.'],
-  ['擅长从品牌基因与业务场景出发，将抽象的品牌语言转化为清晰、可扩展的界面系统与视觉规范。对字体、色彩、材质质感与信息层级有成熟把握，并已将 AI 工具融入日常设计工作流，用于概念探索、视觉辅助与交互原型验证。',
-   'Starting from brand DNA and business scenarios, I translate abstract brand language into clear, scalable interface systems and visual guidelines. I hold a mature command of typography, colour, material texture and information hierarchy, and integrate AI tools into my daily design workflow for concept exploration, visual assistance and interactive prototype validation.'],
+  ['8 年 UI 与视觉设计经验，3 年设计团队管理经验，长期主导国际运动、时装、珠宝及腕表品牌的数字产品与互动体验设计，擅长结合 AI 拓展视觉表现与体验边界。',
+   'Eight years in UI and visual design, including three years leading design teams, shaping digital products and interactive experiences for international sportswear, fashion, jewellery and watch brands — leveraging AI to expand visual expression and interactive possibilities.'],
+  ['擅长从品牌基因与业务场景出发，将抽象的品牌语言转化为清晰、可扩展的界面系统与视觉规范。对字体、色彩、材质质感与信息层级有成熟把握，兼顾概念探索、视觉表现力与交互落地的完整度。',
+   'I translate brand identity and business context into clear, scalable interface systems and visual guidelines, with a mature command of typography, colour, material craft and information hierarchy — balancing concept exploration, visual expression and interaction craft.'],
   ['具备独立主导复杂项目与跨团队协作的能力：直接对接品牌方核心决策人，推进方案共识与落地；在团队内负责视觉方向定调、关键体验评审与组件标准建设，同时保持一线核心界面的深度参与。',
    'Experienced in leading complex projects independently and collaborating across teams: I work directly with key brand decision-makers to drive alignment and delivery, while within the team I set visual direction, review critical experiences and build component standards—staying deeply hands-on across core interfaces.']
 ];
 // Company names in English are pinyin transliterations; confirm official English names with Fran.
 const EXPERIENCE = [
   { company: ['上海微央信息科技有限公司', 'Shanghai Weiyang Information Technology Co., Ltd.'], role: 'UI Design Lead', dates: '2024.08 – 2026.09', points: [
-    ['主导 <b>Tiffany、Salomon、始祖鸟、Harry Winston、CHANEL、Cartier、Breitling、Wilson、Diageo 等品牌</b>的小程序 UI 与视觉设计，负责视觉方向、核心界面设计、UI 规范制定及组件库建设。', 'Led UI and visual design for WeChat Mini Programs across <b>Tiffany, Salomon, Arc’teryx, Harry Winston, CHANEL, Cartier, Breitling, Wilson, Diageo</b> and other brands, defining visual direction, designing key interfaces and developing UI guidelines and component libraries.'],
-    ['负责 <b>Salomon 等品牌</b>的 Campaign H5 创意设计，涵盖创意概念、视觉提案及互动界面设计。', 'Led creative design for Campaign H5 projects across <b>Salomon</b> and other brands, covering creative concepts, visual proposals and interactive interface design.'],
+    ['主导 <b>Tiffany、Salomon、始祖鸟、Harry Winston、CHANEL、Cartier、Breitling、Wilson、Diageo 等品牌</b>的小程序 UI 与视觉设计，负责视觉方向、核心界面与 AI 互动体验设计、UI 规范及组件库建设。', 'Led UI and visual design for WeChat Mini Programs across <b>Tiffany, Salomon, Arc’teryx, Harry Winston, CHANEL, Cartier, Breitling, Wilson, Diageo</b> and other brands, defining visual direction, designing key interfaces and AI-driven experiences, and developing UI guidelines and component libraries.'],
+    ['负责 <b>Salomon 等品牌</b>的数字营销与互动体验设计，涵盖创意概念、视觉提案、互动界面及 AI 视觉资产落地。', 'Led digital marketing and interactive experience design for <b>Salomon</b> and other brands, covering creative concepts, visual proposals, interactive interfaces and AI-assisted visual asset production.'],
     ['负责 <b>New Balance、adidas、Lacoste、Salomon 等品牌</b>的平面创意与视觉设计，涵盖活动视觉、图形设计及传播物料延展。', 'Directed graphic creative and visual design for <b>New Balance, adidas, Lacoste, Salomon</b> and other brands, covering campaign visuals, graphic design and communication rollouts.'],
     ['直接对接品牌决策方，推动体验方向与视觉方案共识落地；统筹团队设计评审与组件规范建设，并深度主导核心项目的界面设计。', 'Partnered directly with brand decision-makers to drive alignment and delivery on experience direction and visual solutions; oversaw team design reviews and component standards while staying deeply hands-on in leading interface design for flagship projects.']
   ] },
   { company: ['上海艾硕广告有限公司', 'Shanghai Aishuo Advertising Co., Ltd.'], role: 'Senior UI Designer', dates: '2022.09 – 2024.05', points: [
-    ['负责 <b>Nike</b> 在 App、Web 及微信小程序的创意内容设计，涵盖 Social Retainer 与 Campaign H5，参与前期内容规划、创意构思及视觉设计。', 'Designed creative content for <b>Nike</b> across App, Web and WeChat Mini Programs, covering Social Retainer and Campaign H5 projects from early content planning and creative ideation to visual design.'],
+    ['负责 <b>Nike</b> 在 App、Web 及微信小程序的创意内容设计，涵盖品牌数字营销企划与 Social Retainer，参与前期内容规划、创意构思及视觉设计。', 'Designed creative content for <b>Nike</b> across app, web and WeChat Mini Programs, covering digital marketing campaigns and social retainer work, from content planning to creative development and visual design.'],
     ['主导 <b>始祖鸟、New Balance、Coach、Hermès、Armani、Miu Miu、积家、ICICLE、Lacoste、Stuart Weitzman、B&amp;O 等品牌</b>的小程序 UI 与视觉设计，根据品牌调性及项目需求确立视觉方向。', 'Led UI and visual design for WeChat Mini Programs across <b>Arc’teryx, New Balance, Coach, Hermès, Armani, Miu Miu, Jaeger-LeCoultre, ICICLE, Lacoste, Stuart Weitzman, B&amp;O</b> and other brands, defining visual direction in line with brand identity and project requirements.'],
     ['参与品牌项目比稿及客户沟通，负责创意探索、视觉提案、核心页面设计与方案汇报。', 'Participated in brand pitches and client communications, handling creative exploration, visual proposals, key screen design and solution presentations.'],
     ['负责组内设计师的任务分配与设计评审，指导方案深化及视觉延展。', 'Managed task allocation and design reviews for team designers, guiding design development and visual rollouts.']
   ] },
   { company: ['上海盖比商务咨询有限公司', 'Shanghai Gaibi Business Consulting Co., Ltd.'], role: 'Senior UI Designer', dates: '2021.08 – 2022.07', points: [
-    ['负责 <b>Nike、Richard Mille 等品牌</b>的 Campaign H5 界面与视觉设计，同时承担公司官网设计。', 'Designed interfaces and visuals for Campaign H5 projects across <b>Nike, Richard Mille</b> and other brands, while also designing the company’s official website.'],
+    ['负责 <b>Nike、Richard Mille 等品牌</b>的数字营销互动界面与视觉设计，同时承担公司官网设计。', 'Designed digital campaign interfaces and visuals for <b>Nike, Richard Mille</b> and other brands, alongside the company’s website.'],
     ['负责 <b>Salomon、Penhaligon’s 等品牌</b>的微信公众号视觉设计，涵盖图像编排及内容视觉表现。', 'Designed WeChat Official Account visuals for <b>Salomon, Penhaligon’s</b> and other brands, covering image art direction, layout and visual storytelling.'],
     ['协调组内美术人员的日常工作，提供设计指导并跟进项目交付。', 'Coordinated daily workflows for visual artists on the team, providing design guidance and seeing projects through to delivery.']
   ] },
@@ -210,7 +210,13 @@ function renderProjectPager(slug) {
   return `<nav class="project-pager more-works" aria-label="More Works">
     <div class="more-works-heading">
       <h2 class="work-card-title">More Works</h2>
-      <span class="work-card-brand more-works-count">01 / ${total}</span>
+      <div class="more-works-controls">
+        <span class="work-card-brand more-works-count">01 / ${total}</span>
+        <div class="more-works-arrows" role="group" aria-label="${L('切换更多作品', 'Navigate more works')}">
+          <button class="more-works-arrow" type="button" data-more-dir="-1" aria-label="${L('上一组作品', 'Previous projects')}" disabled><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button class="more-works-arrow" type="button" data-more-dir="1" aria-label="${L('下一组作品', 'Next projects')}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
+      </div>
     </div>
     <div class="more-works-track" data-count="${others.length}" tabindex="0" role="region" aria-label="More Works">${others.map((p, idx) => workCard(p, idx, false)).join('')}</div>
   </nav>`;
@@ -252,7 +258,7 @@ const home = () => {
       <div class="home-hero-right">
         <p class="home-hero-lead">${L('8 年 UI 与视觉设计经验，3 年设计团队管理经验<br>长期主导国际运动、高奢、珠宝<br>及腕表品牌的数字产品与体验设计', '8 years in UI &amp; visual design, with 3 years in design team management — leading digital product and experience design for international sportswear, luxury, jewellery and watch brands.')}</p>
         <div class="home-hero-meta">
-          <p class="home-hero-sub">${L('擅长将国际品牌的视觉美学转化为高完成度的数字产品界面、视觉系统与互动体验<br>兼顾信息层级、交互逻辑与视觉质感<br>覆盖移动端产品、品牌会员体验及品牌活动页', 'Translating international brand aesthetics into finely crafted digital product interfaces, visual systems and interactive experiences — balancing information hierarchy, interaction logic and visual craft across mobile products, brand membership experiences and campaign pages.')}</p>
+          <p class="home-hero-sub">${L('擅长将国际品牌的视觉美学转化为高完成度的数字产品界面、视觉系统与互动体验<br>兼顾信息层级、交互逻辑与视觉质感，并将 AI 融入视觉生成与互动体验设计<br>覆盖移动端产品、品牌会员生态及品牌活动企划', 'Translating international brand aesthetics into crafted digital product interfaces, visual systems and interactive experiences — balancing hierarchy, interaction logic and visual craft while integrating AI into visual generation and interactive design across mobile products, CRM ecosystems and brand campaigns.')}</p>
           <div class="home-hero-clients">
             <p class="home-hero-clients-label">Selected clients</p>
             <p class="home-hero-clients-list">${CLIENTS.map((c) => `<span>${c}</span>`).join(L('、', ', '))}...</p>
@@ -333,7 +339,7 @@ const work = () => {
   const filtered = filteredWorkProjects();
   return `<div class="work-page">
     <section class="work-catalog" aria-labelledby="work-heading">
-      <h1 class="page-title" id="work-heading">Selected work</h1>
+      <h1 class="page-title" id="work-heading">Selected Works</h1>
       <div class="work-filter work-filter-brands">
         <div class="work-filter-row" role="group" aria-label="${L('品牌筛选', 'Brand filter')}">
           <div class="work-filter-track" id="work-filter-track">
@@ -749,6 +755,9 @@ function wireMoreWorks() {
   if (!nav || !track || !count) return;
   const cards = Array.from(track.children);
   if (!cards.length) return;
+  const arrowsWrap = nav.querySelector('.more-works-arrows');
+  const prevBtn = nav.querySelector('[data-more-dir="-1"]');
+  const nextBtn = nav.querySelector('[data-more-dir="1"]');
   const pad = (n) => String(n).padStart(2, '0');
   const updateCount = () => {
     const edge = track.getBoundingClientRect().left;
@@ -760,7 +769,19 @@ function wireMoreWorks() {
     if (max > 1 && track.scrollLeft >= max - 1) index = cards.length - 1;
     const text = `${pad(index + 1)} / ${pad(cards.length)}`;
     if (count.textContent !== text) count.textContent = text;
+    if (arrowsWrap) arrowsWrap.hidden = max <= 1;
+    if (prevBtn) prevBtn.disabled = track.scrollLeft <= 1;
+    if (nextBtn) nextBtn.disabled = max <= 1 || track.scrollLeft >= max - 1;
   };
+  const stepBy = (dir) => {
+    const stride = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth;
+    const max = track.scrollWidth - track.clientWidth;
+    const target = Math.max(0, Math.min(max, track.scrollLeft + dir * stride));
+    track.scrollTo({ left: target, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+  nav.querySelectorAll('[data-more-dir]').forEach((btn) => {
+    btn.addEventListener('click', () => stepBy(Number(btn.dataset.moreDir) || 1));
+  });
   track.addEventListener('scroll', updateCount, { passive: true });
   if (typeof ResizeObserver !== 'undefined') {
     const ro = new ResizeObserver(updateCount);
@@ -788,6 +809,7 @@ function wireMoreWorks() {
     if (!drag.moved && Math.abs(delta) < 5) return;
     if (!drag.moved) {
       drag.moved = true;
+      track.classList.add('is-dragging');
       track.setPointerCapture(e.pointerId);
       track.style.scrollSnapType = 'none';
       track.style.userSelect = 'none';
@@ -802,6 +824,7 @@ function wireMoreWorks() {
     if (moved) {
       suppressClick = true;
       setTimeout(() => { suppressClick = false; }, 0);
+      track.classList.remove('is-dragging');
       track.style.removeProperty('scroll-snap-type');
       track.style.removeProperty('user-select');
       if (track.hasPointerCapture(e.pointerId)) track.releasePointerCapture(e.pointerId);

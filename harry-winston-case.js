@@ -38,14 +38,14 @@
         <section class="nike-section" id="hw-overview">
           <div class="nike-section-head">
             <p class="nike-section-copy hw-intro-copy">${L(
-              '产品围绕「首页、作品、店铺、预约、我的」五大架构展开：首页首屏前置品牌大片与「查找品牌门店」「预约鉴赏」高意向入口，并建立可灵活复用的节日活动页规范（Campaign Guide）；作品体系覆盖高级珠宝、婚嫁、珠宝与腕表四大品类，结合多维筛选、明星同款、钻石 4C 与「温斯顿世界」中英双语工艺传承内容建立专业信任，并在详情页将行动收束至「联系专属顾问」与「预约鉴赏」。在「我的」会员中心，除心愿单（支持单品分享）、预约提醒与珠宝/腕表专业养护指南外，还通过定制壁纸、红包封面、表情包与会员生日专属祝福卡等微信原生轻量资产，降低高奢互动门槛并维系日常触达。',
+              '产品围绕「首页、作品、店铺、预约、我的」五大架构展开：首页首屏前置品牌大片与「查找品牌门店」「预约鉴赏」高意向入口，并建立可灵活复用的节日活动企划规范（Campaign Guide）；作品体系覆盖高级珠宝、婚嫁、珠宝与腕表四大品类，结合多维筛选、明星同款、钻石 4C 与「温斯顿世界」中英双语工艺传承内容建立专业信任，并在详情页将行动收束至「联系专属顾问」与「预约鉴赏」。在「我的」会员中心，除心愿单（支持单品分享）、预约提醒与珠宝/腕表专业养护指南外，还通过定制壁纸、红包封面、表情包与会员生日专属祝福卡等微信原生轻量资产，降低高奢互动门槛并维系日常触达。',
               'Structured around five core tabs (Home, Creations, Salons, Appointments, Profile), the home screen pairs high-jewellery campaigns with high-intent salon locator and viewing appointment entries, backed by a reusable seasonal Campaign Guide. Across High Jewellery, Bridal, Fine Jewellery and Timepieces, structured filtering, celebrity-worn stories, 4C diamond education and bilingual “World of Winston” heritage content build craft credibility while funnelling product detail actions to advisor contact and viewing bookings. Inside the member hub, wishlists with single-item sharing, appointment reminders and jewellery/timepiece care guides are paired with WeChat-native touchpoints — bespoke wallpapers, red-packet covers, stickers and personalised birthday cards — lowering luxury interaction barriers and sustaining ongoing engagement.'
             )}</p>
           </div>
 
           <div class="nike-plates">
             <figure class="nike-plate">
-              ${hwImg('hw-plate-1', 2676, 1470, L('HARRY WINSTON 官方精品小程序首页与节日活动页规范展示', 'HARRY WINSTON Mini Program home screen and Campaign Guide showcase'), false)}
+              ${hwImg('hw-plate-1', 2676, 1470, L('HARRY WINSTON 官方精品小程序首页与节日活动企划规范展示', 'HARRY WINSTON Mini Program home screen and Campaign Guide showcase'), false)}
             </figure>
             <figure class="nike-plate">
               ${hwImg('hw-plate-2', 2676, 1470, L('HARRY WINSTON 高级珠宝、婚嫁与腕表全品类鉴赏与筛选界面', 'HARRY WINSTON High Jewellery, Bridal and Timepieces catalogue and filtering screens'), false)}

@@ -23,7 +23,7 @@
           <h1>${L('SALOMON 品牌视觉与互动体验', 'SALOMON Visual &amp; Interactive Experience')}</h1>
           <div class="orbit-top-prose nike-top-prose">
             <p class="orbit-body">${L(
-              '长期参与 SALOMON 中国数字营销与会员体验项目，围绕品牌企划、会员嘉年华与移动端互动体验，持续负责视觉方向与界面设计。以下选取「ROAD TO THE FUTURE 未来之路」、「S/PLUS 新版会员周」「S/PLUS 会员嘉年华 · 越野大富翁」作为代表案例，呈现不同业务场景下的视觉语言与互动机制设计。',
+              '长期参与 SALOMON 中国数字营销与会员体验项目，围绕品牌企划、会员嘉年华与移动端互动体验，持续负责视觉方向与界面设计。以下选取「ROAD TO THE FUTURE 未来之路」、「S/PLUS 新版会员周」与「S/PLUS 会员嘉年华 · 越野大富翁」作为代表案例，呈现不同业务场景下的视觉语言与互动机制设计。',
               'Long-term involvement in SALOMON China’s digital marketing and member experience projects, leading visual direction and interface design across brand initiatives, member carnivals and mobile interactive experiences. Featured below are three representative projects — ROAD TO THE FUTURE, S/PLUS Member Week 2.0 and S/PLUS Member Carnival · Trail Monopoly — showcasing distinct visual languages and interaction mechanics across business scenarios.'
             )}</p>
           </div>

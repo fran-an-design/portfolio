@@ -3920,7 +3920,7 @@ html[lang^="en"] .work-intro-clients-list {
   margin-top: 0;
 }
 .work-page #work-heading {
-  text-transform: uppercase;
+  text-transform: none;
 }
 .work-heading {
   margin: 0;
@@ -3929,7 +3929,7 @@ html[lang^="en"] .work-intro-clients-list {
   line-height: 1.35;
   font-weight: 400;
   letter-spacing: 0.01em;
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--text);
 }
 
@@ -4996,10 +4996,61 @@ body.dark .client-logo-item img {
 .more-works .more-works-heading > h2 {
   text-align: left;
 }
+.more-works .more-works-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  flex: none;
+}
 .more-works .more-works-count {
   flex: none;
   font-variant-numeric: tabular-nums;
   color: var(--muted);
+}
+.more-works .more-works-arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.more-works .more-works-arrows[hidden] {
+  display: none;
+}
+.more-works .more-works-arrow {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  transition: opacity .2s ease, background-color .2s ease, border-color .2s ease;
+}
+.more-works .more-works-arrow svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.more-works .more-works-arrow:disabled {
+  opacity: 0.28;
+  cursor: default;
+  pointer-events: none;
+}
+.more-works .more-works-arrow:not(:disabled):hover {
+  background: var(--surface);
+}
+@media (hover: hover) and (pointer: fine) {
+  .more-works .more-works-track[data-count="4"] {
+    cursor: grab;
+  }
+  .more-works .more-works-track.is-dragging {
+    cursor: grabbing;
+  }
 }
 .more-works .more-works-track {
   --more-gap: clamp(12px, 1.25vw, 24px);
