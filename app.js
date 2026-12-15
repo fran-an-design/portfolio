@@ -42,36 +42,36 @@ const PROFILE = [
   ['8 年 UI 与视觉设计经验，3 年设计团队管理经验，长期主导国际运动、时装、珠宝及腕表品牌的数字产品与互动体验设计。',
    'Eight years in UI and visual design, including three years leading design teams, shaping digital products and interactive experiences for international sportswear, fashion, jewellery and watch brands.'],
   ['擅长从品牌基因与业务场景出发，将抽象的品牌语言转化为清晰、可扩展的界面系统与视觉规范。对字体、色彩、材质质感与信息层级有成熟把握，并已将 AI 工具融入日常设计工作流，用于概念探索、视觉辅助与交互原型验证。',
-   'I translate brand identity and business context into clear, scalable interface systems and visual guidelines, with a mature command of typography, colour, material craft and information hierarchy. I also integrate AI tools into my daily workflow for concept exploration, visual prototyping and interactive validation.'],
+   'Starting from brand DNA and business scenarios, I translate abstract brand language into clear, scalable interface systems and visual guidelines. I hold a mature command of typography, colour, material texture and information hierarchy, and integrate AI tools into my daily design workflow for concept exploration, visual assistance and interactive prototype validation.'],
   ['具备独立主导复杂项目与跨团队协作的能力：直接对接品牌方核心决策人，推进方案共识与落地；在团队内负责视觉方向定调、关键体验评审与组件标准建设，同时保持一线核心界面的深度参与。',
-   'I lead complex projects end to end and partner directly with brand stakeholders to align on design direction and execution. Within the team, I set visual standards, run design reviews and guide component consistency while staying hands-on across key screens.']
+   'Experienced in leading complex projects independently and collaborating across teams: I work directly with key brand decision-makers to drive alignment and delivery, while within the team I set visual direction, review critical experiences and build component standards—staying deeply hands-on across core interfaces.']
 ];
 // Company names in English are pinyin transliterations; confirm official English names with Fran.
 const EXPERIENCE = [
   { company: ['上海微央信息科技有限公司', 'Shanghai Weiyang Information Technology Co., Ltd.'], role: 'UI Design Lead', dates: '2024.08 – 2026.09', points: [
     ['主导 <b>Tiffany、Salomon、始祖鸟、Harry Winston、CHANEL、Cartier、Breitling、Wilson、Diageo 等品牌</b>的小程序 UI 与视觉设计，负责视觉方向、核心界面设计、UI 规范制定及组件库建设。', 'Led UI and visual design for WeChat Mini Programs across <b>Tiffany, Salomon, Arc’teryx, Harry Winston, CHANEL, Cartier, Breitling, Wilson, Diageo</b> and other brands, defining visual direction, designing key interfaces and developing UI guidelines and component libraries.'],
-    ['负责 <b>Salomon 等品牌</b>的 Campaign H5 创意设计，涵盖创意概念、视觉提案及互动界面设计。', 'Developed creative concepts, visual proposals and interactive interfaces for H5 campaigns for <b>Salomon</b> and other brands.'],
-    ['负责 <b>New Balance、adidas、Lacoste、Salomon 等品牌</b>的平面创意与视觉设计，涵盖活动视觉、图形设计及传播物料延展。', 'Created campaign visuals, graphic assets and communication materials for <b>New Balance, adidas, Lacoste, Salomon</b> and other brands.'],
-    ['直接对接品牌决策方，推动体验方向与视觉方案共识落地；统筹团队设计评审与组件规范建设，并深度主导核心项目的界面设计。', 'Partnered directly with brand stakeholders to align on design direction and execution, leading design reviews and component standards while staying hands-on across key interfaces.']
+    ['负责 <b>Salomon 等品牌</b>的 Campaign H5 创意设计，涵盖创意概念、视觉提案及互动界面设计。', 'Led creative design for Campaign H5 projects across <b>Salomon</b> and other brands, covering creative concepts, visual proposals and interactive interface design.'],
+    ['负责 <b>New Balance、adidas、Lacoste、Salomon 等品牌</b>的平面创意与视觉设计，涵盖活动视觉、图形设计及传播物料延展。', 'Directed graphic creative and visual design for <b>New Balance, adidas, Lacoste, Salomon</b> and other brands, covering campaign visuals, graphic design and communication rollouts.'],
+    ['直接对接品牌决策方，推动体验方向与视觉方案共识落地；统筹团队设计评审与组件规范建设，并深度主导核心项目的界面设计。', 'Partnered directly with brand decision-makers to drive alignment and delivery on experience direction and visual solutions; oversaw team design reviews and component standards while staying deeply hands-on in leading interface design for flagship projects.']
   ] },
   { company: ['上海艾硕广告有限公司', 'Shanghai Aishuo Advertising Co., Ltd.'], role: 'Senior UI Designer', dates: '2022.09 – 2024.05', points: [
-    ['负责 <b>Nike</b> 在 App、Web 及微信小程序的创意内容设计，涵盖 Social Retainer 与 Campaign H5，参与前期内容规划、创意构思及视觉设计。', 'Designed creative content for <b>Nike</b> across app, web and WeChat Mini Programs, covering social retainer work and H5 campaigns, from content planning to creative development and visual design.'],
-    ['主导 <b>始祖鸟、New Balance、Coach、Hermès、Armani、Miu Miu、积家、ICICLE、Lacoste、Stuart Weitzman、B&amp;O 等品牌</b>的小程序 UI 与视觉设计，根据品牌调性及项目需求确立视觉方向。', 'Led UI and visual design for Mini Programs across <b>Arc’teryx, New Balance, Coach, Hermès, Armani, Miu Miu, Jaeger-LeCoultre, ICICLE, Lacoste, Stuart Weitzman, B&amp;O</b> and other brands, defining visual direction in line with brand identity and project requirements.'],
-    ['参与品牌项目比稿及客户沟通，负责创意探索、视觉提案、核心页面设计与方案汇报。', 'Contributed to competitive pitches and client discussions, developing creative concepts, visual proposals and key interfaces, and presenting design solutions.'],
-    ['负责组内设计师的任务分配与设计评审，指导方案深化及视觉延展。', 'Coordinated design assignments and reviews, guiding visual development and design refinements within the team.']
+    ['负责 <b>Nike</b> 在 App、Web 及微信小程序的创意内容设计，涵盖 Social Retainer 与 Campaign H5，参与前期内容规划、创意构思及视觉设计。', 'Designed creative content for <b>Nike</b> across App, Web and WeChat Mini Programs, covering Social Retainer and Campaign H5 projects from early content planning and creative ideation to visual design.'],
+    ['主导 <b>始祖鸟、New Balance、Coach、Hermès、Armani、Miu Miu、积家、ICICLE、Lacoste、Stuart Weitzman、B&amp;O 等品牌</b>的小程序 UI 与视觉设计，根据品牌调性及项目需求确立视觉方向。', 'Led UI and visual design for WeChat Mini Programs across <b>Arc’teryx, New Balance, Coach, Hermès, Armani, Miu Miu, Jaeger-LeCoultre, ICICLE, Lacoste, Stuart Weitzman, B&amp;O</b> and other brands, defining visual direction in line with brand identity and project requirements.'],
+    ['参与品牌项目比稿及客户沟通，负责创意探索、视觉提案、核心页面设计与方案汇报。', 'Participated in brand pitches and client communications, handling creative exploration, visual proposals, key screen design and solution presentations.'],
+    ['负责组内设计师的任务分配与设计评审，指导方案深化及视觉延展。', 'Managed task allocation and design reviews for team designers, guiding design development and visual rollouts.']
   ] },
   { company: ['上海盖比商务咨询有限公司', 'Shanghai Gaibi Business Consulting Co., Ltd.'], role: 'Senior UI Designer', dates: '2021.08 – 2022.07', points: [
-    ['负责 <b>Nike、Richard Mille 等品牌</b>的 Campaign H5 界面与视觉设计，同时承担公司官网设计。', 'Designed interfaces and campaign visuals for H5 projects for <b>Nike, Richard Mille</b> and other brands, alongside the company’s website.'],
-    ['负责 <b>Salomon、Penhaligon’s 等品牌</b>的微信公众号视觉设计，涵盖图像编排及内容视觉表现。', 'Created visual content and editorial layouts for <b>Salomon, Penhaligon’s</b> and other brands across WeChat Official Accounts.'],
-    ['协调组内美术人员的日常工作，提供设计指导并跟进项目交付。', 'Coordinated daily design assignments, provided design guidance and followed through on project delivery.']
+    ['负责 <b>Nike、Richard Mille 等品牌</b>的 Campaign H5 界面与视觉设计，同时承担公司官网设计。', 'Designed interfaces and visuals for Campaign H5 projects across <b>Nike, Richard Mille</b> and other brands, while also designing the company’s official website.'],
+    ['负责 <b>Salomon、Penhaligon’s 等品牌</b>的微信公众号视觉设计，涵盖图像编排及内容视觉表现。', 'Designed WeChat Official Account visuals for <b>Salomon, Penhaligon’s</b> and other brands, covering image art direction, layout and visual storytelling.'],
+    ['协调组内美术人员的日常工作，提供设计指导并跟进项目交付。', 'Coordinated daily workflows for visual artists on the team, providing design guidance and seeing projects through to delivery.']
   ] },
   { company: ['上海键川居商务有限公司', 'Shanghai Jianchuanju Business Co., Ltd.'], role: 'UI Designer', dates: '2019.08 – 2021.06', points: [
-    ['负责公司小程序及官网的 UI 设计，包括界面布局、视觉设计及日常迭代。', 'Designed and maintained the company’s website and WeChat Mini Program, covering interface layouts, visual design and ongoing updates.'],
-    ['负责英国留学类微信公众号的图文排版与视觉设计。', 'Created editorial layouts and visual content for a WeChat Official Account focused on studying in the UK.']
+    ['负责公司小程序及官网的 UI 设计，包括界面布局、视觉设计及日常迭代。', 'Handled UI design for the company’s WeChat Mini Program and official website, including interface layout, visual design and routine iterations.'],
+    ['负责英国留学类微信公众号的图文排版与视觉设计。', 'Handled editorial layout and visual design for a UK-study WeChat Official Account.']
   ] },
   { company: ['前海注艺文化影视有限公司', 'Qianhai Zhuyi Culture &amp; Film Co., Ltd.'], role: 'UI Designer', dates: '2018.07 – 2019.06', points: [
-    ['负责公司官网的界面设计与日常更新。', 'Designed and maintained the company’s website interface.'],
-    ['负责企业宣传及平面视觉设计。', 'Created corporate promotional materials and graphic designs.']
+    ['负责公司官网的界面设计与日常更新。', 'Designed the company’s website interface and handled ongoing updates.'],
+    ['负责企业宣传及平面视觉设计。', 'Handled corporate promotional and graphic visual design.']
   ] }
 ];
 const EDUCATION = { school: ['中北大学信息商务学院', 'Information and Business College, North University of China'], degree: ['本科', 'Bachelor’s degree'], dates: '2014 – 2018' };
@@ -81,15 +81,20 @@ const projects = [
     slug: 'orbit',
     coverTitle: 'Tiffany',
     cover: 'assets/home-tiffany.webp',
+    coverDims: [2048, 1013],
+    coverSm: [1440, 'assets/home-tiffany-sm.webp?v=1'],
     workCover: 'assets/work-tiffany.webp',
+    workDims: [1200, 1008],
+    workSm: [860, 'assets/work-tiffany-sm.webp?v=1'],
+    detailCover: ['assets/tiffany-v3/img-01-white-sm.webp?v=4', 'assets/tiffany-v3/img-01-white.webp?v=4'],
     workScrim: true,
     client: 'Tiffany',
     category: ['CRM 会员小程序', 'CRM membership Mini Program'],
     tags: ['UX', 'AI', 'UI'],
     skills: ['UX', 'AI', 'UI'],
-    homeTitle: ['会员体验升级', 'Member Experience'],
-    title: ['会员体验升级', 'Member Experience'],
-    description: ['AI 求婚策划、作品预约与购后服务', 'AI proposal planning, boutique booking and aftercare'],
+    homeTitle: ['会员体验升级', 'Member Experience Upgrade'],
+    title: ['会员体验升级', 'Member Experience Upgrade'],
+    description: ['AI 求婚策划、作品预约与购后服务', 'AI proposal planning, piece viewing appointments and post-purchase service'],
     image: 'assets/home-tiffany.webp',
     role: '',
     year: '2025',
@@ -101,13 +106,18 @@ const projects = [
     slug: 'arcteryx',
     coverTitle: "Arc'teryx",
     cover: 'assets/home-arcteryx.webp?v=2',
+    coverDims: [1147, 1442],
+    coverSm: [860, 'assets/home-arcteryx-sm.webp?v=2'],
     workCover: 'assets/work-arcteryx.webp?v=2',
+    workDims: [1716, 1442],
+    workSm: [860, 'assets/work-arcteryx-sm.webp?v=2'],
+    detailCover: ['assets/arcteryx/cover-mockup-white-sm.webp?v=8', 'assets/arcteryx/cover-mockup-white.webp?v=8'],
     client: "ARC'TERYX",
     category: ['CRM 会员小程序', 'CRM membership Mini Program'],
     tags: ['UI', 'VISUAL', 'SYSTEM'],
     skills: ['UI', 'Visual'],
-    homeTitle: ['以山地文化定义会员身份', 'Membership Identity Inspired by Alpine Culture'],
-    title: ['以山地文化定义会员身份', 'Membership Identity Inspired by Alpine Culture'],
+    homeTitle: ['以山地文化定义会员身份', 'Defining Member Identity Through Alpine Culture'],
+    title: ['以山地文化定义会员身份', 'Defining Member Identity Through Alpine Culture'],
     description: ['会员视觉识别与数字体验设计', 'Membership visual identity and digital experience design'],
     image: 'assets/home-arcteryx.webp?v=2',
     role: 'UI Design Lead',
@@ -120,14 +130,19 @@ const projects = [
     slug: 'field',
     coverTitle: 'Salomon',
     cover: 'assets/home-salomon.webp?v=2',
+    coverDims: [1147, 1442],
+    coverSm: [860, 'assets/home-salomon-sm.webp?v=2'],
     workCover: 'assets/work-salomon.webp?v=2',
+    workDims: [1716, 1442],
+    workSm: [860, 'assets/work-salomon-sm.webp?v=2'],
+    detailCover: ['assets/home-salomon-sm.webp?v=2', 'assets/home-salomon.webp?v=2'],
     client: 'SALOMON',
-    category: ['创意视觉 · 互动体验', 'Visual &amp; Interactive Design'],
+    category: ['创意视觉 · 互动体验', 'Creative Visuals · Interactive Experience'],
     tags: ['VISUAL', 'INTERACTIVE'],
     skills: ['Visual', 'Interactive'],
-    homeTitle: ['品牌视觉与互动体验', 'Visual &amp; Interactive Experience'],
-    title: ['品牌视觉与互动体验', 'Visual &amp; Interactive Experience'],
-    description: ['把山野速度感转译为移动端互动体验', 'Translating trail performance into an interactive mobile experience'],
+    homeTitle: ['品牌视觉与互动体验', 'Brand Visuals &amp; Interactive Experience'],
+    title: ['品牌视觉与互动体验', 'Brand Visuals &amp; Interactive Experience'],
+    description: ['把山野速度感转译为移动端互动体验', 'Translating mountain speed into an interactive mobile experience'],
     image: 'assets/home-salomon.webp?v=2',
     role: 'Art direction, Campaign H5',
     year: '2024',
@@ -138,14 +153,19 @@ const projects = [
     slug: 'nike',
     coverTitle: 'Nike',
     cover: 'assets/home-nike.webp?v=2',
+    coverDims: [1147, 1442],
+    coverSm: [860, 'assets/home-nike-sm.webp?v=2'],
     workCover: 'assets/work-nike.webp?v=2',
+    workDims: [1716, 1442],
+    workSm: [860, 'assets/work-nike-sm.webp?v=2'],
+    detailCover: ['assets/nike/nike-cover-sm.webp?v=1', 'assets/nike/nike-cover.webp?v=1'],
     client: 'NIKE',
-    category: ['Social &amp; Campaign · 数字体验', 'Social &amp; Campaign · Digital experience'],
+    category: ['Social &amp; Campaign · 数字体验', 'Social &amp; Campaign · Digital Experience'],
     tags: ['UI', 'VISUAL', 'INTERACTIVE'],
     skills: ['UI', 'Visual', 'Interactive'],
-    homeTitle: ['数字互动体验精选', 'Interactive Campaigns'],
-    title: ['数字互动体验精选', 'Interactive Campaigns'],
-    description: ['品牌数字营销与移动端互动体验设计', 'Brand digital marketing and mobile interactive experiences'],
+    homeTitle: ['数字互动体验精选', 'Selected Digital Interactive Experiences'],
+    title: ['数字互动体验精选', 'Selected Digital Interactive Experiences'],
+    description: ['品牌数字营销与移动端互动体验设计', 'Brand digital marketing and mobile interactive experience design'],
     image: 'assets/home-nike.webp?v=2',
     role: 'Senior UI Designer',
     year: '2023',
@@ -167,7 +187,7 @@ function renderProjectPager(slug) {
       <h2 class="work-card-title">More Works</h2>
       <span class="work-card-brand more-works-count">01 / ${total}</span>
     </div>
-    <div class="more-works-track" data-count="${others.length}" tabindex="0" role="region" aria-label="More Works">${others.map(workCard).join('')}</div>
+    <div class="more-works-track" data-count="${others.length}" tabindex="0" role="region" aria-label="More Works">${others.map((p, idx) => workCard(p, idx, false)).join('')}</div>
   </nav>`;
 }
 window.renderProjectPager = renderProjectPager;
@@ -176,10 +196,15 @@ const projectTagsHTML = (project) => `
       <div class="work-card-tags" aria-label="${L('设计领域', 'Disciplines')}">
         ${(project.tags || []).map((tag) => `<span class="work-tag">${tag}</span>`).join('')}
       </div>`;
+const responsiveImgAttrs = (fullUrl, dims, sm, sizes) => {
+  const wh = dims ? ` width="${dims[0]}" height="${dims[1]}"` : '';
+  const ss = sm && dims ? ` srcset="${sm[1]} ${sm[0]}w, ${fullUrl} ${dims[0]}w" sizes="${sizes}"` : '';
+  return `${wh}${ss}`;
+};
 const homeCard = (project) => `
   <a class="home-card" href="#/work/${project.slug}">
     <div class="home-card-media">
-      <img src="${project.cover}" alt="${project.coverTitle}" loading="lazy" decoding="async">
+      <img src="${project.cover}"${responsiveImgAttrs(project.cover, project.coverDims, project.coverSm, '(max-width: 640px) 280px, (max-width: 1024px) 50vw, 33vw')} alt="${project.coverTitle}" loading="lazy" decoding="async">
     </div>
     <div class="home-card-copy">
       <p class="home-card-brand">${project.coverTitle}</p>
@@ -189,7 +214,7 @@ const homeCard = (project) => `
       </div>
     </div>
   </a>`;
-const clientLogoItemHTML = (logo, decorative) => `<div class="client-logo-item" data-brand="${logo.name}"><img src="${logo.url}" alt="${decorative ? '' : logo.name}" width="${logo.w}" height="${logo.h}" decoding="async"></div>`;
+const clientLogoItemHTML = (logo, decorative) => `<div class="client-logo-item" data-brand="${logo.name}"><img src="${logo.url}" alt="${decorative ? '' : logo.name}" width="${logo.w}" height="${logo.h}" decoding="async" fetchpriority="low"></div>`;
 const clientLogoRowHTML = () => `<div class="client-logo-row"><div class="client-logo-marquee" aria-label="Selected client logos"><div class="client-logo-track"><div class="client-logo-group">${CLIENT_LOGOS.map((logo) => clientLogoItemHTML(logo, false)).join('')}</div><div class="client-logo-group" aria-hidden="true">${CLIENT_LOGOS.map((logo) => clientLogoItemHTML(logo, true)).join('')}</div></div></div></div>`;
 const home = () => {
   const hero = projects[0];
@@ -200,9 +225,9 @@ const home = () => {
         <h1 class="home-hero-title">${L('Hi，我是刘靖<br>一名 <span class="home-hero-role">UI Design Lead</span>', 'Hi, I’m Fran Liu<br><span class="home-hero-role">UI Design Lead</span>')}</h1>
       </div>
       <div class="home-hero-right">
-        <p class="home-hero-lead">${L('8 年 UI 与视觉设计经验，3 年设计团队管理经验<br>长期主导国际运动、高奢、珠宝<br>及腕表品牌的数字产品与体验设计', '8 years in UI &amp; visual design, with 3 years leading design teams — shaping digital products and experiences for international sportswear, luxury, jewellery and watch brands.')}</p>
+        <p class="home-hero-lead">${L('8 年 UI 与视觉设计经验，3 年设计团队管理经验<br>长期主导国际运动、高奢、珠宝<br>及腕表品牌的数字产品与体验设计', '8 years in UI &amp; visual design, with 3 years in design team management — leading digital product and experience design for international sportswear, luxury, jewellery and watch brands.')}</p>
         <div class="home-hero-meta">
-          <p class="home-hero-sub">${L('擅长将国际品牌的视觉美学转化为高完成度的数字产品界面、视觉系统与互动体验<br>兼顾信息层级、交互逻辑与视觉质感<br>覆盖移动端产品、品牌会员体验及品牌活动页', 'Translating international brand aesthetics into crafted digital product interfaces, visual systems and interactive experiences — balancing hierarchy, interaction logic and visual craft across mobile products, CRM ecosystems and brand campaigns.')}</p>
+          <p class="home-hero-sub">${L('擅长将国际品牌的视觉美学转化为高完成度的数字产品界面、视觉系统与互动体验<br>兼顾信息层级、交互逻辑与视觉质感<br>覆盖移动端产品、品牌会员体验及品牌活动页', 'Translating international brand aesthetics into finely crafted digital product interfaces, visual systems and interactive experiences — balancing information hierarchy, interaction logic and visual craft across mobile products, brand membership experiences and campaign pages.')}</p>
           <div class="home-hero-clients">
             <p class="home-hero-clients-label">Selected clients</p>
             <p class="home-hero-clients-list">${CLIENTS.map((c) => `<span>${c}</span>`).join(L('、', ', '))}...</p>
@@ -215,7 +240,7 @@ const home = () => {
   </section>
   <section class="home-feature" id="selected-work" aria-labelledby="home-feature-title">
     <a class="home-feature-banner" href="#/work/${hero.slug}">
-      <img class="home-feature-img" src="${hero.cover}" alt="${hero.coverTitle}" loading="eager" decoding="async">
+      <img class="home-feature-img" src="${hero.cover}"${responsiveImgAttrs(hero.cover, hero.coverDims, hero.coverSm, '(max-width: 640px) 480px, 100vw')} alt="${hero.coverTitle}" loading="eager" fetchpriority="high" decoding="async">
       <span class="home-feature-scrim" aria-hidden="true"></span>
       <div class="home-feature-copy">
         <div class="home-feature-text">
@@ -229,7 +254,7 @@ const home = () => {
       </div>
     </a>
   </section>
-  <section class="home-grid-section" aria-label="${L('更多作品', 'More selected works')}">
+  <section class="home-grid-section" aria-label="${L('更多作品', 'More works')}">
     <div class="home-grid">${secondary.map(homeCard).join('')}</div>
     <div class="home-more-wrap">
       <a class="home-pill" href="#/work">View more</a>
@@ -245,12 +270,15 @@ const filteredWorkProjects = () => projects.filter((p) => {
   return brandMatch && skillMatch;
 });
 const workGridContent = (list) => list.length
-  ? list.map(workCard).join('')
+  ? list.map((p, idx) => workCard(p, idx, true)).join('')
   : `<p class="work-empty" role="status">${L('没有符合当前筛选条件的项目，请切换筛选。', 'No matching projects. Try another filter.')}</p>`;
-const workCard = (project) => `
+const workCard = (project, idx = 99, eagerAboveFold = false) => {
+  const isEager = Boolean(eagerAboveFold && idx < 2);
+  const fullUrl = project.workCover || project.cover;
+  return `
   <a class="work-card" href="#/work/${project.slug}" data-brand="${project.coverTitle}">
     <div class="work-card-media"${project.workScrim ? ' data-scrim="true"' : ''}>
-      <img src="${project.workCover || project.cover}" alt="${project.coverTitle}" loading="lazy" decoding="async">
+      <img src="${fullUrl}"${responsiveImgAttrs(fullUrl, project.workDims, project.workSm, '(max-width: 640px) 280px, (max-width: 1024px) 50vw, 50vw')} alt="${project.coverTitle}" loading="${isEager ? 'eager' : 'lazy'}"${isEager ? ' fetchpriority="high"' : ''} decoding="async">
     </div>
     <div class="work-card-copy">
       <div class="work-card-text">
@@ -262,6 +290,7 @@ const workCard = (project) => `
       </div>${projectTagsHTML(project)}
     </div>
   </a>`;
+};
 const work = () => {
   const brands = workBrands();
   if (activeWorkBrand !== 'all' && !brands.includes(activeWorkBrand)) activeWorkBrand = 'all';
@@ -296,10 +325,10 @@ const chapters = [
   {id:'challenge',group:'THE PROBLEM',title:'The challenge',label:'THE CONTEXT',lead:'A good idea needs a clear problem to solve.',paragraphs:['The starting point was a familiar tension: people had more tools and more choices than ever, but finding a clear path through them still took too much effort. The experience needed to feel easier without hiding the complexity behind it.','We began by listening to the people who would use it, mapping their everyday routines, and identifying the moments where uncertainty slowed them down. The goal was to create a useful foundation rather than add another layer of noise.'],insight:{label:'THE OPPORTUNITY',title:'Make a complex journey feel clear, useful, and human.',body:'Align people around the problem before deciding what to build.'}},
   {id:'people',group:'THE PROBLEM',title:'Understanding the people',label:'RESEARCH',lead:'Start with the people, not the interface.',paragraphs:['We spoke with a small group of representative users and watched how they worked. Their individual needs were different, but a pattern emerged: everyone wanted to understand what mattered now and what to do next.','We turned those observations into a set of opportunity areas. They helped the team agree on priorities before moving into screens, components, or visual polish.']},
   {id:'direction',group:'KEY DECISIONS',title:'Finding a direction',label:'THE APPROACH',lead:'Make the important things feel obvious.',paragraphs:['The direction was built around three principles: give people a clear starting point, keep decisions understandable, and make the experience flexible enough to grow with them.','Instead of designing a collection of separate screens, we treated the product as a connected system. Every interaction had a role in helping people move forward with confidence.']},
-  {id:'structure',group:'KEY DECISIONS',title:'01  Shape the structure',label:'DECISION 01 OF 04',lead:'A simple structure creates room for everything else.',paragraphs:['We organized the experience around the things people were trying to accomplish. Navigation, content and actions followed the same logic, making the product feel consistent from the first visit onward.','Early sketches let us test the structure quickly. We kept the parts that helped people orient themselves and removed anything that made the journey harder to explain.'],figure:{src:'assets/line-form.png',alt:'Original line illustration for the {client} demo case study',caption:'Exploring the system, one idea at a time · Demo illustration'}},
+  {id:'structure',group:'KEY DECISIONS',title:'01  Shape the structure',label:'DECISION 01 OF 04',lead:'A simple structure creates room for everything else.',paragraphs:['We organized the experience around the things people were trying to accomplish. Navigation, content and actions followed the same logic, making the product feel consistent from the first visit onward.','Early sketches let us test the structure quickly. We kept the parts that helped people orient themselves and removed anything that made the journey harder to explain.'],figure:{src:'assets/line-form.webp',alt:'Original line illustration for the {client} demo case study',caption:'Exploring the system, one idea at a time · Demo illustration'}},
   {id:'system',group:'KEY DECISIONS',title:'02  Build a visual system',label:'DECISION 02 OF 04',lead:'One visual language, many thoughtful details.',paragraphs:['A small set of type, spacing, color and interaction rules gave the work a shared rhythm. The system was intentionally practical: expressive enough to feel distinct, and simple enough for a team to use every day.','Components were designed together with their states, so empty screens, loading moments and small transitions felt like part of the same experience.']},
   {id:'prototype',group:'KEY DECISIONS',title:'03  Make it tangible',label:'DECISION 03 OF 04',lead:'A prototype is a better conversation than a promise.',paragraphs:['We made an interactive prototype early and put it in front of people. Seeing the work in motion exposed questions that static layouts had left unanswered.','Each round brought the experience closer to the way people actually think and work. Small improvements to hierarchy, timing and feedback added up to a much calmer whole.'],comparison:{left:{label:'BEFORE',title:'A collection of disconnected ideas.',body:'Different paths, different rules, and no clear shared direction.'},right:{label:'THE APPROACH',title:'One connected experience.',body:'A flexible system that helps people understand where to go next.'}}},
-  {id:'refine',group:'KEY DECISIONS',title:'04  Refine the details',label:'DECISION 04 OF 04',lead:'The details are where the idea becomes real.',paragraphs:['We worked through the less visible moments: what happens when a person changes their mind, encounters an empty state, or returns after time away. Those moments shaped the experience as much as the main flow.','The result is a foundation designed to evolve. It gives the team a common language while leaving space for new needs and unexpected ideas.'],figure:{src:'assets/line-field.png',alt:'Original line illustration for the {client} demo case study',caption:'Exploring the system, one idea at a time · Demo illustration'}},
+  {id:'refine',group:'KEY DECISIONS',title:'04  Refine the details',label:'DECISION 04 OF 04',lead:'The details are where the idea becomes real.',paragraphs:['We worked through the less visible moments: what happens when a person changes their mind, encounters an empty state, or returns after time away. Those moments shaped the experience as much as the main flow.','The result is a foundation designed to evolve. It gives the team a common language while leaving space for new needs and unexpected ideas.'],figure:{src:'assets/line-field.webp',alt:'Original line illustration for the {client} demo case study',caption:'Exploring the system, one idea at a time · Demo illustration'}},
   {id:'outcome',group:'RESULTS',title:'The outcome',label:'RESULTS',lead:'A clearer experience, and a stronger foundation for what comes next.',paragraphs:['The final concept brings strategy, interaction and visual design together in one coherent experience. It is designed to make the next step clearer for the people using it and the people building it.','This is an illustrative demo case study. Replace these sections with your own research, decisions, process images and verified outcomes when your project is ready.']},
   {id:'reflection',group:'RESULTS',title:'What I learned',label:'REFLECTION',lead:'Good design makes space for better questions.',paragraphs:['The most useful work happened when we made our assumptions visible and invited people into the process early. That approach created shared understanding and helped the team focus on what would matter most.','If we continued, we would test the concept with a wider range of people, measure the experience over time, and use what we learned to guide the next iteration.']}
 ];
@@ -750,7 +779,43 @@ function wireMoreWorks() {
   updateCount();
 }
 
-function wire(){renderCleanups.forEach(fn=>fn());renderCleanups=[];if(workFilterLiquid){workFilterLiquid.destroy();workFilterLiquid=null;}if(workBrandIndicator){workBrandIndicator.destroy();workBrandIndicator=null;}initArtwork();wireClientMarquee();wireHeroAlignment();wireMoreWorks();const workGrid=main.querySelector('#work-grid');if(workGrid){const brandTrack=main.querySelector('#work-filter-track');const brandIndicator=brandTrack?.querySelector('.work-brand-indicator');const brandButtons=[...main.querySelectorAll('[data-work-brand]')];const skillTrack=main.querySelector('#work-skill-track');const skillButtons=[...main.querySelectorAll('[data-work-skill]')];if(brandTrack&&brandIndicator){workBrandIndicator=attachLiquidRailIndicator(brandTrack,brandIndicator,brandButtons);}if(skillTrack&&typeof attachLiquidTabs==='function'){workFilterLiquid=attachLiquidTabs(skillTrack,{itemSelector:'[data-work-skill]',drawSlots:true,activeClass:'is-active'});}const refreshWorkGrid=()=>{workGrid.innerHTML=workGridContent(filteredWorkProjects());workGrid.classList.remove('is-switching');void workGrid.offsetWidth;workGrid.classList.add('is-switching');if(typeof window.initSukiMotion==='function')window.initSukiMotion();};brandButtons.forEach(btn=>btn.addEventListener('click',()=>{const chosen=btn.dataset.workBrand;activeWorkBrand=chosen===activeWorkBrand&&chosen!=='all'?'all':chosen;let activeBtn=null;brandButtons.forEach(b=>{const on=b.dataset.workBrand===activeWorkBrand;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on));if(on)activeBtn=b;});if(workBrandIndicator&&activeBtn)workBrandIndicator.setActive(activeBtn,{animate:true});refreshWorkGrid();}));skillButtons.forEach(btn=>btn.addEventListener('click',()=>{const chosen=btn.dataset.workSkill;activeWorkSkill=chosen===activeWorkSkill&&chosen!=='all'?'all':chosen;let activeBtn=null;skillButtons.forEach(b=>{const on=b.dataset.workSkill===activeWorkSkill;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on));if(on)activeBtn=b;});if(workFilterLiquid&&activeBtn)workFilterLiquid.setActive(activeBtn,{animate:true});refreshWorkGrid();}));}document.querySelectorAll('[data-case-target]').forEach(button=>button.addEventListener('click',()=>{suppressNavToggleUntil=performance.now()+1100;const prev=main.querySelector('[data-case-target].active');if(prev&&prev!==button){prev.classList.remove('active');prev.removeAttribute('aria-current');}button.classList.add('active');button.setAttribute('aria-current','location');keepChapterTabVisible(button);document.getElementById('case-'+button.dataset.caseTarget)?.scrollIntoView({block:'start'})}));document.querySelectorAll('.line-art').forEach(card=>{card.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=card.getBoundingClientRect();card.style.setProperty('--move-x',((e.clientX-r.left)/r.width-.5)*12+'px');card.style.setProperty('--move-y',((e.clientY-r.top)/r.height-.5)*10+'px')});card.addEventListener('pointerleave',()=>{card.style.setProperty('--move-x','0px');card.style.setProperty('--move-y','0px')})});let scrollWork=document.querySelector('[data-scroll-work]');if(scrollWork)scrollWork.addEventListener('click',e=>{e.preventDefault();document.querySelector('#selected-work').scrollIntoView({behavior:'smooth'})});let copy=document.querySelector('#copy-email');if(copy)copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(EMAIL);copy.innerHTML='Copied ✓';setTimeout(()=>copy.innerHTML='Copy '+COPY_ICON,2000)}catch{copy.textContent=EMAIL}});let form=document.querySelector('#contact-form');if(form)form.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form);const subject=encodeURIComponent(`Portfolio inquiry from ${d.get('name')}`);const body=encodeURIComponent(`${d.get('message')}\n\nFrom: ${d.get('name')} (${d.get('email')})`);location.href=`mailto:${EMAIL}?subject=${subject}&body=${body}`;form.querySelector('.form-status').textContent='Your email app will open with your message ready to send.'});if(typeof window.initSukiMotion==='function')window.initSukiMotion();}
+const prefetchedCovers = new Set();
+function prefetchDetailCover(slug) {
+  const conn = navigator.connection;
+  if (conn && (conn.saveData || /2g/.test(conn.effectiveType || ''))) return;
+  const project = projects.find((p) => p.slug === slug);
+  if (!project || !project.detailCover) return;
+  const url = window.innerWidth <= 640 ? project.detailCover[0] : project.detailCover[1];
+  if (!url || prefetchedCovers.has(url)) return;
+  prefetchedCovers.add(url);
+  const im = new Image();
+  im.decoding = 'async';
+  im.src = url;
+}
+function wireProjectPrefetch() {
+  const links = [...main.querySelectorAll('a[href^="#/work/"]')];
+  if (!links.length) return;
+  const slugs = [];
+  links.forEach((a) => {
+    const slug = (a.getAttribute('href') || '').replace('#/work/', '').split('/')[0];
+    if (!slug) return;
+    if (!slugs.includes(slug)) slugs.push(slug);
+    const warm = () => prefetchDetailCover(slug);
+    a.addEventListener('pointerenter', warm, { passive: true, once: true });
+    a.addEventListener('touchstart', warm, { passive: true, once: true });
+  });
+  // Gently warm visible project detail covers on Home/Work once initial paint settles
+  if (main.querySelector('.home-hero, .work-catalog')) {
+    const tid = setTimeout(() => {
+      const warmAll = () => slugs.forEach((s) => prefetchDetailCover(s));
+      if (typeof requestIdleCallback === 'function') requestIdleCallback(warmAll, { timeout: 2000 });
+      else warmAll();
+    }, 1200);
+    renderCleanups.push(() => clearTimeout(tid));
+  }
+}
+
+function wire(){renderCleanups.forEach(fn=>fn());renderCleanups=[];if(workFilterLiquid){workFilterLiquid.destroy();workFilterLiquid=null;}if(workBrandIndicator){workBrandIndicator.destroy();workBrandIndicator=null;}initArtwork();wireClientMarquee();wireHeroAlignment();wireMoreWorks();wireProjectPrefetch();const workGrid=main.querySelector('#work-grid');if(workGrid){const brandTrack=main.querySelector('#work-filter-track');const brandIndicator=brandTrack?.querySelector('.work-brand-indicator');const brandButtons=[...main.querySelectorAll('[data-work-brand]')];const skillTrack=main.querySelector('#work-skill-track');const skillButtons=[...main.querySelectorAll('[data-work-skill]')];if(brandTrack&&brandIndicator){workBrandIndicator=attachLiquidRailIndicator(brandTrack,brandIndicator,brandButtons);}if(skillTrack&&typeof attachLiquidTabs==='function'){workFilterLiquid=attachLiquidTabs(skillTrack,{itemSelector:'[data-work-skill]',drawSlots:true,activeClass:'is-active'});}const refreshWorkGrid=()=>{workGrid.innerHTML=workGridContent(filteredWorkProjects());workGrid.classList.remove('is-switching');void workGrid.offsetWidth;workGrid.classList.add('is-switching');if(typeof window.initSukiMotion==='function')window.initSukiMotion();};brandButtons.forEach(btn=>btn.addEventListener('click',()=>{const chosen=btn.dataset.workBrand;activeWorkBrand=chosen===activeWorkBrand&&chosen!=='all'?'all':chosen;let activeBtn=null;brandButtons.forEach(b=>{const on=b.dataset.workBrand===activeWorkBrand;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on));if(on)activeBtn=b;});if(workBrandIndicator&&activeBtn)workBrandIndicator.setActive(activeBtn,{animate:true});refreshWorkGrid();}));skillButtons.forEach(btn=>btn.addEventListener('click',()=>{const chosen=btn.dataset.workSkill;activeWorkSkill=chosen===activeWorkSkill&&chosen!=='all'?'all':chosen;let activeBtn=null;skillButtons.forEach(b=>{const on=b.dataset.workSkill===activeWorkSkill;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on));if(on)activeBtn=b;});if(workFilterLiquid&&activeBtn)workFilterLiquid.setActive(activeBtn,{animate:true});refreshWorkGrid();}));}document.querySelectorAll('[data-case-target]').forEach(button=>button.addEventListener('click',()=>{suppressNavToggleUntil=performance.now()+1100;const prev=main.querySelector('[data-case-target].active');if(prev&&prev!==button){prev.classList.remove('active');prev.removeAttribute('aria-current');}button.classList.add('active');button.setAttribute('aria-current','location');keepChapterTabVisible(button);document.getElementById('case-'+button.dataset.caseTarget)?.scrollIntoView({block:'start'})}));document.querySelectorAll('.line-art').forEach(card=>{card.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=card.getBoundingClientRect();card.style.setProperty('--move-x',((e.clientX-r.left)/r.width-.5)*12+'px');card.style.setProperty('--move-y',((e.clientY-r.top)/r.height-.5)*10+'px')});card.addEventListener('pointerleave',()=>{card.style.setProperty('--move-x','0px');card.style.setProperty('--move-y','0px')})});let scrollWork=document.querySelector('[data-scroll-work]');if(scrollWork)scrollWork.addEventListener('click',e=>{e.preventDefault();document.querySelector('#selected-work').scrollIntoView({behavior:'smooth'})});let copy=document.querySelector('#copy-email');if(copy)copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(EMAIL);copy.innerHTML='Copied ✓';setTimeout(()=>copy.innerHTML='Copy '+COPY_ICON,2000)}catch{copy.textContent=EMAIL}});let form=document.querySelector('#contact-form');if(form)form.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form);const subject=encodeURIComponent(`Portfolio inquiry from ${d.get('name')}`);const body=encodeURIComponent(`${d.get('message')}\n\nFrom: ${d.get('name')} (${d.get('email')})`);location.href=`mailto:${EMAIL}?subject=${subject}&body=${body}`;form.querySelector('.form-status').textContent='Your email app will open with your message ready to send.'});if(typeof window.initSukiMotion==='function')window.initSukiMotion();}
 const THEME_KEY='fran-theme-session';try{localStorage.removeItem('fran-theme')}catch(e){}const toggle=document.querySelector('.theme-toggle');function setTheme(dark,persist=true){document.body.classList.toggle('dark',dark);toggle.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');if(persist){try{sessionStorage.setItem(THEME_KEY,dark?'dark':'light')}catch(e){}}window.dispatchEvent(new Event('portfolio-theme-change'))}let savedTheme=null;try{savedTheme=sessionStorage.getItem(THEME_KEY)}catch(e){}setTheme(savedTheme!=='light',false);toggle.addEventListener('click',()=>setTheme(!document.body.classList.contains('dark'),true));const langToggle=document.querySelector('.lang-toggle');function syncLangToggle(){if(!langToggle)return;langToggle.textContent=L('EN','中');langToggle.setAttribute('aria-label',L('Switch to English','切换到中文'));langToggle.setAttribute('lang',L('en','zh-CN'));}syncLangToggle();if(langToggle)langToggle.addEventListener('click',()=>{currentLang=currentLang==='en'?'zh':'en';try{localStorage.setItem(LANG_KEY,currentLang)}catch(e){}applyLangAttr();syncLangToggle();render({keepPosition:true});});window.addEventListener('scroll',()=>{syncHeaderCompact();syncCaseHeaderOnScroll();updateReading()},{passive:true});window.addEventListener('hashchange',render);document.querySelector('#back-top').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 
 function keepChapterTabVisible(button) {

@@ -5204,7 +5204,7 @@ body.dark .case-arc .arc-cover {
   height: auto;
   max-height: none;
   margin: 56px 0 0;
-  background: transparent;
+  background: var(--surface);
   overflow: hidden;
 }
 .case-nike .nike-cover img {
@@ -5252,6 +5252,7 @@ body.dark .case-arc .arc-cover {
   margin: 0;
   width: 100%;
   overflow: hidden;
+  background: var(--surface);
 }
 .case-nike .nike-plate img {
   display: block;
