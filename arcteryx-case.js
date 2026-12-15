@@ -2,14 +2,17 @@
   const ASSET_BASE = 'assets/arcteryx';
 
   const DIMS = {
-    'cover-mockup-white': [2800, 1320],
-    'cover-mockup-black': [2800, 1320],
+    'cover-mockup-white': [2676, 1324],
+    'cover-mockup-black': [2676, 1324],
     'plate-pitch-pano': [1448, 760],
-    'pitch-wheelock': [474, 1026],
-    'pitch-drop': [474, 1026],
-    'pitch-academy': [474, 1026],
-    'pitch-rebird': [474, 1026],
-    'pitch-concierge': [474, 1026],
+    'pitch-wheelock': [390, 844],
+    'pitch-drop': [390, 844],
+    'pitch-academy': [390, 844],
+    'pitch-rebird': [390, 844],
+    'card-zeta': [988, 1392],
+    'card-gamma': [988, 1392],
+    'card-beta': [988, 1392],
+    'card-alpha': [988, 1392],
     'screen-climb-complete': [375, 812],
     'screen-climb-zeta': [375, 812],
     'screen-climb-gamma': [375, 812],
@@ -36,7 +39,7 @@
   ]);
 
   const L = (zh, en) => (String(document.documentElement.lang || '').toLowerCase().startsWith('en') ? en : zh);
-  const src = (name) => `${ASSET_BASE}/${name}.webp?v=${name.startsWith('cover-mockup-') ? 7 : 4}`;
+  const src = (name) => `${ASSET_BASE}/${name}.webp?v=${name.startsWith('cover-mockup-') ? 8 : 5}`;
 
   function escAttr(str) {
     return String(str || '')
@@ -94,10 +97,106 @@
     </figure>`;
   }
 
+  function videoFigure(name, alt, caption) {
+    const cap = caption ? `<figcaption class="orbit-caption">${caption}</figcaption>` : '';
+    return `<figure class="orbit-phone-unit is-video" data-arc-video="${name}">
+      <div class="orbit-screen-wrap">
+        <div class="orbit-screen-box"><video class="orbit-screen-img arc-motion-video" src="${ASSET_BASE}/${name}.mp4" autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="auto" tabindex="-1" aria-label="${escAttr(alt)}"></video></div>
+      </div>
+      ${cap}
+    </figure>`;
+  }
+
   function phoneGroup(items, opts = {}) {
     const count = items.length;
     const cls = count === 1 ? 'is-one' : count === 2 ? 'is-two' : count === 3 ? 'is-three' : count === 4 ? 'is-four' : 'is-five';
-    return `<div class="orbit-stage orbit-reveal"><div class="orbit-phone-group ${cls}">${items.map((it) => phoneFigure(it.name, it.alt, it.caption, opts)).join('')}</div></div>`;
+    return `<div class="orbit-stage orbit-reveal"><div class="orbit-phone-group ${cls}">${items.map((it) => (it.type === 'video' ? videoFigure(it.name, it.alt, it.caption) : phoneFigure(it.name, it.alt, it.caption, opts))).join('')}</div></div>`;
+  }
+
+  function conceptInsightsHTML() {
+    const notes = [
+      [
+        '01 · 日常高频服务藏在画外',
+        '01 · Everyday Services Buried Off-Screen',
+        '预约山地课堂、ReBIRD™ 旧衣洗修、查积分等日常高频操作需要左右拖拽寻找，拉高了日常回访与办事成本。',
+        'High-frequency tasks like booking Academy courses, scheduling ReBIRD™ care, or checking points required horizontal scrolling, slowing down everyday utility.'
+      ],
+      [
+        '02 · 运营迭代与维护成本过高',
+        '02 · High Campaign Iteration Cost',
+        '横向全景将所有入口锁死在同一幅长图中，每次季节上新或活动更新都要联动重绘整幅山景，难以承接品牌高频的运营节奏。',
+        'Locking entries into a single panoramic canvas meant every seasonal drop or campaign update required reworking the entire landscape, clashing with frequent operations.'
+      ]
+    ];
+    return `<div class="arc-concept-notes">${notes.map(([zhTitle, enTitle, zhCopy, enCopy]) => `
+      <div class="arc-concept-note">
+        <h3>${L(zhTitle, enTitle)}</h3>
+        <p>${L(zhCopy, enCopy)}</p>
+      </div>`).join('')}</div>`;
+  }
+
+  function profileQualitiesHTML() {
+    const qualities = [
+      ['Colour', '从深岩色到雪峰白的色彩递进。', 'A colour progression from dark rock to snow white.'],
+      ['Material', '哑光、古铜、银灰与雪白的材质表达。', 'Matte black, bronze, soft silver and snow white.'],
+      ['Landscape', '以不同海拔的自然景观建立等级层次。', 'Alpine landscapes create a sense of elevation between tiers.'],
+      ['Identity', '以统一的符号与构图建立会员识别。', 'A consistent symbolic and compositional language for each tier.']
+    ];
+    return `<div class="arc-qualities">${qualities.map(([title, zh, en]) => `
+      <div class="arc-quality">
+        <h3 lang="en">${title}</h3>
+        <p>${L(zh, en)}</p>
+      </div>`).join('')}</div>`;
+  }
+
+  function profileAnalysisHTML() {
+    const materials = [
+      {
+        id: 'zeta',
+        label: 'ZETA · 深岩',
+        enLabel: 'ZETA · Dark Rock',
+        material: 'Matte Black / Dark Rock',
+        zh: '以深色岩石作为会员体系的起点。哑光黑与细微的明暗变化，呈现山体的坚实质感，为初始等级建立鲜明的视觉识别。',
+        en: 'Dark rock marks the entry tier. Matte black and subtle tonal shifts evoke the solidity of mountain rock, establishing a distinct visual identity for the first membership level.'
+      },
+      {
+        id: 'gamma',
+        label: 'GAMMA · 岩壁',
+        enLabel: 'GAMMA · Mountain Cliff',
+        material: 'Muted Bronze / Mountain Cliff',
+        zh: '随着海拔上升，卡面转向暖铜色。柔和的金属光泽与浮雕式符号增加视觉层次，呼应岩壁的色彩与肌理，体现会员等级的首次进阶。',
+        en: 'As elevation rises, the card shifts to warm bronze. A soft metallic sheen and embossed symbol echo the cliff’s colour and texture, marking the first step up in membership.'
+      },
+      {
+        id: 'beta',
+        label: 'BETA · 雪岩',
+        enLabel: 'BETA · Snow-covered Rock',
+        material: 'Soft Silver / Snow-covered Rock',
+        zh: '进入更高海拔，山地景观逐渐由岩石过渡至冰雪。浅银灰色调与细腻的金属光影，强化高等级会员的身份感，也与前两个等级形成更明显的视觉区分。',
+        en: 'At higher elevations, rock gives way to ice and snow. Soft silver and subtle metallic highlights distinguish this tier from the first two and reinforce its higher membership status.'
+      },
+      {
+        id: 'alpha',
+        label: 'ALPHA · 雪峰',
+        enLabel: 'ALPHA · Alpine Summit',
+        material: 'Snow White / Alpine Summit',
+        zh: '以高山雪峰象征会员体系的最高等级。雪白卡面与高海拔山景相呼应，通过明亮的色彩、细腻的光影与独立的视觉氛围，突出顶级会员的专属身份。',
+        en: 'The alpine summit represents the highest membership tier. Snow white, subtle lighting and the high-altitude backdrop create a distinct visual identity for ALPHA members.'
+      }
+    ];
+    return `<div class="arc-analysis">
+      <h3 class="arc-analysis-title">${L('四级会员的材质设计', 'Materials Across Four Tiers')}</h3>
+      <div class="arc-material-list">${materials.map((m) => `
+        <div class="arc-material-row">
+          <div class="arc-material-crop">${img(`card-${m.id}`, L(`${m.label} 原始会员卡设计`, `${m.enLabel} original membership card artwork`), 'arc-material-img')}</div>
+          <div>
+            <h3>${L(m.label, m.enLabel)}</h3>
+            <p class="arc-material-eng" lang="en">${m.material}</p>
+            <p class="arc-material-copy">${L(m.zh, m.en)}</p>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>`;
   }
 
   function chapterHead(mark, title) {
@@ -141,30 +240,27 @@
     },
     {
       id: 'concept',
-      navTitle: ['核心解法', 'Core Concept'],
+      navTitle: ['概念与取舍', 'Concept & Tradeoff'],
       group: 'Overview',
       cls: 'has-rule',
       render: () => `
-        ${chapterHead(L('核心解法', 'Core Concept'), L('从一座山的视觉概念，收拢到可落地的四栏会员中心', 'From a mountain panorama concept to a shippable four-tab system'))}
+        ${chapterHead(L('概念与取舍', 'Concept & Tradeoff'), L('从一座山的视觉概念，收拢到可落地的四栏会员中心', 'From a mountain panorama concept to a shippable four-tab system'))}
         <div class="orbit-prose">
-          <p class="orbit-body">${L('核心概念是“一座山”。提案初稿沿雪山山脊横向排开五个站点，视觉冲击强，但落地时暴露出两个代价：', 'The core idea was a mountain. Our pitch lined five stations across a horizontal alpine ridge—striking, yet costly in production:')}</p>
-          <ol class="arc-olist">
-            <li>${L('后排日常服务藏在屏外，触达效率低；', 'Everyday services further along the ridge sat hidden off-screen;')}</li>
-            <li>${L('每增减活动都要重做整幅全景。', 'Every campaign update meant reworking the entire panorama.')}</li>
-          </ol>
+          <p class="orbit-body">${L('在早期概念探索中，我以“一座山”为线索，将首页设计成沿雪山山脊横向展开的五个场景全景。视觉沉浸感很强，但在推进落地时暴露出两个现实代价：', 'In early concept exploration, I anchored the home screen in a single mountain—laying five scenes horizontally along an alpine ridge. It felt immersive, yet revealed two real production costs:')}</p>
         </div>
         ${plate('plate-pitch-pano', L('提案初稿横向雪山全景首页概念视觉', 'Pitch-phase horizontal alpine panorama homepage concept'), {
           caption: L('提案初稿横向雪山全景', 'Pitch horizontal alpine panorama')
         })}
         ${phoneGroup([
+          { type: 'video', name: 'pitch-motion', alt: L('始祖鸟概念首页交互动效演示', 'Arc’teryx concept home interactive motion'), caption: L('交互动效', 'Interactive motion') },
           { name: 'pitch-wheelock', alt: L('初稿站点：会德丰门店', 'Pitch station: Wheelock Flagship'), caption: L('会德丰门店', 'Wheelock Flagship') },
           { name: 'pitch-drop', alt: L('初稿站点：尖货发售', 'Pitch station: Limited Drops'), caption: L('尖货发售', 'Limited Drops') },
           { name: 'pitch-academy', alt: L('初稿站点：山地课堂', 'Pitch station: Academy'), caption: L('山地课堂', 'Academy') },
-          { name: 'pitch-rebird', alt: L('初稿站点：重生工坊', 'Pitch station: Rebirth Workshop'), caption: L('重生工坊', 'Rebirth Workshop') },
-          { name: 'pitch-concierge', alt: L('初稿站点：专属顾问', 'Pitch station: Concierge'), caption: L('专属顾问', 'Concierge') }
+          { name: 'pitch-rebird', alt: L('初稿站点：重生工坊', 'Pitch station: Rebirth Workshop'), caption: L('重生工坊', 'Rebirth Workshop') }
         ], { zoom: true })}
+        ${conceptInsightsHTML()}
         <div class="orbit-prose arc-after-media">
-          <p class="orbit-body">${L('<b>终稿把雪山收进首次攀登，日常首页回归竖向布局</b>，底栏也收拢为首页、山地课堂、ReBIRD™ 与个人中心四栏。', '<b>The launched build distilled the mountain into the first-visit climb and returned Home to a vertical feed</b>, consolidating into Home, Academy, ReBIRD™ and Profile.')}</p>
+          <p class="orbit-body">${L('<b>因此我主动做减法：把雪山攀登的仪式感收进首次进入，日常首页回归高效竖向布局</b>，底栏收敛为首页、山地课堂、ReBIRD™ 与个人中心四栏。', '<b>So I made a deliberate tradeoff: reserving the immersive alpine climb for the first visit while returning everyday Home to a vertical feed</b>, consolidating into Home, Academy, ReBIRD™ and Profile.')}</p>
         </div>
       `
     },
@@ -255,10 +351,10 @@
     },
     {
       id: 'ui-profile',
-      navTitle: ['04 · 个人中心', '04 · Profile'],
+      navTitle: ['04 · 会员视觉体系', '04 · Member Identity'],
       group: 'UI Showcase',
       render: () => `
-        ${chapterHead(L('04 · 个人中心', '04 · Member Profile'), L('给每个等级一张专属卡，让身份一眼可见', 'A tactile card and backdrop for every tier'))}
+        ${chapterHead(L('04 · 会员视觉体系', '04 · Member Identity'), L('给每个等级一张专属卡，让身份一眼可见', 'A tactile card and backdrop for every tier'))}
         <div class="orbit-prose">
           <p class="orbit-body">${L('不做纯功能列表。<b>四级会员各有专属材质卡面与海拔岩雪背景</b>，左右滑看清所处阶段与下一等级；卡下收纳礼遇、养护记录与“线上选购”，互不干扰。', 'No plain utility list. <b>Each tier pairs a distinct material card with an altitude-graded rock or snow backdrop</b>, showing progress on swipe while keeping perks, care records and Online Shop cleanly below.')}</p>
         </div>
@@ -284,37 +380,21 @@
             caption: L('Alpha · 雪白卡', 'Alpha · Snow-white')
           }
         ])}
+        ${profileQualitiesHTML()}
+        ${profileAnalysisHTML()}
       `
     },
     {
-      id: 'impact',
-      navTitle: ['影响', 'Impact'],
-      group: 'Impact',
+      id: 'outcome',
+      navTitle: ['设计成果', 'Design Outcome'],
+      group: 'Outcome',
       cls: 'has-rule',
       render: () => `
-        ${chapterHead(L('影响', 'Impact'), L('正式上线与体验验证', 'Launch and experience validation'))}
+        ${chapterHead(L('设计成果', 'Design Outcome'), L('一张会员卡，延续一次攀登', 'The climb continues on the membership card'))}
         <div class="orbit-prose">
-          <p class="orbit-body">${L('方案于 2024 上半年正式上线，围绕四个体验维度持续验证价值。', 'Launched in H1 2024, validating impact across four experience signals.')}</p>
+          <p class="orbit-body">${L('方案于 2024 上半年正式上线。整套四级会员以海拔串联：首次进入时，会员在雪山地标上看清自己的位置；之后每次打开个人中心，对应等级的山景、色彩与卡面材质都会再次出现。', 'Launched in H1 2024. Elevation runs through all four membership tiers: on the first visit, members see where they stand along alpine landmarks, and whenever they return to their profile, the matching mountain backdrop, palette and card material come back into view.')}</p>
+          <p class="orbit-body">${L('我将雪山攀登的沉浸体验留在首次进入，日常首页回归高效竖向结构，直接呈现山地课堂、装备养护与会员权益，并带领团队按同一套等级规则完成了四张会员卡与个人中心全套界面设计。', 'I kept the alpine climb for the first visit while returning everyday Home to an efficient vertical layout for Academy, gear care and member perks, and led the team to deliver all four membership cards and profile interfaces under one consistent tier system.')}</p>
         </div>
-        <div class="orbit-impact-grid arc-impact-grid orbit-reveal">
-          <div class="orbit-impact-card">
-            <span class="orbit-impact-value">—</span>
-            <strong class="orbit-impact-label">${L('首次攀登地标点击率', 'First-visit landmark tap rate')}</strong>
-          </div>
-          <div class="orbit-impact-card">
-            <span class="orbit-impact-value">—</span>
-            <strong class="orbit-impact-label">${L('首页快捷卡使用率', 'Home quick-card usage')}</strong>
-          </div>
-          <div class="orbit-impact-card">
-            <span class="orbit-impact-value">—</span>
-            <strong class="orbit-impact-label">${L('ReBIRD™ 线上预约量', 'Online ReBIRD™ bookings')}</strong>
-          </div>
-          <div class="orbit-impact-card">
-            <span class="orbit-impact-value">—</span>
-            <strong class="orbit-impact-label">${L('跨级卡面浏览频次', 'Next-tier card views')}</strong>
-          </div>
-        </div>
-        <p class="orbit-note">${L('以上为体验验证指标，暂未提供与展示方案对应的可核实数据。', 'Measurement areas only; verified figures for the displayed design are not provided.')}</p>
         ${typeof window.renderProjectPager === 'function' ? window.renderProjectPager('arcteryx') : `<div class="orbit-end-nav"><a class="orbit-back" href="#/work">${L('← 返回全部作品', '← Back to all work')}</a></div>`}
       `
     }
@@ -342,23 +422,23 @@
     return `<a class="back-link" href="#/work">${L('← &nbsp; 全部作品', '← &nbsp; All work')}</a>
       <div class="case-top">
         <div>
-          <h1>${L('从一门课到整段攀登', 'Beyond the Academy')}</h1>
-          <p>${L('如何让“山地课堂”小程序，装下会员的养护、活动与等级？', 'How can a single-course Mini Program carry gear care, events and member tiers?')}</p>
+          <h1>${L('以山地文化定义会员身份', 'Membership Identity Inspired by Alpine Culture')}</h1>
+          <p>${L('会员视觉识别与数字体验设计', 'Membership visual identity and digital experience design')}</p>
           <div class="orbit-top-prose">
-            <p class="orbit-body">${L('原小程序围着“山地课堂”展开，难以承接旧衣洗修与高阶礼遇。<b>我们将其升级为“始祖鸟会员中心”</b>，以等级、活动与养护重建日常服务与会员价值。', 'The old Mini Program revolved around Academy alone, leaving no room for gear care or top-tier perks. <b>We rebuilt it into the Arc’teryx Member Centre</b>, uniting tiers, events and care.')}</p>
+            <p class="orbit-body">${L('原小程序围着“山地课堂”展开，难以承接旧衣洗修与高阶礼遇。<b>我主导将其升级为“始祖鸟会员中心”</b>，以海拔与装备材质作为统一视觉线索，在品牌表达与日常服务效率之间建立平衡。', 'The old Mini Program revolved around Academy alone, leaving no room for gear care or top-tier perks. <b>I led its redesign into the Arc’teryx Member Centre</b>, using elevation and material textures to balance brand expression with everyday utility.')}</p>
           </div>
         </div>
         <div class="case-details">
-          <div><span lang="en">Project</span>${L('始祖鸟会员中心改版', 'Arc’teryx Member Centre Redesign')}</div>
-          <div><span lang="en">Role</span>${L('主导 UI 设计', 'UI Design Lead')}</div>
-          <div><span lang="en">Team</span>${L('一名 UX 设计、一名 UI 设计', '1 UX Designer · 1 UI Designer')}</div>
-          <div><span lang="en">Scope</span>${L('结构探索、视觉方向、界面设计', 'Structure · Visual Direction · UI Design')}</div>
-          <div><span lang="en">Dates</span>${L('2024 上半年', 'H1 2024')}</div>
-          <div><span lang="en">Status</span>${L('改版后正式上线', 'Launched')}</div>
+          <div><span lang="en">Project</span>Arc’teryx Member Centre</div>
+          <div><span lang="en">Role</span>UI Design Lead</div>
+          <div><span lang="en">Team</span>2 UI Designers (incl. Me) · 1 UX Designer</div>
+          <div><span lang="en">Scope</span>Creative Concept · Visual Direction · UI Design</div>
+          <div><span lang="en">Year</span>2024</div>
+          <div><span lang="en">Platform</span>WeChat Mini Program</div>
         </div>
       </div>
       <div class="case-cover orbit-cover arc-cover">
-        ${themedCover('cover-mockup', L('始祖鸟会员中心改版三屏展示：ReBIRD 中心、攀登首页与个人中心', 'Arc’teryx Member Centre redesign cover mockup: ReBIRD hub, climb home and member profile'))}
+        ${img('cover-mockup-white', L('始祖鸟会员中心改版三屏展示：ReBIRD 中心、攀登首页与个人中心', 'Arc’teryx Member Centre redesign cover mockup: ReBIRD hub, climb home and member profile'), 'arc-cover-img', true)}
       </div>`;
   }
 
@@ -410,7 +490,26 @@
 
   function updateArcteryxCaseChrome() {
     const page = document.querySelector('.case-arc');
-    if (!page || page.dataset.arcZoomBound) return;
+    if (!page) return;
+    page.querySelectorAll('.arc-motion-video').forEach((v) => {
+      v.muted = true;
+      v.defaultMuted = true;
+      v.loop = true;
+      v.playsInline = true;
+      v.controls = false;
+      v.removeAttribute('controls');
+      if (!v.dataset.loopBound) {
+        v.dataset.loopBound = '1';
+        v.addEventListener('ended', () => {
+          v.currentTime = 0;
+          const pr = v.play();
+          if (pr && typeof pr.catch === 'function') pr.catch(() => {});
+        });
+      }
+      const p = v.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    });
+    if (page.dataset.arcZoomBound) return;
     page.dataset.arcZoomBound = '1';
     page.addEventListener('click', (event) => {
       const trigger = event.target.closest('[data-arc-zoom]');

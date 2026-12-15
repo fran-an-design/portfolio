@@ -10,48 +10,68 @@ const tr = (value) => (Array.isArray(value) ? L(value[0], value[1]) : value);
 function applyLangAttr() {
   document.documentElement.lang = currentLang === 'en' ? 'en-GB' : 'zh-CN';
   const meta = document.querySelector('meta[name="description"]');
-  if (meta) meta.setAttribute('content', L('刘靖（Fran Liu），上海的 UI 设计负责人，为国际品牌设计小程序、移动端界面和 Campaign H5。', 'Fran Liu is a Shanghai-based UI design lead creating Mini Programs, mobile interfaces and campaign pages for international brands.'));
+  if (meta) meta.setAttribute('content', L('刘靖（Fran Liu），上海的 UI Design Lead，专注数字产品界面、品牌视觉系统与互动体验设计。', 'Fran Liu is a Shanghai-based UI Design Lead specialising in digital product interfaces, brand visual systems and interactive experiences.'));
 }
 applyLangAttr();
 
-// ---- Fran's details (source: Notion › Fran’s Portfolio › Website, 2026-12-08) ----
+// ---- Fran's details (source: 2026-12-14 delivery package) ----
 const EMAIL = 'zhengwuuo@gmail.com';
-// Brand names follow the Figma homepage order; stay in Latin wordmarks in both languages.
-const CLIENTS = ['Tiffany', 'Harry Winston', 'Nike', 'Richard Mille', 'CHANEL', 'Armani', 'Miu Miu', 'Stuart Weitzman', 'Lacoste', 'adidas', "Penhaligon's", 'New Balance', 'Salomon', "Arc'teryx", 'Wilson', 'Diageo', 'B&amp;O', 'ICICLE'];
+const COPY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>';
+// Brand names stay in Latin wordmarks in both languages.
+const CLIENTS = ['Tiffany', 'Nike', 'Salomon', 'Arc’teryx', 'New Balance', 'Harry Winston', 'CHANEL', 'Hermès', 'Armani', 'Miu Miu', 'Cartier', 'Richard Mille', 'Breitling', 'adidas', 'Lacoste', 'Wilson', 'B&amp;O', 'Diageo'];
+const CLIENT_LOGOS = [
+  { name: 'Tiffany', url: 'assets/logos/01_Tiffany.svg', w: 5000, h: 552 },
+  { name: 'Nike', url: 'assets/logos/02_Nike.svg', w: 1000, h: 356 },
+  { name: 'Salomon', url: 'assets/logos/03_Salomon.svg', w: 1000, h: 116 },
+  { name: 'Arc’teryx', url: 'assets/logos/04_Arcteryx.png', w: 856, h: 140 },
+  { name: 'New Balance', url: 'assets/logos/05_New_Balance.svg', w: 3000, h: 1653 },
+  { name: 'Harry Winston', url: 'assets/logos/06_Harry_Winston.svg', w: 300, h: 27 },
+  { name: 'CHANEL', url: 'assets/logos/07_CHANEL.svg', w: 3000, h: 500 },
+  { name: 'Hermès', url: 'assets/logos/08_Hermes.svg', w: 3506, h: 617 },
+  { name: 'Armani', url: 'assets/logos/09_Armani.svg', w: 249, h: 60 },
+  { name: 'Miu Miu', url: 'assets/logos/10_Miu_Miu.svg', w: 1033, h: 179 },
+  { name: 'Cartier', url: 'assets/logos/11_Cartier.svg', w: 1024, h: 297 },
+  { name: 'Richard Mille', url: 'assets/logos/12_Richard_Mille.svg', w: 360, h: 28 },
+  { name: 'adidas', url: 'assets/logos/13_adidas.svg', w: 1000, h: 593 },
+  { name: 'Lacoste', url: 'assets/logos/14_Lacoste.svg', w: 4745, h: 841 },
+  { name: 'Wilson', url: 'assets/logos/15_Wilson.svg', w: 896, h: 212 },
+  { name: 'B&O', url: 'assets/logos/16_BO.svg', w: 452, h: 145 },
+  { name: 'Diageo', url: 'assets/logos/17_Diageo.svg', w: 131, h: 28 }
+];
 const PROFILE = [
-  ['8 年 UI 与视觉设计经验，专注品牌小程序、移动端界面及 Campaign H5 创意设计，服务过运动、时装、珠宝及腕表等领域的国际品牌。',
-   'I have eight years of experience in UI and visual design, specialising in brand Mini Programs, mobile interfaces and creative campaign H5 pages for international brands in sportswear, fashion, jewellery and watches.'],
-  ['擅长将品牌视觉语言应用于数字界面，独立完成创意构思、视觉提案、核心页面及平面延展设计。对字体、色彩、图像与版式有成熟的把握，兼顾信息层级与交互细节。',
-   'I bring brands’ visual languages into digital interfaces, taking work from creative concept and visual proposal to key screens and graphic extensions on my own. I have a mature command of type, colour, imagery and layout, with equal attention to information hierarchy and interaction detail.'],
-  ['具备 3 年设计团队管理经验，能够直接对接品牌客户，阐述设计方案，协调项目分工，并负责设计指导与交付质量审核。',
-   'I have three years of experience managing design teams. I work directly with brand clients, present design solutions, coordinate project roles, and provide design direction and quality review for every deliverable.']
+  ['8 年 UI 与视觉设计经验，3 年设计团队管理经验，长期主导国际运动、时装、珠宝及腕表品牌的数字产品与互动体验设计。',
+   'Eight years in UI and visual design, including three years leading design teams, shaping digital products and interactive experiences for international sportswear, fashion, jewellery and watch brands.'],
+  ['擅长从品牌基因与业务场景出发，将抽象的品牌语言转化为清晰、可扩展的界面系统与视觉规范。对字体、色彩、材质质感与信息层级有成熟把握，并已将 AI 工具融入日常设计工作流，用于概念探索、视觉辅助与交互原型验证。',
+   'I translate brand identity and business context into clear, scalable interface systems and visual guidelines, with a mature command of typography, colour, material craft and information hierarchy. I also integrate AI tools into my daily workflow for concept exploration, visual prototyping and interactive validation.'],
+  ['具备独立主导复杂项目与跨团队协作的能力：直接对接品牌方核心决策人，推进方案共识与落地；在团队内负责视觉方向定调、关键体验评审与组件标准建设，同时保持一线核心界面的深度参与。',
+   'I lead complex projects end to end and partner directly with brand stakeholders to align on design direction and execution. Within the team, I set visual standards, run design reviews and guide component consistency while staying hands-on across key screens.']
 ];
 // Company names in English are pinyin transliterations; confirm official English names with Fran.
 const EXPERIENCE = [
-  { company: ['上海微央信息科技有限公司', 'Shanghai Weiyang Information Technology Co., Ltd.'], role: 'UI Design Lead', dates: '2024.08.12 – 2026.09.30', points: [
-    ['负责 <b>Tiffany、CHANEL、Harry Winston、始祖鸟、Salomon、New Balance、Lacoste、Wilson、Diageo 等品牌的小程序设计</b>，涵盖整体视觉方向、UI 界面与交互设计，结合品牌风格与使用场景完成设计方案。', "Responsible for <b>Mini Program design for Tiffany, CHANEL, Harry Winston, Arc'teryx, Salomon, New Balance, Lacoste, Wilson, Diageo and other brands</b>, covering overall visual direction, UI and interaction design, with solutions built around each brand’s style and use cases."],
-    ['负责 <b>Salomon 等品牌的 Campaign H5 创意设计</b>，完成创意构思、视觉提案与互动页面设计，把握活动的视觉风格与画面表现。', 'Responsible for <b>creative campaign H5 design for Salomon and other brands</b>, from concept and visual proposal to interactive pages, setting the visual style and imagery of each campaign.'],
-    ['负责 <b>adidas、New Balance、Salomon 等品牌的平面创意与视觉设计</b>，涵盖活动图形、版式设计及传播物料延展。', 'Responsible for <b>graphic and visual design for adidas, New Balance, Salomon and other brands</b>, including campaign graphics, layouts and extended communication materials.'],
-    ['负责设计团队的任务分配、方案评审与设计指导，明确项目视觉方向，跟进设计执行并把控交付质量。', 'Managed task allocation, design reviews and direction for the design team, set the visual direction of each project, and followed execution through to the quality of delivery.']
+  { company: ['上海微央信息科技有限公司', 'Shanghai Weiyang Information Technology Co., Ltd.'], role: 'UI Design Lead', dates: '2024.08 – 2026.09', points: [
+    ['主导 <b>Tiffany、Salomon、始祖鸟、Harry Winston、CHANEL、Cartier、Breitling、Wilson、Diageo 等品牌</b>的小程序 UI 与视觉设计，负责视觉方向、核心界面设计、UI 规范制定及组件库建设。', 'Led UI and visual design for WeChat Mini Programs across <b>Tiffany, Salomon, Arc’teryx, Harry Winston, CHANEL, Cartier, Breitling, Wilson, Diageo</b> and other brands, defining visual direction, designing key interfaces and developing UI guidelines and component libraries.'],
+    ['负责 <b>Salomon 等品牌</b>的 Campaign H5 创意设计，涵盖创意概念、视觉提案及互动界面设计。', 'Developed creative concepts, visual proposals and interactive interfaces for H5 campaigns for <b>Salomon</b> and other brands.'],
+    ['负责 <b>New Balance、adidas、Lacoste、Salomon 等品牌</b>的平面创意与视觉设计，涵盖活动视觉、图形设计及传播物料延展。', 'Created campaign visuals, graphic assets and communication materials for <b>New Balance, adidas, Lacoste, Salomon</b> and other brands.'],
+    ['直接对接品牌决策方，推动体验方向与视觉方案共识落地；统筹团队设计评审与组件规范建设，并深度主导核心项目的界面设计。', 'Partnered directly with brand stakeholders to align on design direction and execution, leading design reviews and component standards while staying hands-on across key interfaces.']
   ] },
   { company: ['上海艾硕广告有限公司', 'Shanghai Aishuo Advertising Co., Ltd.'], role: 'Senior UI Designer', dates: '2022.09 – 2024.05', points: [
-    ['负责 <b>Nike</b> 在 App、Web 及微信小程序的创意内容设计，涵盖 Social Retainer、Campaign H5 与商业推广，参与前期内容规划，完成视觉提案与设计执行。', 'Designed creative content for <b>Nike</b> across its app, website and WeChat Mini Program, covering social retainer work, campaign H5 pages and commercial promotions; took part in early content planning and delivered visual proposals and execution.'],
-    ['主导<b>始祖鸟、Salomon、New Balance、Lacoste、积家、Armani、Miu Miu、ICICLE、Stuart Weitzman、B&amp;O 等品牌</b>小程序的 UI 与视觉设计，结合品牌调性与活动主题确立视觉方向。', "Led UI and visual design for Mini Programs for <b>Arc'teryx, Salomon, New Balance, Lacoste, Jaeger-LeCoultre, Armani, Miu Miu, ICICLE, Stuart Weitzman, B&amp;O and other brands</b>, setting the visual direction from each brand’s tone and campaign theme."],
-    ['参与项目比稿，承担创意方案的视觉探索、提案设计与核心页面制作。', 'Took part in competitive pitches, handling visual exploration, proposal design and key screens for creative concepts.'],
-    ['负责组内设计师的任务分配与设计评审，指导方案修改和视觉延展，并承担重点项目的设计执行。', 'Allocated tasks and reviewed work for the team’s designers, guided revisions and visual extensions, and personally executed key projects.']
+    ['负责 <b>Nike</b> 在 App、Web 及微信小程序的创意内容设计，涵盖 Social Retainer 与 Campaign H5，参与前期内容规划、创意构思及视觉设计。', 'Designed creative content for <b>Nike</b> across app, web and WeChat Mini Programs, covering social retainer work and H5 campaigns, from content planning to creative development and visual design.'],
+    ['主导 <b>始祖鸟、New Balance、Coach、Hermès、Armani、Miu Miu、积家、ICICLE、Lacoste、Stuart Weitzman、B&amp;O 等品牌</b>的小程序 UI 与视觉设计，根据品牌调性及项目需求确立视觉方向。', 'Led UI and visual design for Mini Programs across <b>Arc’teryx, New Balance, Coach, Hermès, Armani, Miu Miu, Jaeger-LeCoultre, ICICLE, Lacoste, Stuart Weitzman, B&amp;O</b> and other brands, defining visual direction in line with brand identity and project requirements.'],
+    ['参与品牌项目比稿及客户沟通，负责创意探索、视觉提案、核心页面设计与方案汇报。', 'Contributed to competitive pitches and client discussions, developing creative concepts, visual proposals and key interfaces, and presenting design solutions.'],
+    ['负责组内设计师的任务分配与设计评审，指导方案深化及视觉延展。', 'Coordinated design assignments and reviews, guiding visual development and design refinements within the team.']
   ] },
-  { company: ['上海盖比商务咨询有限公司', 'Shanghai Gaibi Business Consulting Co., Ltd.'], role: 'Senior UI Designer', dates: '2021.09 – 2022.07', points: [
-    ['负责 <b>Nike、Richard Mille 等品牌 Campaign H5 的 UI 与视觉设计</b>，完成页面布局与视觉表现，同时承担公司官网设计。', 'Designed the UI and visuals of <b>campaign H5 pages for Nike, Richard Mille and other brands</b>, from page layout to visual execution, and also designed the company website.'],
-    ['负责 <b>Salomon、潘海利根等品牌</b>的微信公众号视觉设计，根据品牌风格与内容主题完成图像编排及长图设计。', "Designed WeChat Official Account visuals for <b>Salomon, Penhaligon's and other brands</b>, composing images and long-form graphics to suit each brand’s style and content."],
-    ['协调组内美术人员的日常工作，提供设计指导，审核方案并跟进修改与交付。', 'Coordinated the team’s artists day to day, provided design guidance, and reviewed work through revisions to delivery.']
+  { company: ['上海盖比商务咨询有限公司', 'Shanghai Gaibi Business Consulting Co., Ltd.'], role: 'Senior UI Designer', dates: '2021.08 – 2022.07', points: [
+    ['负责 <b>Nike、Richard Mille 等品牌</b>的 Campaign H5 界面与视觉设计，同时承担公司官网设计。', 'Designed interfaces and campaign visuals for H5 projects for <b>Nike, Richard Mille</b> and other brands, alongside the company’s website.'],
+    ['负责 <b>Salomon、Penhaligon’s 等品牌</b>的微信公众号视觉设计，涵盖图像编排及内容视觉表现。', 'Created visual content and editorial layouts for <b>Salomon, Penhaligon’s</b> and other brands across WeChat Official Accounts.'],
+    ['协调组内美术人员的日常工作，提供设计指导并跟进项目交付。', 'Coordinated daily design assignments, provided design guidance and followed through on project delivery.']
   ] },
   { company: ['上海键川居商务有限公司', 'Shanghai Jianchuanju Business Co., Ltd.'], role: 'UI Designer', dates: '2019.08 – 2021.06', points: [
-    ['负责公司小程序及官网的 UI 设计与日常更新，完成页面布局、视觉设计及内容适配。', 'Designed and maintained the UI of the company’s Mini Program and website, handling layout, visual design and content adaptation.'],
-    ['负责英国留学类微信公众号的图文设计，完成内容编排、配图及推送素材制作。', 'Designed posts for a WeChat Official Account about studying in the UK, including layout, images and publishing assets.']
+    ['负责公司小程序及官网的 UI 设计，包括界面布局、视觉设计及日常迭代。', 'Designed and maintained the company’s website and WeChat Mini Program, covering interface layouts, visual design and ongoing updates.'],
+    ['负责英国留学类微信公众号的图文排版与视觉设计。', 'Created editorial layouts and visual content for a WeChat Official Account focused on studying in the UK.']
   ] },
   { company: ['前海注艺文化影视有限公司', 'Qianhai Zhuyi Culture &amp; Film Co., Ltd.'], role: 'UI Designer', dates: '2018.07 – 2019.06', points: [
-    ['负责公司官网的界面设计与日常更新。', 'Designed and maintained the company website’s interface.'],
-    ['负责企业宣传及日常平面物料设计，完成版式编排与视觉延展。', 'Designed corporate promotional and everyday print materials, including layout and visual extensions.']
+    ['负责公司官网的界面设计与日常更新。', 'Designed and maintained the company’s website interface.'],
+    ['负责企业宣传及平面视觉设计。', 'Created corporate promotional materials and graphic designs.']
   ] }
 ];
 const EDUCATION = { school: ['中北大学信息商务学院', 'Information and Business College, North University of China'], degree: ['本科', 'Bachelor’s degree'], dates: '2014 – 2018' };
@@ -65,11 +85,11 @@ const projects = [
     workScrim: true,
     client: 'Tiffany',
     category: ['CRM 会员小程序', 'CRM membership Mini Program'],
-    tags: ['UX', 'UI', 'CRM'],
-    skills: ['UI', 'UX'],
-    homeTitle: ['从求婚开始的会员体验', 'A CRM Experience That Begins with a Proposal'],
-    title: ['从心动到长久相伴', 'Beyond the Ring'],
-    description: ['以求婚策划、精品店预约与购后纪念，连接珠宝消费前后的品牌服务。', 'Connecting proposal planning, boutique appointments and post-purchase memories.'],
+    tags: ['UX', 'AI', 'UI'],
+    skills: ['UX', 'AI', 'UI'],
+    homeTitle: ['会员体验升级', 'Member Experience'],
+    title: ['会员体验升级', 'Member Experience'],
+    description: ['AI 求婚策划、作品预约与购后服务', 'AI proposal planning, boutique booking and aftercare'],
     image: 'assets/home-tiffany.webp',
     role: '',
     year: '2025',
@@ -80,16 +100,16 @@ const projects = [
   {
     slug: 'arcteryx',
     coverTitle: "Arc'teryx",
-    cover: 'assets/home-arcteryx.webp',
-    workCover: 'assets/work-arcteryx.webp',
+    cover: 'assets/home-arcteryx.webp?v=2',
+    workCover: 'assets/work-arcteryx.webp?v=2',
     client: "ARC'TERYX",
     category: ['CRM 会员小程序', 'CRM membership Mini Program'],
-    tags: ['UI', 'SYSTEM', 'MINI PROGRAM'],
-    skills: ['UI'],
-    homeTitle: ['从山地课堂升级的会员中心', 'Arc’teryx Member Centre Redesign'],
-    title: ['从一门课到整段攀登', 'Beyond the Academy'],
-    description: ['如何让“山地课堂”小程序，装下会员的养护、活动与等级？', 'How can a single-course Mini Program carry gear care, events and member tiers?'],
-    image: 'assets/home-arcteryx.webp',
+    tags: ['UI', 'VISUAL', 'SYSTEM'],
+    skills: ['UI', 'Visual'],
+    homeTitle: ['以山地文化定义会员身份', 'Membership Identity Inspired by Alpine Culture'],
+    title: ['以山地文化定义会员身份', 'Membership Identity Inspired by Alpine Culture'],
+    description: ['会员视觉识别与数字体验设计', 'Membership visual identity and digital experience design'],
+    image: 'assets/home-arcteryx.webp?v=2',
     role: 'UI Design Lead',
     year: '2024',
     body: 'Rebuilding the Arc’teryx member Mini Program from a course-centric app into a four-tab member centre.',
@@ -99,16 +119,16 @@ const projects = [
   {
     slug: 'field',
     coverTitle: 'Salomon',
-    cover: 'assets/home-salomon.webp',
-    workCover: 'assets/work-salomon.webp',
+    cover: 'assets/home-salomon.webp?v=2',
+    workCover: 'assets/work-salomon.webp?v=2',
     client: 'SALOMON',
-    category: ['Campaign H5 · 创意视觉', 'Campaign H5 · Visual design'],
-    tags: ['VISUAL', 'H5', 'SOCIAL'],
-    skills: ['H5', 'Visual'],
-    homeTitle: ['户外越野 Campaign H5', 'Trail Running Campaign H5'],
-    title: ['户外越野 Campaign H5', 'Trail Running Campaign H5'],
-    description: ['把山野速度感转译为移动端互动体验', 'Translating trail performance into an interactive mobile campaign'],
-    image: 'assets/home-salomon.webp',
+    category: ['创意视觉 · 互动体验', 'Visual &amp; Interactive Design'],
+    tags: ['VISUAL', 'INTERACTIVE'],
+    skills: ['Visual', 'Interactive'],
+    homeTitle: ['品牌视觉与互动体验', 'Visual &amp; Interactive Experience'],
+    title: ['品牌视觉与互动体验', 'Visual &amp; Interactive Experience'],
+    description: ['把山野速度感转译为移动端互动体验', 'Translating trail performance into an interactive mobile experience'],
+    image: 'assets/home-salomon.webp?v=2',
     role: 'Art direction, Campaign H5',
     year: '2024',
     body: 'Turning technical trail heritage into an expressive, high-tempo interactive mobile launch.',
@@ -117,28 +137,40 @@ const projects = [
   {
     slug: 'nike',
     coverTitle: 'Nike',
-    cover: 'assets/home-nike.webp',
-    workCover: 'assets/work-nike.webp',
+    cover: 'assets/home-nike.webp?v=2',
+    workCover: 'assets/work-nike.webp?v=2',
     client: 'NIKE',
     category: ['Social &amp; Campaign · 数字体验', 'Social &amp; Campaign · Digital experience'],
-    tags: ['ART DIRECTION', 'VISUAL', 'H5'],
-    skills: ['H5', 'Visual'],
-    homeTitle: ['新品发售创意数字体验', 'Product Launch Digital Campaign'],
-    title: ['新品发售创意数字体验', 'Product Launch Digital Campaign'],
-    description: ['串联 App、Web 与小程序的整合视觉企划', 'Cohesive visual storytelling across App, Web and Mini Program'],
-    image: 'assets/home-nike.webp',
-    role: 'Senior UI Designer, Visual direction',
+    tags: ['UI', 'VISUAL', 'INTERACTIVE'],
+    skills: ['UI', 'Visual', 'Interactive'],
+    homeTitle: ['数字互动体验精选', 'Interactive Campaigns'],
+    title: ['数字互动体验精选', 'Interactive Campaigns'],
+    description: ['品牌数字营销与移动端互动体验设计', 'Brand digital marketing and mobile interactive experiences'],
+    image: 'assets/home-nike.webp?v=2',
+    role: 'Senior UI Designer',
     year: '2023',
-    body: 'Building a unified launch language across App, Web and WeChat Mini Program touchpoints.',
-    coverPhoto: true
+    body: 'Mobile interactive experiences across Nike China digital marketing and member engagement initiatives.',
+    coverPhoto: true,
+    layout: 'nike'
   }
 ];
-const HOME_SECONDARY_SLUGS = ['arcteryx', 'nike', 'field'];
-const WORK_SKILLS = ['all', 'UI', 'UX', 'H5', 'Visual'];
+const HOME_SECONDARY_SLUGS = ['arcteryx', 'field', 'nike'];
+const WORK_SKILLS = ['all', 'UI', 'UX', 'AI', 'Visual', 'Interactive'];
 const main=document.querySelector('#main');
-// Previous / next project links shown at the end of every project page (labels stay English, like the rest of the UI).
-function renderProjectPager(slug){const i=projects.findIndex(p=>p.slug===slug);if(i<0)return'';const n=projects.length;const prev=projects[(i-1+n)%n],next=projects[(i+1)%n];const name=p=>p.coverTitle||p.client;return `<nav class="project-pager" aria-label="More projects"><a class="pager-link is-prev" href="#/work/${prev.slug}" aria-label="Previous project: ${name(prev)}"><span class="pager-arrow" aria-hidden="true">←</span>${name(prev)}</a><a class="pager-link is-next" href="#/work/${next.slug}" aria-label="Next project: ${name(next)}">${name(next)}<span class="pager-arrow" aria-hidden="true">→</span></a></nav>`;}
-window.renderProjectPager=renderProjectPager;
+// Production More Works carousel at the end of every project page (strictly excludes the current project).
+function renderProjectPager(slug) {
+  const others = projects.filter((p) => p.slug !== slug);
+  if (!others.length) return '';
+  const total = String(others.length).padStart(2, '0');
+  return `<nav class="project-pager more-works" aria-label="More Works">
+    <div class="more-works-heading">
+      <h2 class="work-card-title">More Works</h2>
+      <span class="work-card-brand more-works-count">01 / ${total}</span>
+    </div>
+    <div class="more-works-track" data-count="${others.length}" tabindex="0" role="region" aria-label="More Works">${others.map(workCard).join('')}</div>
+  </nav>`;
+}
+window.renderProjectPager = renderProjectPager;
 const featured=(p)=>`<a class="featured-card" href="#/work/${p.slug}">${p.coverPhoto?`<div class="project-image"><img src="${p.image}" alt="${p.client} project visual"></div>`:`<div class="project-image line-art" data-art="${p.slug}"><img src="${p.image}" alt="${p.client} project visual"><canvas class="art-canvas" aria-hidden="true"></canvas></div>`}<div class="featured-copy"><div class="project-meta">${p.client} <i></i> ${tr(p.category)}</div><h3>${tr(p.title)}</h3><p>${tr(p.description)}</p><span class="text-link">Read the case study <span>→</span></span></div></a>`;
 const projectTagsHTML = (project) => `
       <div class="work-card-tags" aria-label="${L('设计领域', 'Disciplines')}">
@@ -157,6 +189,8 @@ const homeCard = (project) => `
       </div>
     </div>
   </a>`;
+const clientLogoItemHTML = (logo, decorative) => `<div class="client-logo-item" data-brand="${logo.name}"><img src="${logo.url}" alt="${decorative ? '' : logo.name}" width="${logo.w}" height="${logo.h}" decoding="async"></div>`;
+const clientLogoRowHTML = () => `<div class="client-logo-row"><div class="client-logo-marquee" aria-label="Selected client logos"><div class="client-logo-track"><div class="client-logo-group">${CLIENT_LOGOS.map((logo) => clientLogoItemHTML(logo, false)).join('')}</div><div class="client-logo-group" aria-hidden="true">${CLIENT_LOGOS.map((logo) => clientLogoItemHTML(logo, true)).join('')}</div></div></div></div>`;
 const home = () => {
   const hero = projects[0];
   const secondary = HOME_SECONDARY_SLUGS.map((slug) => projects.find((p) => p.slug === slug)).filter(Boolean);
@@ -166,14 +200,15 @@ const home = () => {
         <h1 class="home-hero-title">${L('Hi，我是刘靖<br>一名 <span class="home-hero-role">UI Design Lead</span>', 'Hi, I’m Fran Liu<br><span class="home-hero-role">UI Design Lead</span>')}</h1>
       </div>
       <div class="home-hero-right">
-        <p class="home-hero-lead">${L('我有 8 年 UI 与视觉设计经验<br>服务过运动/高奢/珠宝<br>及腕表等领域的国际品牌，有 3 年团队管理经验', '8 years in UI &amp; visual design across sportswear, luxury, jewellery and watch brands, with 3 years leading design teams.')}</p>
+        <p class="home-hero-lead">${L('8 年 UI 与视觉设计经验，3 年设计团队管理经验<br>长期主导国际运动、高奢、珠宝<br>及腕表品牌的数字产品与体验设计', '8 years in UI &amp; visual design, with 3 years leading design teams — shaping digital products and experiences for international sportswear, luxury, jewellery and watch brands.')}</p>
         <div class="home-hero-meta">
-          <p class="home-hero-sub">${L('专注于品牌数字体验与创意视觉设计<br>以品牌理念为出发点，将视觉创意融入数字产品<br>为国际品牌打造具有独特视觉语言的移动端体验、品牌小程序及 Campaign H5', 'Focused on brand digital experiences and creative visual direction — translating brand identity into mobile interfaces, Mini Programs and Campaign H5.')}</p>
+          <p class="home-hero-sub">${L('擅长将国际品牌的视觉美学转化为高完成度的数字产品界面、视觉系统与互动体验<br>兼顾信息层级、交互逻辑与视觉质感<br>覆盖移动端产品、品牌会员体验及品牌活动页', 'Translating international brand aesthetics into crafted digital product interfaces, visual systems and interactive experiences — balancing hierarchy, interaction logic and visual craft across mobile products, CRM ecosystems and brand campaigns.')}</p>
           <div class="home-hero-clients">
             <p class="home-hero-clients-label">Selected clients</p>
             <p class="home-hero-clients-list">${CLIENTS.map((c) => `<span>${c}</span>`).join(L('、', ', '))}...</p>
           </div>
         </div>
+        ${clientLogoRowHTML()}
         <a class="home-pill" href="#/about">A little more about me</a>
       </div>
     </div>
@@ -197,7 +232,7 @@ const home = () => {
   <section class="home-grid-section" aria-label="${L('更多作品', 'More selected works')}">
     <div class="home-grid">${secondary.map(homeCard).join('')}</div>
     <div class="home-more-wrap">
-      <a class="home-pill" href="#/work">View more projects</a>
+      <a class="home-pill" href="#/work">View more</a>
     </div>
   </section>`;
 };
@@ -255,8 +290,8 @@ const work = () => {
     </section>
   </div>`;
 };
-const about=()=>`<div class="page inner-page"><h1 class="page-title">A little about me.</h1><div class="about-layout"><div><h2>${L('刘靖', 'Fran Liu')}<span class="about-alt-name">${L('Fran Liu', '刘靖')}</span></h2><p class="about-role">UI Design Lead · ${L('上海', 'Shanghai')}</p></div><div>${PROFILE.map((t) => `<p>${tr(t)}</p>`).join('')}<a class="text-link" href="#/contact">Let’s work together <span>↗</span></a></div></div><section class="resume" aria-labelledby="resume-experience"><h2 class="resume-heading" id="resume-experience">Experience</h2><ol class="resume-list">${EXPERIENCE.map((job) => `<li class="resume-item"><p class="resume-dates">${job.dates}</p><div class="resume-body"><h3>${tr(job.company)}</h3><p class="resume-role">${job.role}</p><ul>${job.points.map((pt) => `<li>${tr(pt)}</li>`).join('')}</ul></div></li>`).join('')}</ol></section><section class="resume" aria-labelledby="resume-education"><h2 class="resume-heading" id="resume-education">Education</h2><ol class="resume-list"><li class="resume-item"><p class="resume-dates">${EDUCATION.dates}</p><div class="resume-body"><h3>${tr(EDUCATION.school)}</h3><p class="resume-role">${tr(EDUCATION.degree)}</p></div></li></ol></section></div>`;
-const contact=()=>`<div class="page inner-page"><h1 class="page-title">Let’s build something</h1><p class="page-lead">Have a project, an idea, or just want to say hello? I’d love to hear from you.</p><div class="contact-grid"><div class="contact-panel"><span class="eyebrow">EMAIL</span><div class="email-box"><strong>${EMAIL}</strong><button class="button primary" id="copy-email">Copy <span>▢</span></button></div><p class="contact-note">A little note can be the start of something good.</p><a class="button" href="mailto:${EMAIL}">Email me ↗</a></div><div class="contact-panel"><span class="eyebrow">OR SEND A MESSAGE</span><form id="contact-form"><label for="name">Name</label><input id="name" name="name" placeholder="Your name" required><label for="email">Email</label><input id="email" name="email" type="email" placeholder="you@company.com" required><label for="message">Message</label><textarea id="message" name="message" placeholder="Tell me a little about your idea" required></textarea><button class="button primary" type="submit">Write email <span>↗</span></button><p class="form-status" aria-live="polite"></p></form></div></div></div>`;
+const about=()=>`<div class="page inner-page"><h1 class="page-title">A little about me.</h1><div class="about-layout"><div><h2>${L('刘靖', 'Fran Liu')}<span class="about-alt-name">${L('Fran Liu', '刘靖')}</span></h2><p class="about-role">UI Design Lead · ${L('上海', 'Shanghai')}</p></div><div>${PROFILE.map((t) => `<p>${tr(t)}</p>`).join('')}<a class="home-pill" href="#/contact">Let’s work together</a></div></div><section class="resume" aria-labelledby="resume-experience"><h2 class="resume-heading" id="resume-experience">Experience</h2><ol class="resume-list">${EXPERIENCE.map((job) => `<li class="resume-item"><p class="resume-dates">${job.dates}</p><div class="resume-body"><h3>${tr(job.company)}</h3><p class="resume-role">${job.role}</p><ul>${job.points.map((pt) => `<li>${tr(pt)}</li>`).join('')}</ul></div></li>`).join('')}</ol></section><section class="resume" aria-labelledby="resume-education"><h2 class="resume-heading" id="resume-education">Education</h2><ol class="resume-list"><li class="resume-item"><p class="resume-dates">${EDUCATION.dates}</p><div class="resume-body"><h3>${tr(EDUCATION.school)}</h3><p class="resume-role">${tr(EDUCATION.degree)}</p></div></li></ol></section></div>`;
+const contact=()=>`<div class="page inner-page"><h1 class="page-title">Let’s build something</h1><p class="page-lead">Have a project, an idea, or just want to say hello? I’d love to hear from you.</p><div class="contact-grid"><div class="contact-panel"><span class="eyebrow">EMAIL</span><div class="email-box"><strong>${EMAIL}</strong><button class="home-pill" id="copy-email" type="button">Copy ${COPY_ICON}</button></div><p class="contact-note">A little note can be the start of something good.</p><a class="home-pill" href="mailto:${EMAIL}">Email me</a></div><div class="contact-panel"><span class="eyebrow">OR SEND A MESSAGE</span><form id="contact-form"><label for="name">Name</label><input id="name" name="name" placeholder="Your name" required><label for="email">Email</label><input id="email" name="email" type="email" placeholder="you@company.com" required><label for="message">Message</label><textarea id="message" name="message" placeholder="Tell me a little about your idea" required></textarea><button class="home-pill" type="submit">Write email</button><p class="form-status" aria-live="polite"></p></form></div></div></div>`;
 const chapters = [
   {id:'challenge',group:'THE PROBLEM',title:'The challenge',label:'THE CONTEXT',lead:'A good idea needs a clear problem to solve.',paragraphs:['The starting point was a familiar tension: people had more tools and more choices than ever, but finding a clear path through them still took too much effort. The experience needed to feel easier without hiding the complexity behind it.','We began by listening to the people who would use it, mapping their everyday routines, and identifying the moments where uncertainty slowed them down. The goal was to create a useful foundation rather than add another layer of noise.'],insight:{label:'THE OPPORTUNITY',title:'Make a complex journey feel clear, useful, and human.',body:'Align people around the problem before deciding what to build.'}},
   {id:'people',group:'THE PROBLEM',title:'Understanding the people',label:'RESEARCH',lead:'Start with the people, not the interface.',paragraphs:['We spoke with a small group of representative users and watched how they worked. Their individual needs were different, but a pattern emerged: everyone wanted to understand what mattered now and what to do next.','We turned those observations into a set of opportunity areas. They helped the team agree on priorities before moving into screens, components, or visual polish.']},
@@ -287,6 +322,7 @@ const sectionHTML=(c,i,p)=>{
 const detail=(p)=>{
   if(p.layout==='tiffany'&&typeof renderTiffanyCase==='function')return renderTiffanyCase(p);
   if(p.layout==='arcteryx'&&typeof renderArcteryxCase==='function')return renderArcteryxCase(p);
+  if(p.layout==='nike'&&typeof renderNikeCase==='function')return renderNikeCase(p);
   const pageChapters=chapters;
   const groups=[...new Set(pageChapters.map(c=>c.group))];
   const readLabel=p.readLabel||'8 min · Demo case study';
@@ -551,7 +587,170 @@ function attachLiquidRailIndicator(track, canvas, items) {
   };
 }
 
-function wire(){if(workFilterLiquid){workFilterLiquid.destroy();workFilterLiquid=null;}if(workBrandIndicator){workBrandIndicator.destroy();workBrandIndicator=null;}initArtwork();const workGrid=main.querySelector('#work-grid');if(workGrid){const brandTrack=main.querySelector('#work-filter-track');const brandIndicator=brandTrack?.querySelector('.work-brand-indicator');const brandButtons=[...main.querySelectorAll('[data-work-brand]')];const skillTrack=main.querySelector('#work-skill-track');const skillButtons=[...main.querySelectorAll('[data-work-skill]')];if(brandTrack&&brandIndicator){workBrandIndicator=attachLiquidRailIndicator(brandTrack,brandIndicator,brandButtons);}if(skillTrack&&typeof attachLiquidTabs==='function'){workFilterLiquid=attachLiquidTabs(skillTrack,{itemSelector:'[data-work-skill]',drawSlots:true,activeClass:'is-active'});}const refreshWorkGrid=()=>{workGrid.innerHTML=workGridContent(filteredWorkProjects());workGrid.classList.remove('is-switching');void workGrid.offsetWidth;workGrid.classList.add('is-switching');};brandButtons.forEach(btn=>btn.addEventListener('click',()=>{const chosen=btn.dataset.workBrand;activeWorkBrand=chosen===activeWorkBrand&&chosen!=='all'?'all':chosen;let activeBtn=null;brandButtons.forEach(b=>{const on=b.dataset.workBrand===activeWorkBrand;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on));if(on)activeBtn=b;});if(workBrandIndicator&&activeBtn)workBrandIndicator.setActive(activeBtn,{animate:true});refreshWorkGrid();}));skillButtons.forEach(btn=>btn.addEventListener('click',()=>{const chosen=btn.dataset.workSkill;activeWorkSkill=chosen===activeWorkSkill&&chosen!=='all'?'all':chosen;let activeBtn=null;skillButtons.forEach(b=>{const on=b.dataset.workSkill===activeWorkSkill;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on));if(on)activeBtn=b;});if(workFilterLiquid&&activeBtn)workFilterLiquid.setActive(activeBtn,{animate:true});refreshWorkGrid();}));}document.querySelectorAll('[data-case-target]').forEach(button=>button.addEventListener('click',()=>{suppressNavToggleUntil=performance.now()+1100;const prev=main.querySelector('[data-case-target].active');if(prev&&prev!==button){prev.classList.remove('active');prev.removeAttribute('aria-current');}button.classList.add('active');button.setAttribute('aria-current','location');keepChapterTabVisible(button);document.getElementById('case-'+button.dataset.caseTarget)?.scrollIntoView({block:'start'})}));document.querySelectorAll('.line-art').forEach(card=>{card.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=card.getBoundingClientRect();card.style.setProperty('--move-x',((e.clientX-r.left)/r.width-.5)*12+'px');card.style.setProperty('--move-y',((e.clientY-r.top)/r.height-.5)*10+'px')});card.addEventListener('pointerleave',()=>{card.style.setProperty('--move-x','0px');card.style.setProperty('--move-y','0px')})});let scrollWork=document.querySelector('[data-scroll-work]');if(scrollWork)scrollWork.addEventListener('click',e=>{e.preventDefault();document.querySelector('#selected-work').scrollIntoView({behavior:'smooth'})});let copy=document.querySelector('#copy-email');if(copy)copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(EMAIL);copy.innerHTML='Copied ✓';setTimeout(()=>copy.innerHTML='Copy <span>▢</span>',2000)}catch{copy.textContent=EMAIL}});let form=document.querySelector('#contact-form');if(form)form.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form);const subject=encodeURIComponent(`Portfolio inquiry from ${d.get('name')}`);const body=encodeURIComponent(`${d.get('message')}\n\nFrom: ${d.get('name')} (${d.get('email')})`);location.href=`mailto:${EMAIL}?subject=${subject}&body=${body}`;form.querySelector('.form-status').textContent='Your email app will open with your message ready to send.'})}
+let renderCleanups = [];
+
+function wireClientMarquee() {
+  const hero = main.querySelector('.home-hero');
+  const inner = hero?.querySelector('.home-hero-inner');
+  const list = inner?.querySelector('.home-hero-clients-list');
+  const row = inner?.querySelector('.client-logo-row');
+  const marquee = row?.querySelector('.client-logo-marquee');
+  const track = marquee?.querySelector('.client-logo-track');
+  const group = track?.querySelector('.client-logo-group:not([aria-hidden="true"])');
+  let duplicate = track?.querySelector('.client-logo-group[aria-hidden="true"]');
+  if (!hero || !inner || !list || !row || !marquee || !track || !group) return;
+
+  const sync = () => {
+    if (!row.isConnected) return;
+    const bounds = list.getBoundingClientRect();
+    const rowBounds = row.getBoundingClientRect();
+    marquee.style.setProperty('--logo-offset', `${bounds.left - rowBounds.left}px`);
+    marquee.style.setProperty('--logo-viewport', `${bounds.width}px`);
+    let changed = false;
+    for (let i = 0; i < 8 && group.getBoundingClientRect().width > 0 && group.getBoundingClientRect().width < marquee.clientWidth + 64; i++) {
+      group.insertAdjacentHTML('beforeend', CLIENT_LOGOS.map((logo) => clientLogoItemHTML(logo, true)).join(''));
+      changed = true;
+    }
+    if (!duplicate || changed) {
+      duplicate?.remove();
+      duplicate = group.cloneNode(true);
+      duplicate.setAttribute('aria-hidden', 'true');
+      duplicate.querySelectorAll('img').forEach((img) => { img.alt = ''; });
+      track.append(duplicate);
+    }
+    const width = group.getBoundingClientRect().width;
+    if (width > 0) track.style.setProperty('--logo-duration', `${Math.max(35, width / 26)}s`);
+  };
+
+  sync();
+  if (typeof ResizeObserver !== 'undefined') {
+    const obs = new ResizeObserver(sync);
+    obs.observe(hero);
+    obs.observe(inner);
+    obs.observe(list);
+    obs.observe(row);
+    obs.observe(group);
+    renderCleanups.push(() => obs.disconnect());
+  }
+}
+
+function wireHeroAlignment() {
+  const inner = main.querySelector('.home-hero .home-hero-inner');
+  const left = inner?.querySelector(':scope > .home-hero-left');
+  const right = inner?.querySelector(':scope > .home-hero-right');
+  const title = left?.querySelector(':scope > .home-hero-title');
+  if (!inner || !left || !right || !title) return;
+
+  const media = window.matchMedia('(min-width: 1025px)');
+  const align = () => {
+    if (!inner.isConnected) return;
+    if (!media.matches) {
+      title.style.removeProperty('--hero-title-offset');
+      return;
+    }
+    const cta = right.querySelector(':scope > a.home-pill[href="#/about"]');
+    const row = right.querySelector(':scope > .client-logo-row:not([hidden])');
+    const list = right.querySelector('.home-hero-clients-list');
+    const start = Array.from(right.children).find((el) => el !== cta && !el.hidden && el.getBoundingClientRect().height > 0);
+    const end = row && row.getBoundingClientRect().height > 0 ? row : list;
+    if (!start || !end) return;
+    const target = (start.getBoundingClientRect().top + end.getBoundingClientRect().bottom) / 2;
+    const box = title.getBoundingClientRect();
+    const old = parseFloat(getComputedStyle(title).top) || 0;
+    const next = target - (box.top + box.height / 2 - old);
+    if (Math.abs(next - old) > 0.05) {
+      title.style.setProperty('--hero-title-offset', `${next.toFixed(3)}px`);
+    }
+  };
+
+  align();
+  const obs = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(align);
+  obs?.observe(right);
+  obs?.observe(left);
+  obs?.observe(title);
+  media.addEventListener('change', align);
+  renderCleanups.push(() => {
+    obs?.disconnect();
+    media.removeEventListener('change', align);
+  });
+}
+
+function wireMoreWorks() {
+  const nav = main.querySelector('.project-pager.more-works');
+  const track = nav?.querySelector('.more-works-track');
+  const count = nav?.querySelector('.more-works-count');
+  if (!nav || !track || !count) return;
+  const cards = Array.from(track.children);
+  if (!cards.length) return;
+  const pad = (n) => String(n).padStart(2, '0');
+  const updateCount = () => {
+    const edge = track.getBoundingClientRect().left;
+    let index = 0;
+    for (let i = 1; i < cards.length; i++) {
+      if (Math.abs(cards[i].getBoundingClientRect().left - edge) < Math.abs(cards[index].getBoundingClientRect().left - edge)) index = i;
+    }
+    const max = track.scrollWidth - track.clientWidth;
+    if (max > 1 && track.scrollLeft >= max - 1) index = cards.length - 1;
+    const text = `${pad(index + 1)} / ${pad(cards.length)}`;
+    if (count.textContent !== text) count.textContent = text;
+  };
+  track.addEventListener('scroll', updateCount, { passive: true });
+  if (typeof ResizeObserver !== 'undefined') {
+    const ro = new ResizeObserver(updateCount);
+    ro.observe(track);
+    renderCleanups.push(() => ro.disconnect());
+  }
+  track.addEventListener('keydown', (e) => {
+    if (e.target !== track || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+    e.preventDefault();
+    const stride = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth;
+    const max = track.scrollWidth - track.clientWidth;
+    const left = e.key === 'Home' ? 0 : e.key === 'End' ? max : track.scrollLeft + (e.key === 'ArrowLeft' ? -stride : stride);
+    track.scrollTo({ left, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+  let drag = null;
+  let suppressClick = false;
+  track.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || track.scrollWidth <= track.clientWidth + 1) return;
+    drag = { id: e.pointerId, x: e.clientX, left: track.scrollLeft, moved: false };
+  });
+  track.addEventListener('pointermove', (e) => {
+    if (!drag || drag.id !== e.pointerId) return;
+    if (!(e.buttons & 1)) { drag = null; return; }
+    const delta = e.clientX - drag.x;
+    if (!drag.moved && Math.abs(delta) < 5) return;
+    if (!drag.moved) {
+      drag.moved = true;
+      track.setPointerCapture(e.pointerId);
+      track.style.scrollSnapType = 'none';
+      track.style.userSelect = 'none';
+    }
+    e.preventDefault();
+    track.scrollLeft = drag.left - delta;
+  });
+  const finish = (e) => {
+    if (!drag || drag.id !== e.pointerId) return;
+    const moved = drag.moved;
+    drag = null;
+    if (moved) {
+      suppressClick = true;
+      setTimeout(() => { suppressClick = false; }, 0);
+      track.style.removeProperty('scroll-snap-type');
+      track.style.removeProperty('user-select');
+      if (track.hasPointerCapture(e.pointerId)) track.releasePointerCapture(e.pointerId);
+      updateCount();
+    }
+  };
+  track.addEventListener('pointerup', finish);
+  track.addEventListener('pointercancel', finish);
+  track.addEventListener('click', (e) => {
+    if (suppressClick) { e.preventDefault(); e.stopPropagation(); suppressClick = false; }
+  }, true);
+  track.addEventListener('dragstart', (e) => e.preventDefault());
+  updateCount();
+}
+
+function wire(){renderCleanups.forEach(fn=>fn());renderCleanups=[];if(workFilterLiquid){workFilterLiquid.destroy();workFilterLiquid=null;}if(workBrandIndicator){workBrandIndicator.destroy();workBrandIndicator=null;}initArtwork();wireClientMarquee();wireHeroAlignment();wireMoreWorks();const workGrid=main.querySelector('#work-grid');if(workGrid){const brandTrack=main.querySelector('#work-filter-track');const brandIndicator=brandTrack?.querySelector('.work-brand-indicator');const brandButtons=[...main.querySelectorAll('[data-work-brand]')];const skillTrack=main.querySelector('#work-skill-track');const skillButtons=[...main.querySelectorAll('[data-work-skill]')];if(brandTrack&&brandIndicator){workBrandIndicator=attachLiquidRailIndicator(brandTrack,brandIndicator,brandButtons);}if(skillTrack&&typeof attachLiquidTabs==='function'){workFilterLiquid=attachLiquidTabs(skillTrack,{itemSelector:'[data-work-skill]',drawSlots:true,activeClass:'is-active'});}const refreshWorkGrid=()=>{workGrid.innerHTML=workGridContent(filteredWorkProjects());workGrid.classList.remove('is-switching');void workGrid.offsetWidth;workGrid.classList.add('is-switching');if(typeof window.initSukiMotion==='function')window.initSukiMotion();};brandButtons.forEach(btn=>btn.addEventListener('click',()=>{const chosen=btn.dataset.workBrand;activeWorkBrand=chosen===activeWorkBrand&&chosen!=='all'?'all':chosen;let activeBtn=null;brandButtons.forEach(b=>{const on=b.dataset.workBrand===activeWorkBrand;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on));if(on)activeBtn=b;});if(workBrandIndicator&&activeBtn)workBrandIndicator.setActive(activeBtn,{animate:true});refreshWorkGrid();}));skillButtons.forEach(btn=>btn.addEventListener('click',()=>{const chosen=btn.dataset.workSkill;activeWorkSkill=chosen===activeWorkSkill&&chosen!=='all'?'all':chosen;let activeBtn=null;skillButtons.forEach(b=>{const on=b.dataset.workSkill===activeWorkSkill;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on));if(on)activeBtn=b;});if(workFilterLiquid&&activeBtn)workFilterLiquid.setActive(activeBtn,{animate:true});refreshWorkGrid();}));}document.querySelectorAll('[data-case-target]').forEach(button=>button.addEventListener('click',()=>{suppressNavToggleUntil=performance.now()+1100;const prev=main.querySelector('[data-case-target].active');if(prev&&prev!==button){prev.classList.remove('active');prev.removeAttribute('aria-current');}button.classList.add('active');button.setAttribute('aria-current','location');keepChapterTabVisible(button);document.getElementById('case-'+button.dataset.caseTarget)?.scrollIntoView({block:'start'})}));document.querySelectorAll('.line-art').forEach(card=>{card.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=card.getBoundingClientRect();card.style.setProperty('--move-x',((e.clientX-r.left)/r.width-.5)*12+'px');card.style.setProperty('--move-y',((e.clientY-r.top)/r.height-.5)*10+'px')});card.addEventListener('pointerleave',()=>{card.style.setProperty('--move-x','0px');card.style.setProperty('--move-y','0px')})});let scrollWork=document.querySelector('[data-scroll-work]');if(scrollWork)scrollWork.addEventListener('click',e=>{e.preventDefault();document.querySelector('#selected-work').scrollIntoView({behavior:'smooth'})});let copy=document.querySelector('#copy-email');if(copy)copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(EMAIL);copy.innerHTML='Copied ✓';setTimeout(()=>copy.innerHTML='Copy '+COPY_ICON,2000)}catch{copy.textContent=EMAIL}});let form=document.querySelector('#contact-form');if(form)form.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form);const subject=encodeURIComponent(`Portfolio inquiry from ${d.get('name')}`);const body=encodeURIComponent(`${d.get('message')}\n\nFrom: ${d.get('name')} (${d.get('email')})`);location.href=`mailto:${EMAIL}?subject=${subject}&body=${body}`;form.querySelector('.form-status').textContent='Your email app will open with your message ready to send.'});if(typeof window.initSukiMotion==='function')window.initSukiMotion();}
 const THEME_KEY='fran-theme-session';try{localStorage.removeItem('fran-theme')}catch(e){}const toggle=document.querySelector('.theme-toggle');function setTheme(dark,persist=true){document.body.classList.toggle('dark',dark);toggle.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');if(persist){try{sessionStorage.setItem(THEME_KEY,dark?'dark':'light')}catch(e){}}window.dispatchEvent(new Event('portfolio-theme-change'))}let savedTheme=null;try{savedTheme=sessionStorage.getItem(THEME_KEY)}catch(e){}setTheme(savedTheme!=='light',false);toggle.addEventListener('click',()=>setTheme(!document.body.classList.contains('dark'),true));const langToggle=document.querySelector('.lang-toggle');function syncLangToggle(){if(!langToggle)return;langToggle.textContent=L('EN','中');langToggle.setAttribute('aria-label',L('Switch to English','切换到中文'));langToggle.setAttribute('lang',L('en','zh-CN'));}syncLangToggle();if(langToggle)langToggle.addEventListener('click',()=>{currentLang=currentLang==='en'?'zh':'en';try{localStorage.setItem(LANG_KEY,currentLang)}catch(e){}applyLangAttr();syncLangToggle();render({keepPosition:true});});window.addEventListener('scroll',()=>{syncHeaderCompact();syncCaseHeaderOnScroll();updateReading()},{passive:true});window.addEventListener('hashchange',render);document.querySelector('#back-top').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 
 function keepChapterTabVisible(button) {
