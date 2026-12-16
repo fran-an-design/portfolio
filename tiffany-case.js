@@ -10,9 +10,9 @@
   // Every visible string is written as L(Chinese, British English). The page language comes from <html lang>.
   const L = (zh, en) => (String(document.documentElement.lang || '').toLowerCase().startsWith('en') ? en : zh);
 
-  const UPDATED_V5 = new Set(['img-14', 'img-28', 'img-32', 'img-33', 'img-35', 'img-42', 'img-44', 'img-45', 'img-46']);
+  const UPDATED_V5 = new Set(['img-28', 'img-32', 'img-33', 'img-35', 'img-42', 'img-44', 'img-45', 'img-46']);
   const pad2 = (n) => String(n).padStart(2, '0');
-  const src = (name) => `${ASSET_BASE}/${name}.webp${name.startsWith('img-01-') ? '?v=4' : UPDATED_V5.has(name) ? '?v=5' : ''}`;
+  const src = (name) => `${ASSET_BASE}/${name}.webp${name.startsWith('img-01-') ? '?v=4' : name === 'img-14' ? '?v=6' : UPDATED_V5.has(name) ? '?v=5' : ''}`;
 
   function escAttr(str) {
     return String(str || '')
