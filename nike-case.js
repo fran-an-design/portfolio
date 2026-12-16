@@ -2,8 +2,8 @@
   const L = (zh, en) => (String(document.documentElement.lang || '').toLowerCase().startsWith('en') ? en : zh);
 
   function nikeImg(name, w, h, alt, eager) {
-    const sm = `assets/nike/${name}-sm.webp?v=1`;
-    const full = `assets/nike/${name}.webp?v=1`;
+    const sm = `assets/nike/${name}-sm.webp?v=2`;
+    const full = `assets/nike/${name}.webp?v=2`;
     const esc = String(alt || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
     return `<img src="${full}" srcset="${sm} 1200w, ${full} ${w}w" sizes="(max-width: 640px) 380px, (max-width: 1120px) 92vw, 1200px" alt="${esc}" width="${w}" height="${h}" loading="${eager ? 'eager' : 'lazy'}"${eager ? ' fetchpriority="high"' : ''} decoding="async">`;
   }

@@ -83,10 +83,20 @@
     </figure>`;
   }
 
+  function videoFigure(name, alt, caption) {
+    const cap = caption ? `<figcaption class="orbit-caption">${caption}</figcaption>` : '';
+    return `<figure class="orbit-phone-unit is-video" data-orbit-video="${name}">
+      <div class="orbit-screen-wrap">
+        <div class="orbit-screen-box"><video class="orbit-screen-img arc-motion-video" data-src="${ASSET_BASE}/${name}.mp4?v=1" poster="${ASSET_BASE}/${name}-poster.webp?v=1" width="375" height="812" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-label="${escAttr(alt)}"></video></div>
+      </div>
+      ${cap}
+    </figure>`;
+  }
+
   function phoneGroup(items) {
     const count = items.length;
     const cls = count === 1 ? 'is-one' : count === 2 ? 'is-two' : 'is-three';
-    return `<div class="orbit-stage orbit-reveal"><div class="orbit-phone-group ${cls}">${items.map((it) => phoneFigure(it.n, it.alt, it.caption)).join('')}</div></div>`;
+    return `<div class="orbit-stage orbit-reveal"><div class="orbit-phone-group ${cls}">${items.map((it) => (it.type === 'video' ? videoFigure(it.name, it.alt, it.caption) : phoneFigure(it.n, it.alt, it.caption))).join('')}</div></div>`;
   }
 
   function findingCard(n, title, body) {
@@ -536,7 +546,7 @@
           <p class="orbit-body">${L('最后我们直接删掉技术背书，只点出他的三个卡点：没灵感策划惊喜、怕挑的钻戒打动不了她、誓言难定。', 'In the end we removed the technology claims and named only his three sticking points: no ideas for a surprise, worry that the ring won’t move her, and not knowing what to say in his vows.')}</p>
           ${phoneGroup([
             { n: 24, alt: L('早期引导页线框：强调 AI 算法与专家背书', 'Early intro wireframe: emphasising AI algorithms and expert endorsement') },
-            { n: 25, alt: L('终版高保真引导页：直面他的三个求婚卡点', 'Final high-fidelity intro: addressing his three proposal sticking points') }
+            { type: 'video', name: 'proposal-intro', alt: L('终版高保真引导页动效演示：直面他的三个求婚卡点', 'Final high-fidelity intro motion: addressing his three proposal sticking points') }
           ])}
         </div>
 
@@ -812,7 +822,17 @@
   /* ---------- Behaviour ---------- */
 
   let revealObserver = null;
+  let orbitVideoObserver = null;
   let lastZoomTrigger = null;
+
+  function loadAndPlayOrbitVideo(v) {
+    if (!v.getAttribute('src') && v.dataset.src) {
+      v.setAttribute('src', v.dataset.src);
+      v.load();
+    }
+    const p = v.play();
+    if (p && typeof p.catch === 'function') p.catch(() => {});
+  }
 
   function openLightbox(trigger) {
     const box = document.querySelector('.case-orbit .orbit-lightbox');
@@ -858,6 +878,43 @@
 
   function updateTiffanyCaseChrome() {
     bindLightbox();
+
+    document.querySelectorAll('.case-orbit:not(.case-arc) [data-orbit-video] video').forEach((v) => {
+      v.muted = true;
+      v.defaultMuted = true;
+      v.loop = true;
+      v.playsInline = true;
+      v.controls = false;
+      v.removeAttribute('controls');
+      if (!v.dataset.loopBound) {
+        v.dataset.loopBound = '1';
+        v.addEventListener('ended', () => {
+          v.currentTime = 0;
+          const pr = v.play();
+          if (pr && typeof pr.catch === 'function') pr.catch(() => {});
+        });
+      }
+      if (!v.dataset.videoWatched) {
+        v.dataset.videoWatched = '1';
+        if (typeof IntersectionObserver === 'undefined') {
+          loadAndPlayOrbitVideo(v);
+        } else {
+          if (!orbitVideoObserver) {
+            orbitVideoObserver = new IntersectionObserver((entries) => {
+              entries.forEach((entry) => {
+                const vid = entry.target;
+                if (entry.isIntersecting) {
+                  loadAndPlayOrbitVideo(vid);
+                } else if (!vid.paused) {
+                  vid.pause();
+                }
+              });
+            }, { rootMargin: '600px 0px', threshold: 0.01 });
+          }
+          orbitVideoObserver.observe(v);
+        }
+      }
+    });
 
     document.querySelectorAll('.case-orbit .orbit-screen-scroll').forEach((scroller) => {
       if (scroller.dataset.railBound) return;

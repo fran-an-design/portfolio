@@ -1822,6 +1822,12 @@ body.dark .case-orbit img {
   }
 }
 
+@media (max-width: 1080px) {
+  .case-salomon .nike-section-copy br,
+  .case-hw .nike-section-copy br {
+    display: none;
+  }
+}
 @media (max-width: 900px) {
   .case-orbit .orbit-impact-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2381,6 +2387,12 @@ html[lang^="en"] .case-orbit .orbit-decision-title { font-size: 13px; line-heigh
 .project-pager { margin-top: 120px; padding-top: 0; border-top: 0; }
 .case-page:not(.case-orbit) .project-pager { margin-top: 96px; }
 
+@media (max-width: 1080px) {
+  .case-salomon .nike-section-copy br,
+  .case-hw .nike-section-copy br {
+    display: none;
+  }
+}
 @media (max-width: 900px) {
   .case-orbit .orbit-stats-col + .orbit-stats-col { padding-top: 40px; border-top: 0; }
 }
@@ -5326,6 +5338,12 @@ body.dark .case-arc .arc-cover {
 .case-nike .nike-section-copy.hw-intro-copy {
   margin-top: 0;
 }
+.case-salomon .nike-section-head,
+.case-hw .nike-section-head,
+.case-salomon .nike-section-copy,
+.case-hw .nike-section-copy {
+  max-width: 1180px;
+}
 .case-nike .nike-plates {
   margin-top: clamp(36px, 4.2vw, 64px);
   display: flex;
@@ -5381,6 +5399,12 @@ body:not(.dark) .case-nike .nike-plate.is-light-plate::after {
 }
 .case-nike .project-pager {
   margin-top: clamp(64px, 6.5vw, 112px);
+}
+@media (max-width: 1080px) {
+  .case-salomon .nike-section-copy br,
+  .case-hw .nike-section-copy br {
+    display: none;
+  }
 }
 @media (max-width: 900px) {
   .case-nike .nike-section-copy br,
