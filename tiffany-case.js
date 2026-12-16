@@ -2,7 +2,7 @@
   const ASSET_BASE = 'assets/tiffany-v3';
 
   // Pixel sizes of the optimised assets (generated from assets/tiffany-v3/meta.json).
-  const DIMS = {'img-01-black': [2676, 1324], 'img-01-white': [2676, 1324], 'img-02': [1400, 910], 'img-03': [1400, 910], 'img-04': [1400, 910], 'img-05': [1400, 910], 'img-10-black': [1653, 1434], 'img-10-white': [1653, 1434], 'img-11-black': [2000, 1157], 'img-11-white': [2000, 1157], 'img-13': [750, 1624], 'img-14': [750, 1624], 'img-15': [750, 1624], 'img-16-black': [3200, 2845], 'img-16-white': [3200, 2845], 'img-18-black': [3200, 3639], 'img-18-white': [3200, 3639], 'img-19': [750, 1624], 'img-20': [375, 812], 'img-21': [375, 812], 'img-22': [375, 812], 'img-23': [375, 2124], 'img-24': [375, 812], 'img-25': [750, 1624], 'img-26-black': [3081, 3679], 'img-26-white': [3081, 3679], 'img-27': [375, 1611], 'img-28': [750, 4092], 'img-29': [375, 812], 'img-30': [375, 812], 'img-31': [375, 812], 'img-32': [750, 2720], 'img-33': [750, 3074], 'img-34': [750, 1624], 'img-35': [375, 812], 'img-36': [375, 812], 'img-37': [375, 812], 'img-38': [375, 812], 'img-39': [375, 1873], 'img-40': [750, 2716], 'img-41': [375, 1317], 'img-42': [750, 3190], 'img-44': [750, 1624], 'img-45': [750, 1624], 'img-46': [750, 1624], 'img-48-black': [2215, 1382], 'img-48-white': [2215, 1382], 'persona-leo-black': [690, 650], 'persona-leo-white': [690, 650], 'persona-lisa-black': [552, 700], 'persona-lisa-white': [552, 700]};
+  const DIMS = {'img-01-black': [2676, 1324], 'img-01-white': [2676, 1324], 'img-02': [1400, 910], 'img-03': [1400, 910], 'img-04': [1400, 910], 'img-05': [1400, 910], 'img-10-black': [1653, 1434], 'img-10-white': [1653, 1434], 'img-11-black': [2000, 1157], 'img-11-white': [2000, 1157], 'img-13': [750, 1624], 'img-14': [750, 1624], 'img-15': [750, 1624], 'img-16-black': [3200, 2845], 'img-16-white': [3200, 2845], 'img-18-black': [3200, 3639], 'img-18-white': [3200, 3639], 'img-19': [750, 1624], 'img-20': [375, 812], 'img-21': [375, 812], 'img-22': [375, 812], 'img-23': [375, 2124], 'img-24': [375, 812], 'img-25': [750, 1624], 'img-26-black': [3081, 3679], 'img-26-white': [3081, 3679], 'img-27': [375, 1611], 'img-28': [750, 4092], 'img-29': [375, 812], 'img-30': [375, 812], 'img-31': [375, 812], 'img-32': [750, 2552], 'img-33': [750, 3080], 'img-34': [750, 1624], 'img-35': [750, 1624], 'img-36': [375, 812], 'img-37': [375, 812], 'img-38': [375, 812], 'img-39': [375, 1873], 'img-40': [750, 2716], 'img-41': [375, 1317], 'img-42': [750, 2724], 'img-44': [750, 1624], 'img-45': [750, 1624], 'img-46': [750, 1624], 'img-48-black': [2215, 1382], 'img-48-white': [2215, 1382], 'persona-leo-black': [690, 650], 'persona-leo-white': [690, 650], 'persona-lisa-black': [552, 700], 'persona-lisa-white': [552, 700]};
 
   // Long screens scroll inside their frame; everything else shows at full height.
   const SCROLLING = new Set([23, 27, 28, 32, 33, 39, 40, 41, 42]);
@@ -10,8 +10,9 @@
   // Every visible string is written as L(Chinese, British English). The page language comes from <html lang>.
   const L = (zh, en) => (String(document.documentElement.lang || '').toLowerCase().startsWith('en') ? en : zh);
 
+  const UPDATED_V5 = new Set(['img-14', 'img-28', 'img-32', 'img-33', 'img-35', 'img-42', 'img-44', 'img-45', 'img-46']);
   const pad2 = (n) => String(n).padStart(2, '0');
-  const src = (name) => `${ASSET_BASE}/${name}.webp${name.startsWith('img-01-') ? '?v=4' : ''}`;
+  const src = (name) => `${ASSET_BASE}/${name}.webp${name.startsWith('img-01-') ? '?v=4' : UPDATED_V5.has(name) ? '?v=5' : ''}`;
 
   function escAttr(str) {
     return String(str || '')

@@ -3,8 +3,8 @@
 
   function salomonImg(name, w, h, alt, opts) {
     const o = opts || {};
-    const sm = `assets/salomon/${name}-sm.webp?v=2`;
-    const full = `assets/salomon/${name}.webp?v=2`;
+    const sm = `assets/salomon/${name}-sm.webp?v=3`;
+    const full = `assets/salomon/${name}.webp?v=3`;
     const esc = String(alt || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
     const eager = Boolean(o.eager);
     return `<img src="${full}" srcset="${sm} 1200w, ${full} ${w}w" sizes="(max-width: 640px) 380px, (max-width: 1120px) 92vw, 1200px" alt="${esc}" width="${w}" height="${h}" loading="${eager ? 'eager' : 'lazy'}"${eager ? ' fetchpriority="high"' : ''} decoding="async">`;
@@ -51,7 +51,7 @@
               ${salomonImg('salomon-rtf-1', 2676, 1470, L('ROAD TO THE FUTURE 未来之路主视觉与四屏界面展示', 'ROAD TO THE FUTURE key visual and four-screen interface showcase'))}
             </figure>
 
-            <figure class="nike-plate is-transparent">
+            <figure class="nike-plate">
               ${salomonImg('salomon-rtf-2', 2676, 1776, L('ROAD TO THE FUTURE 鞋款档案、设计师阵容与互动投票界面', 'ROAD TO THE FUTURE footwear archive, designer line-up and voting screens'))}
             </figure>
 
@@ -96,7 +96,7 @@
           </div>
 
           <div class="nike-plates">
-            <figure class="nike-plate is-transparent">
+            <figure class="nike-plate">
               ${salomonImg('salomon-monopoly-1', 2676, 1575, L('S/PLUS 会员嘉年华野境探秘 3D 立体山野地图与六边形轮盘主会场', 'S/PLUS Member Carnival 3D alpine terrain map and hexagonal wheel main hub'))}
             </figure>
 

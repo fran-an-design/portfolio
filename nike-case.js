@@ -2,8 +2,8 @@
   const L = (zh, en) => (String(document.documentElement.lang || '').toLowerCase().startsWith('en') ? en : zh);
 
   function nikeImg(name, w, h, alt, eager) {
-    const sm = `assets/nike/${name}-sm.webp?v=2`;
-    const full = `assets/nike/${name}.webp?v=2`;
+    const sm = `assets/nike/${name}-sm.webp?v=3`;
+    const full = `assets/nike/${name}.webp?v=3`;
     const esc = String(alt || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
     return `<img src="${full}" srcset="${sm} 1200w, ${full} ${w}w" sizes="(max-width: 640px) 380px, (max-width: 1120px) 92vw, 1200px" alt="${esc}" width="${w}" height="${h}" loading="${eager ? 'eager' : 'lazy'}"${eager ? ' fetchpriority="high"' : ''} decoding="async">`;
   }
@@ -91,7 +91,7 @@
         </div>
 
         <div class="nike-plates">
-          <figure class="nike-plate is-transparent">
+          <figure class="nike-plate">
             ${nikeImg('nike-bts-1', 2676, 1620, L('BTS 天生一队主视觉与移动端界面', 'BTS “Born a Team” key visual and mobile interfaces'), false)}
           </figure>
           <figure class="nike-plate">
