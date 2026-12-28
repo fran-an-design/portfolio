@@ -135,7 +135,7 @@ const projects = [
     workCover: 'assets/work-salomon.webp?v=2',
     workDims: [1716, 1442],
     workSm: [860, 'assets/work-salomon-sm.webp?v=2'],
-    detailCover: ['assets/salomon/salomon-cover-sm.webp?v=1', 'assets/salomon/salomon-cover.webp?v=1'],
+    detailCover: ['assets/salomon/salomon-cover-sm.webp?v=3', 'assets/salomon/salomon-cover.webp?v=3'],
     client: 'SALOMON',
     category: ['数字营销 · 互动设计', 'Digital Marketing · Interactive Design'],
     tags: ['UI', 'VISUAL', 'AI'],
@@ -159,7 +159,7 @@ const projects = [
     workCover: 'assets/work-nike.webp?v=2',
     workDims: [1716, 1442],
     workSm: [860, 'assets/work-nike-sm.webp?v=2'],
-    detailCover: ['assets/nike/nike-cover-sm.webp?v=1', 'assets/nike/nike-cover.webp?v=1'],
+    detailCover: ['assets/nike/nike-cover-sm.webp?v=3', 'assets/nike/nike-cover.webp?v=3'],
     client: 'NIKE',
     category: ['Social &amp; Campaign · 数字体验', 'Social &amp; Campaign · Digital Experience'],
     tags: ['UI', 'VISUAL', 'INTERACTIVE'],
@@ -235,7 +235,7 @@ const responsiveImgAttrs = (fullUrl, dims, sm, sizes) => {
 const homeCard = (project) => `
   <a class="home-card" href="#/work/${project.slug}">
     <div class="home-card-media">
-      <img src="${project.cover}"${responsiveImgAttrs(project.cover, project.coverDims, project.coverSm, '(max-width: 640px) 280px, (max-width: 1024px) 50vw, 33vw')} alt="${project.coverTitle}" loading="lazy" decoding="async">
+      <img src="${project.cover}"${responsiveImgAttrs(project.cover, project.coverDims, project.coverSm, '(max-width: 640px) 280px, (max-width: 1024px) 46vw, 410px')} alt="${project.coverTitle}" loading="lazy" decoding="async">
     </div>
     <div class="home-card-copy">
       <p class="home-card-brand">${project.coverTitle}</p>
@@ -245,7 +245,7 @@ const homeCard = (project) => `
       </div>
     </div>
   </a>`;
-const clientLogoItemHTML = (logo, decorative) => `<div class="client-logo-item" data-brand="${logo.name}"><img src="${logo.url}" alt="${decorative ? '' : logo.name}" width="${logo.w}" height="${logo.h}" decoding="async" fetchpriority="low"></div>`;
+const clientLogoItemHTML = (logo, decorative) => `<div class="client-logo-item" data-brand="${logo.name}"><img src="${logo.url}" alt="${decorative ? '' : logo.name}" width="${logo.w}" height="${logo.h}" loading="lazy" decoding="async" fetchpriority="low"></div>`;
 const clientLogoRowHTML = () => `<div class="client-logo-row"><div class="client-logo-marquee" aria-label="Selected client logos"><div class="client-logo-track"><div class="client-logo-group">${CLIENT_LOGOS.map((logo) => clientLogoItemHTML(logo, false)).join('')}</div><div class="client-logo-group" aria-hidden="true">${CLIENT_LOGOS.map((logo) => clientLogoItemHTML(logo, true)).join('')}</div></div></div></div>`;
 const home = () => {
   const hero = projects[0];
@@ -271,7 +271,7 @@ const home = () => {
   </section>
   <section class="home-feature" id="selected-work" aria-labelledby="home-feature-title">
     <a class="home-feature-banner" href="#/work/${hero.slug}">
-      <img class="home-feature-img" src="${hero.cover}"${responsiveImgAttrs(hero.cover, hero.coverDims, hero.coverSm, '(max-width: 640px) 480px, 100vw')} alt="${hero.coverTitle}" loading="eager" fetchpriority="high" decoding="async">
+      <img class="home-feature-img" src="${hero.coverSm ? hero.coverSm[1] : hero.cover}"${hero.coverSm ? ` data-hd="${hero.cover}"` : ''} width="${hero.coverDims[0]}" height="${hero.coverDims[1]}" alt="${hero.coverTitle}" loading="eager" fetchpriority="high" decoding="async">
       <span class="home-feature-scrim" aria-hidden="true"></span>
       <div class="home-feature-copy">
         <div class="home-feature-text">
@@ -319,7 +319,7 @@ const workCard = (project, idx = 99, eagerAboveFold = false) => {
   return `
   <a class="work-card" href="#/work/${project.slug}" data-brand="${project.coverTitle}">
     <div class="work-card-media"${project.workScrim ? ' data-scrim="true"' : ''}>
-      <img src="${fullUrl}"${responsiveImgAttrs(fullUrl, project.workDims, project.workSm, '(max-width: 640px) 280px, (max-width: 1024px) 50vw, 50vw')} alt="${project.coverTitle}" loading="${isEager ? 'eager' : 'lazy'}"${isEager ? ' fetchpriority="high"' : ''} decoding="async">
+      <img src="${project.workSm ? project.workSm[1] : fullUrl}"${project.workSm ? ` data-hd="${fullUrl}"` : ''}${project.workDims ? ` width="${project.workDims[0]}" height="${project.workDims[1]}"` : ''} alt="${project.coverTitle}" loading="${isEager ? 'eager' : 'lazy'}"${isEager ? ' fetchpriority="high"' : ''} decoding="async">
     </div>
     <div class="work-card-copy">
       <div class="work-card-text">
@@ -846,37 +846,140 @@ function prefetchDetailCover(slug) {
   if (conn && (conn.saveData || /2g/.test(conn.effectiveType || ''))) return;
   const project = projects.find((p) => p.slug === slug);
   if (!project || !project.detailCover) return;
-  const url = window.innerWidth <= 640 ? project.detailCover[0] : project.detailCover[1];
+  const url = project.detailCover[0] || project.detailCover[1];
   if (!url || prefetchedCovers.has(url)) return;
   prefetchedCovers.add(url);
   const im = new Image();
   im.decoding = 'async';
   im.src = url;
 }
+function warmCurrentPageImages() {
+  const conn = navigator.connection;
+  if (conn && (conn.saveData || /2g/.test(conn.effectiveType || ''))) return;
+  let cancelled = false;
+  renderCleanups.push(() => { cancelled = true; });
+  const start = () => {
+    if (cancelled) return;
+    const isDark = document.body.classList.contains('dark');
+    const imgs = [...main.querySelectorAll('img[loading="lazy"]')].filter((el) => {
+      if (el.complete && el.naturalWidth > 0) return false;
+      if (el.closest('details:not([open])')) return false;
+      if (el.classList.contains('orbit-theme-img')) {
+        if (isDark && el.classList.contains('is-light')) return false;
+        if (!isDark && el.classList.contains('is-dark')) return false;
+      }
+      if (el.closest('.client-logo-marquee')) return false;
+      return true;
+    }).slice(0, 6);
+    let idx = 0;
+    const next = () => {
+      if (cancelled || idx >= imgs.length) return;
+      const el = imgs[idx++];
+      if (!el.isConnected || (el.complete && el.naturalWidth > 0)) { next(); return; }
+      el.loading = 'eager';
+      if (el.complete) { next(); return; }
+      const done = () => setTimeout(next, 60);
+      el.addEventListener('load', done, { once: true });
+      el.addEventListener('error', done, { once: true });
+    };
+    next();
+  };
+  const eager = [...main.querySelectorAll('img[loading="eager"]')].filter((el) => !el.complete);
+  if (!eager.length) {
+    const tid = setTimeout(start, 250);
+    renderCleanups.push(() => clearTimeout(tid));
+    return;
+  }
+  let left = eager.length;
+  const fallbackTid = setTimeout(start, 1800);
+  renderCleanups.push(() => clearTimeout(fallbackTid));
+  const onOne = () => {
+    left -= 1;
+    if (left <= 0) { clearTimeout(fallbackTid); start(); }
+  };
+  eager.forEach((el) => {
+    el.addEventListener('load', onOne, { once: true });
+    el.addEventListener('error', onOne, { once: true });
+  });
+}
+function upgradeHDImages() {
+  const conn = navigator.connection;
+  if (conn && (conn.saveData || /2g|slow-2g/.test(conn.effectiveType || ''))) return;
+  if (window.innerWidth <= 640) return;
+  const targets = [...main.querySelectorAll('img[data-hd]')].filter((el) => !el.dataset.hdDone);
+  if (!targets.length) return;
+  let cancelled = false;
+  const queue = [];
+  let active = 0;
+  const MAX_CONCURRENT = 2;
+  const pump = () => {
+    if (cancelled) return;
+    while (active < MAX_CONCURRENT && queue.length) {
+      const el = queue.shift();
+      if (!el.isConnected || el.dataset.hdDone) continue;
+      const hdUrl = el.dataset.hd;
+      if (!hdUrl) continue;
+      el.dataset.hdDone = 'loading';
+      active += 1;
+      const loader = new Image();
+      loader.decoding = 'async';
+      const done = (ok) => {
+        active -= 1;
+        if (!cancelled && ok && el.isConnected) {
+          el.src = hdUrl;
+          el.dataset.hdDone = '1';
+        } else if (el.dataset.hdDone === 'loading') {
+          delete el.dataset.hdDone;
+        }
+        pump();
+      };
+      loader.onload = () => {
+        if (typeof loader.decode === 'function') loader.decode().then(() => done(true), () => done(true));
+        else done(true);
+      };
+      loader.onerror = () => done(false);
+      loader.src = hdUrl;
+    }
+  };
+  const enqueue = (el) => {
+    if (cancelled || el.dataset.hdQueued || el.dataset.hdDone) return;
+    el.dataset.hdQueued = '1';
+    const startOne = () => { queue.push(el); pump(); };
+    if (el.complete && el.naturalWidth > 0) startOne();
+    else {
+      el.addEventListener('load', startOne, { once: true });
+      el.addEventListener('error', startOne, { once: true });
+    }
+  };
+  if (typeof IntersectionObserver === 'undefined') {
+    targets.forEach(enqueue);
+    renderCleanups.push(() => { cancelled = true; });
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      io.unobserve(entry.target);
+      enqueue(entry.target);
+    });
+  }, { rootMargin: '500px 0px', threshold: 0.01 });
+  targets.forEach((el) => io.observe(el));
+  renderCleanups.push(() => { cancelled = true; io.disconnect(); });
+}
 function wireProjectPrefetch() {
   const links = [...main.querySelectorAll('a[href^="#/work/"]')];
-  if (!links.length) return;
-  const slugs = [];
   links.forEach((a) => {
     const slug = (a.getAttribute('href') || '').replace('#/work/', '').split('/')[0];
     if (!slug) return;
-    if (!slugs.includes(slug)) slugs.push(slug);
     const warm = () => prefetchDetailCover(slug);
     a.addEventListener('pointerenter', warm, { passive: true, once: true });
     a.addEventListener('touchstart', warm, { passive: true, once: true });
   });
-  // Gently warm visible project detail covers on Home/Work once initial paint settles
-  if (main.querySelector('.home-hero, .work-catalog')) {
-    const tid = setTimeout(() => {
-      const warmAll = () => slugs.forEach((s) => prefetchDetailCover(s));
-      if (typeof requestIdleCallback === 'function') requestIdleCallback(warmAll, { timeout: 2000 });
-      else warmAll();
-    }, 1200);
-    renderCleanups.push(() => clearTimeout(tid));
-  }
+  warmCurrentPageImages();
+  upgradeHDImages();
 }
 
-function wire(){renderCleanups.forEach(fn=>fn());renderCleanups=[];if(workFilterLiquid){workFilterLiquid.destroy();workFilterLiquid=null;}if(workBrandIndicator){workBrandIndicator.destroy();workBrandIndicator=null;}initArtwork();wireClientMarquee();wireHeroAlignment();wireMoreWorks();wireProjectPrefetch();const workGrid=main.querySelector('#work-grid');if(workGrid){const brandTrack=main.querySelector('#work-filter-track');const brandIndicator=brandTrack?.querySelector('.work-brand-indicator');const brandButtons=[...main.querySelectorAll('[data-work-brand]')];const skillTrack=main.querySelector('#work-skill-track');const skillButtons=[...main.querySelectorAll('[data-work-skill]')];if(brandTrack&&brandIndicator){workBrandIndicator=attachLiquidRailIndicator(brandTrack,brandIndicator,brandButtons);}if(skillTrack&&typeof attachLiquidTabs==='function'){workFilterLiquid=attachLiquidTabs(skillTrack,{itemSelector:'[data-work-skill]',drawSlots:true,activeClass:'is-active'});}const refreshWorkGrid=()=>{workGrid.innerHTML=workGridContent(filteredWorkProjects());workGrid.classList.remove('is-switching');void workGrid.offsetWidth;workGrid.classList.add('is-switching');if(typeof window.initSukiMotion==='function')window.initSukiMotion();};brandButtons.forEach(btn=>btn.addEventListener('click',()=>{const chosen=btn.dataset.workBrand;activeWorkBrand=chosen===activeWorkBrand&&chosen!=='all'?'all':chosen;let activeBtn=null;brandButtons.forEach(b=>{const on=b.dataset.workBrand===activeWorkBrand;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on));if(on)activeBtn=b;});if(workBrandIndicator&&activeBtn)workBrandIndicator.setActive(activeBtn,{animate:true});refreshWorkGrid();}));skillButtons.forEach(btn=>btn.addEventListener('click',()=>{const chosen=btn.dataset.workSkill;activeWorkSkill=chosen===activeWorkSkill&&chosen!=='all'?'all':chosen;let activeBtn=null;skillButtons.forEach(b=>{const on=b.dataset.workSkill===activeWorkSkill;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on));if(on)activeBtn=b;});if(workFilterLiquid&&activeBtn)workFilterLiquid.setActive(activeBtn,{animate:true});refreshWorkGrid();}));}document.querySelectorAll('[data-case-target]').forEach(button=>button.addEventListener('click',()=>{suppressNavToggleUntil=performance.now()+1100;const prev=main.querySelector('[data-case-target].active');if(prev&&prev!==button){prev.classList.remove('active');prev.removeAttribute('aria-current');}button.classList.add('active');button.setAttribute('aria-current','location');keepChapterTabVisible(button);document.getElementById('case-'+button.dataset.caseTarget)?.scrollIntoView({block:'start'})}));document.querySelectorAll('.line-art').forEach(card=>{card.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=card.getBoundingClientRect();card.style.setProperty('--move-x',((e.clientX-r.left)/r.width-.5)*12+'px');card.style.setProperty('--move-y',((e.clientY-r.top)/r.height-.5)*10+'px')});card.addEventListener('pointerleave',()=>{card.style.setProperty('--move-x','0px');card.style.setProperty('--move-y','0px')})});let scrollWork=document.querySelector('[data-scroll-work]');if(scrollWork)scrollWork.addEventListener('click',e=>{e.preventDefault();document.querySelector('#selected-work').scrollIntoView({behavior:'smooth'})});let copy=document.querySelector('#copy-email');if(copy)copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(EMAIL);copy.innerHTML='Copied ✓';setTimeout(()=>copy.innerHTML='Copy '+COPY_ICON,2000)}catch{copy.textContent=EMAIL}});let form=document.querySelector('#contact-form');if(form)form.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form);const subject=encodeURIComponent(`Portfolio inquiry from ${d.get('name')}`);const body=encodeURIComponent(`${d.get('message')}\n\nFrom: ${d.get('name')} (${d.get('email')})`);location.href=`mailto:${EMAIL}?subject=${subject}&body=${body}`;form.querySelector('.form-status').textContent='Your email app will open with your message ready to send.'});if(typeof window.initSukiMotion==='function')window.initSukiMotion();}
+function wire(){renderCleanups.forEach(fn=>fn());renderCleanups=[];if(workFilterLiquid){workFilterLiquid.destroy();workFilterLiquid=null;}if(workBrandIndicator){workBrandIndicator.destroy();workBrandIndicator=null;}initArtwork();wireClientMarquee();wireHeroAlignment();wireMoreWorks();wireProjectPrefetch();const workGrid=main.querySelector('#work-grid');if(workGrid){const brandTrack=main.querySelector('#work-filter-track');const brandIndicator=brandTrack?.querySelector('.work-brand-indicator');const brandButtons=[...main.querySelectorAll('[data-work-brand]')];const skillTrack=main.querySelector('#work-skill-track');const skillButtons=[...main.querySelectorAll('[data-work-skill]')];if(brandTrack&&brandIndicator){workBrandIndicator=attachLiquidRailIndicator(brandTrack,brandIndicator,brandButtons);}if(skillTrack&&typeof attachLiquidTabs==='function'){workFilterLiquid=attachLiquidTabs(skillTrack,{itemSelector:'[data-work-skill]',drawSlots:true,activeClass:'is-active'});}const refreshWorkGrid=()=>{workGrid.innerHTML=workGridContent(filteredWorkProjects());workGrid.classList.remove('is-switching');void workGrid.offsetWidth;workGrid.classList.add('is-switching');if(typeof window.initSukiMotion==='function')window.initSukiMotion();upgradeHDImages();};brandButtons.forEach(btn=>btn.addEventListener('click',()=>{const chosen=btn.dataset.workBrand;activeWorkBrand=chosen===activeWorkBrand&&chosen!=='all'?'all':chosen;let activeBtn=null;brandButtons.forEach(b=>{const on=b.dataset.workBrand===activeWorkBrand;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on));if(on)activeBtn=b;});if(workBrandIndicator&&activeBtn)workBrandIndicator.setActive(activeBtn,{animate:true});refreshWorkGrid();}));skillButtons.forEach(btn=>btn.addEventListener('click',()=>{const chosen=btn.dataset.workSkill;activeWorkSkill=chosen===activeWorkSkill&&chosen!=='all'?'all':chosen;let activeBtn=null;skillButtons.forEach(b=>{const on=b.dataset.workSkill===activeWorkSkill;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on));if(on)activeBtn=b;});if(workFilterLiquid&&activeBtn)workFilterLiquid.setActive(activeBtn,{animate:true});refreshWorkGrid();}));}document.querySelectorAll('[data-case-target]').forEach(button=>button.addEventListener('click',()=>{suppressNavToggleUntil=performance.now()+1100;const prev=main.querySelector('[data-case-target].active');if(prev&&prev!==button){prev.classList.remove('active');prev.removeAttribute('aria-current');}button.classList.add('active');button.setAttribute('aria-current','location');keepChapterTabVisible(button);document.getElementById('case-'+button.dataset.caseTarget)?.scrollIntoView({block:'start'})}));document.querySelectorAll('.line-art').forEach(card=>{card.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=card.getBoundingClientRect();card.style.setProperty('--move-x',((e.clientX-r.left)/r.width-.5)*12+'px');card.style.setProperty('--move-y',((e.clientY-r.top)/r.height-.5)*10+'px')});card.addEventListener('pointerleave',()=>{card.style.setProperty('--move-x','0px');card.style.setProperty('--move-y','0px')})});let scrollWork=document.querySelector('[data-scroll-work]');if(scrollWork)scrollWork.addEventListener('click',e=>{e.preventDefault();document.querySelector('#selected-work').scrollIntoView({behavior:'smooth'})});let copy=document.querySelector('#copy-email');if(copy)copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(EMAIL);copy.innerHTML='Copied ✓';setTimeout(()=>copy.innerHTML='Copy '+COPY_ICON,2000)}catch{copy.textContent=EMAIL}});let form=document.querySelector('#contact-form');if(form)form.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form);const subject=encodeURIComponent(`Portfolio inquiry from ${d.get('name')}`);const body=encodeURIComponent(`${d.get('message')}\n\nFrom: ${d.get('name')} (${d.get('email')})`);location.href=`mailto:${EMAIL}?subject=${subject}&body=${body}`;form.querySelector('.form-status').textContent='Your email app will open with your message ready to send.'});if(typeof window.initSukiMotion==='function')window.initSukiMotion();}
 const THEME_KEY='fran-theme-session';try{localStorage.removeItem('fran-theme')}catch(e){}const toggle=document.querySelector('.theme-toggle');function setTheme(dark,persist=true){document.body.classList.toggle('dark',dark);toggle.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');if(persist){try{sessionStorage.setItem(THEME_KEY,dark?'dark':'light')}catch(e){}}window.dispatchEvent(new Event('portfolio-theme-change'))}let savedTheme=null;try{savedTheme=sessionStorage.getItem(THEME_KEY)}catch(e){}setTheme(savedTheme!=='light',false);toggle.addEventListener('click',()=>setTheme(!document.body.classList.contains('dark'),true));const langToggle=document.querySelector('.lang-toggle');function syncLangToggle(){if(!langToggle)return;langToggle.textContent=L('EN','中');langToggle.setAttribute('aria-label',L('Switch to English','切换到中文'));langToggle.setAttribute('lang',L('en','zh-CN'));}syncLangToggle();if(langToggle)langToggle.addEventListener('click',()=>{currentLang=currentLang==='en'?'zh':'en';try{localStorage.setItem(LANG_KEY,currentLang)}catch(e){}applyLangAttr();syncLangToggle();render({keepPosition:true});});window.addEventListener('scroll',()=>{syncHeaderCompact();syncCaseHeaderOnScroll();updateReading()},{passive:true});window.addEventListener('hashchange',render);document.querySelector('#back-top').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 
 function keepChapterTabVisible(button) {
