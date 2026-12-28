@@ -114,11 +114,11 @@
   }
 
   function overviewEntry(eyebrow, title, body, n, alt) {
-    return `<div class="orbit-entry">
-      <div class="orbit-entry-copy">
-        <p class="orbit-entry-eyebrow">${eyebrow}</p>
-        <h3 class="orbit-h3">${title}</h3>
-        <p class="orbit-body-s">${body}</p>
+    return `<div class="orbit-entry" style="align-items:center;">
+      <div class="orbit-entry-copy" style="width:min(100%,228px);margin-inline:auto;text-align:center;">
+        <p class="orbit-entry-eyebrow" style="text-align:center;">${eyebrow}</p>
+        <h3 class="orbit-h3" style="text-align:center;">${title}</h3>
+        <p class="orbit-body-s" style="text-align:center;text-align-last:center;">${body}</p>
       </div>
       ${phoneFigure(n, alt)}
     </div>`;
@@ -319,7 +319,7 @@
         </div>
         <div class="orbit-subblock">
           <h3 class="orbit-h3">${L('我的角色 · UI Design Lead', 'My Role · UI Design Lead')}</h3>
-          <p class="orbit-body">${L('我和 1 位 UI、1 位 UX 一起完成这个项目。我主要负责<b>整体视觉方向，以及 AI 求婚定制、预约鉴赏、购后纪念这三个核心模块的主要界面</b>，同时和 UX 一起理顺主要流程和底部导航。', 'Working with one UI designer and one UX designer, I led <b>the overall visual direction and core screens for AI proposal planning, viewing appointments and post-purchase memories</b>, while collaborating with UX on the main flows and navigation.')}</p>
+          <p class="orbit-body">${L('我和 1 位 UI、1 位 UX 一起完成这个项目。我主要负责<b>整体视觉方向，以及 AI 求婚定制、预约鉴赏、购后纪念这三个核心模块的主要界面</b>，同时和 UX 一起理顺主要流程。', 'Working with one UI designer and one UX designer, I led <b>the overall visual direction and core screens for AI proposal planning, viewing appointments and post-purchase memories</b>, while collaborating with UX on the main flows.')}</p>
         </div>
       `
     },
