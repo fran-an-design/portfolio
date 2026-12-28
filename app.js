@@ -245,7 +245,7 @@ const homeCard = (project) => `
       </div>
     </div>
   </a>`;
-const clientLogoItemHTML = (logo, decorative) => `<div class="client-logo-item" data-brand="${logo.name}"><img src="${logo.url}" alt="${decorative ? '' : logo.name}" width="${logo.w}" height="${logo.h}" decoding="async" fetchpriority="low"></div>`;
+const clientLogoItemHTML = (logo, decorative) => `<div class="client-logo-item" data-brand="${logo.name}"><img src="${logo.url}" alt="${decorative ? '' : logo.name}" width="${logo.w}" height="${logo.h}" loading="lazy" decoding="async" fetchpriority="low"></div>`;
 const clientLogoRowHTML = () => `<div class="client-logo-row"><div class="client-logo-marquee" aria-label="Selected client logos"><div class="client-logo-track"><div class="client-logo-group">${CLIENT_LOGOS.map((logo) => clientLogoItemHTML(logo, false)).join('')}</div><div class="client-logo-group" aria-hidden="true">${CLIENT_LOGOS.map((logo) => clientLogoItemHTML(logo, true)).join('')}</div></div></div></div>`;
 const home = () => {
   const hero = projects[0];
@@ -853,27 +853,65 @@ function prefetchDetailCover(slug) {
   im.decoding = 'async';
   im.src = url;
 }
+function warmCurrentPageImages() {
+  const conn = navigator.connection;
+  if (conn && (conn.saveData || /2g/.test(conn.effectiveType || ''))) return;
+  let cancelled = false;
+  renderCleanups.push(() => { cancelled = true; });
+  const start = () => {
+    if (cancelled) return;
+    const isDark = document.body.classList.contains('dark');
+    const imgs = [...main.querySelectorAll('img[loading="lazy"]')].filter((el) => {
+      if (el.complete && el.naturalWidth > 0) return false;
+      if (el.closest('details:not([open])')) return false;
+      if (el.classList.contains('orbit-theme-img')) {
+        if (isDark && el.classList.contains('is-light')) return false;
+        if (!isDark && el.classList.contains('is-dark')) return false;
+      }
+      if (el.closest('.client-logo-marquee')) return false;
+      return true;
+    }).slice(0, 6);
+    let idx = 0;
+    const next = () => {
+      if (cancelled || idx >= imgs.length) return;
+      const el = imgs[idx++];
+      if (!el.isConnected || (el.complete && el.naturalWidth > 0)) { next(); return; }
+      el.loading = 'eager';
+      if (el.complete) { next(); return; }
+      const done = () => setTimeout(next, 60);
+      el.addEventListener('load', done, { once: true });
+      el.addEventListener('error', done, { once: true });
+    };
+    next();
+  };
+  const eager = [...main.querySelectorAll('img[loading="eager"]')].filter((el) => !el.complete);
+  if (!eager.length) {
+    const tid = setTimeout(start, 250);
+    renderCleanups.push(() => clearTimeout(tid));
+    return;
+  }
+  let left = eager.length;
+  const fallbackTid = setTimeout(start, 1800);
+  renderCleanups.push(() => clearTimeout(fallbackTid));
+  const onOne = () => {
+    left -= 1;
+    if (left <= 0) { clearTimeout(fallbackTid); start(); }
+  };
+  eager.forEach((el) => {
+    el.addEventListener('load', onOne, { once: true });
+    el.addEventListener('error', onOne, { once: true });
+  });
+}
 function wireProjectPrefetch() {
   const links = [...main.querySelectorAll('a[href^="#/work/"]')];
-  if (!links.length) return;
-  const slugs = [];
   links.forEach((a) => {
     const slug = (a.getAttribute('href') || '').replace('#/work/', '').split('/')[0];
     if (!slug) return;
-    if (!slugs.includes(slug)) slugs.push(slug);
     const warm = () => prefetchDetailCover(slug);
     a.addEventListener('pointerenter', warm, { passive: true, once: true });
     a.addEventListener('touchstart', warm, { passive: true, once: true });
   });
-  // Gently warm visible project detail covers on Home/Work once initial paint settles
-  if (main.querySelector('.home-hero, .work-catalog')) {
-    const tid = setTimeout(() => {
-      const warmAll = () => slugs.forEach((s) => prefetchDetailCover(s));
-      if (typeof requestIdleCallback === 'function') requestIdleCallback(warmAll, { timeout: 2000 });
-      else warmAll();
-    }, 1200);
-    renderCleanups.push(() => clearTimeout(tid));
-  }
+  warmCurrentPageImages();
 }
 
 function wire(){renderCleanups.forEach(fn=>fn());renderCleanups=[];if(workFilterLiquid){workFilterLiquid.destroy();workFilterLiquid=null;}if(workBrandIndicator){workBrandIndicator.destroy();workBrandIndicator=null;}initArtwork();wireClientMarquee();wireHeroAlignment();wireMoreWorks();wireProjectPrefetch();const workGrid=main.querySelector('#work-grid');if(workGrid){const brandTrack=main.querySelector('#work-filter-track');const brandIndicator=brandTrack?.querySelector('.work-brand-indicator');const brandButtons=[...main.querySelectorAll('[data-work-brand]')];const skillTrack=main.querySelector('#work-skill-track');const skillButtons=[...main.querySelectorAll('[data-work-skill]')];if(brandTrack&&brandIndicator){workBrandIndicator=attachLiquidRailIndicator(brandTrack,brandIndicator,brandButtons);}if(skillTrack&&typeof attachLiquidTabs==='function'){workFilterLiquid=attachLiquidTabs(skillTrack,{itemSelector:'[data-work-skill]',drawSlots:true,activeClass:'is-active'});}const refreshWorkGrid=()=>{workGrid.innerHTML=workGridContent(filteredWorkProjects());workGrid.classList.remove('is-switching');void workGrid.offsetWidth;workGrid.classList.add('is-switching');if(typeof window.initSukiMotion==='function')window.initSukiMotion();};brandButtons.forEach(btn=>btn.addEventListener('click',()=>{const chosen=btn.dataset.workBrand;activeWorkBrand=chosen===activeWorkBrand&&chosen!=='all'?'all':chosen;let activeBtn=null;brandButtons.forEach(b=>{const on=b.dataset.workBrand===activeWorkBrand;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on));if(on)activeBtn=b;});if(workBrandIndicator&&activeBtn)workBrandIndicator.setActive(activeBtn,{animate:true});refreshWorkGrid();}));skillButtons.forEach(btn=>btn.addEventListener('click',()=>{const chosen=btn.dataset.workSkill;activeWorkSkill=chosen===activeWorkSkill&&chosen!=='all'?'all':chosen;let activeBtn=null;skillButtons.forEach(b=>{const on=b.dataset.workSkill===activeWorkSkill;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on));if(on)activeBtn=b;});if(workFilterLiquid&&activeBtn)workFilterLiquid.setActive(activeBtn,{animate:true});refreshWorkGrid();}));}document.querySelectorAll('[data-case-target]').forEach(button=>button.addEventListener('click',()=>{suppressNavToggleUntil=performance.now()+1100;const prev=main.querySelector('[data-case-target].active');if(prev&&prev!==button){prev.classList.remove('active');prev.removeAttribute('aria-current');}button.classList.add('active');button.setAttribute('aria-current','location');keepChapterTabVisible(button);document.getElementById('case-'+button.dataset.caseTarget)?.scrollIntoView({block:'start'})}));document.querySelectorAll('.line-art').forEach(card=>{card.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=card.getBoundingClientRect();card.style.setProperty('--move-x',((e.clientX-r.left)/r.width-.5)*12+'px');card.style.setProperty('--move-y',((e.clientY-r.top)/r.height-.5)*10+'px')});card.addEventListener('pointerleave',()=>{card.style.setProperty('--move-x','0px');card.style.setProperty('--move-y','0px')})});let scrollWork=document.querySelector('[data-scroll-work]');if(scrollWork)scrollWork.addEventListener('click',e=>{e.preventDefault();document.querySelector('#selected-work').scrollIntoView({behavior:'smooth'})});let copy=document.querySelector('#copy-email');if(copy)copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(EMAIL);copy.innerHTML='Copied ✓';setTimeout(()=>copy.innerHTML='Copy '+COPY_ICON,2000)}catch{copy.textContent=EMAIL}});let form=document.querySelector('#contact-form');if(form)form.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form);const subject=encodeURIComponent(`Portfolio inquiry from ${d.get('name')}`);const body=encodeURIComponent(`${d.get('message')}\n\nFrom: ${d.get('name')} (${d.get('email')})`);location.href=`mailto:${EMAIL}?subject=${subject}&body=${body}`;form.querySelector('.form-status').textContent='Your email app will open with your message ready to send.'});if(typeof window.initSukiMotion==='function')window.initSukiMotion();}

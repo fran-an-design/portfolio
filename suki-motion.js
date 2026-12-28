@@ -107,7 +107,7 @@
     const vh = window.innerHeight || 900;
     document.querySelectorAll('.suki-reveal-head:not(.is-shown), .suki-reveal-item:not(.is-shown)').forEach((el) => {
       const r = el.getBoundingClientRect();
-      if (r.top < vh * 0.96) {
+      if (r.top < vh * 1.15) {
         el.classList.add('is-shown');
         if (io) io.unobserve(el);
       }
@@ -122,7 +122,7 @@
         entry.target.classList.add('is-shown');
         io.unobserve(entry.target);
       });
-    }, { rootMargin: '0px 0px -30px 0px', threshold: 0.01 });
+    }, { rootMargin: '0px 0px 180px 0px', threshold: 0.01 });
   }
 
   function applyMotionToDOM() {
