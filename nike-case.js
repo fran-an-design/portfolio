@@ -5,7 +5,7 @@
     const sm = `assets/nike/${name}-sm.webp?v=3`;
     const full = `assets/nike/${name}.webp?v=3`;
     const esc = String(alt || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
-    return `<img src="${full}" srcset="${sm} 1200w, ${full} ${w}w" sizes="(max-width: 640px) 380px, (max-width: 1120px) 92vw, 1200px" alt="${esc}" width="${w}" height="${h}" loading="${eager ? 'eager' : 'lazy'}"${eager ? ' fetchpriority="high"' : ''} decoding="async">`;
+    return `<img src="${sm}" data-hd="${full}" alt="${esc}" width="${w}" height="${h}" loading="${eager ? 'eager' : 'lazy'}"${eager ? ' fetchpriority="high"' : ''} decoding="async">`;
   }
 
   function renderNikeCase() {
